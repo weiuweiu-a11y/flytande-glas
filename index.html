@@ -39,10 +39,10 @@ h1{font-weight:300;font-size:56px;font-size:clamp(40px,6vw,76px);line-height:1.0
 #panel .tabs button{border-color:#0000;background:none;color:#b4b9dc}#panel .tabs button[aria-selected=true]{background:#ffffff1f;color:#fff}
 #panel .chips button{color:#a3a8cc;border-style:dashed}#panel button[aria-pressed=true]{color:#080a1e;background:#c3cbff;border-style:solid}
 .srcs button[aria-pressed=true]{background:#c3cbff!important;color:#080a1e}#start .q{color:#fff;font-weight:500;margin-bottom:-8px}#start .srcs{gap:8px}#start .srcs button{padding:0 15px}
-body:not(.s1) [data-s="1"],body:not(.s2) [data-s="2"],.s1 [data-s="0"],.s2 [data-s="0"]{display:none!important}
-.s1 #start,.s2 #start{background:linear-gradient(to top,#03040cf2,#03040cb8 60%,#03040c40)}
+body:not(.s1) [data-s="1"],body:not(.s2) [data-s="2"],body:not(.s3) [data-s="3"],.s3 [data-s="0"],.s3 [data-s="02"],.s1 [data-s="0"],.s2 [data-s="0"],.s1 [data-s="02"]{display:none!important}
+.s1 #start,.s2 #start,.s3 #start{background:linear-gradient(to top,#03040cf2,#03040cb8 60%,#03040c40)}
 #start .scen,.scen{align-items:center;gap:8px}.scen button[aria-pressed=true]{background:#c3cbff!important;color:#080a1e}
-#cols button::before,#cols2 button::before,#cols3 button::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:-2px;box-shadow:0 0 0 1.5px #080a1e55}
+#cols button::before,#cols2 button::before,#cols4 button::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:-2px;box-shadow:0 0 0 1.5px #080a1e55}
 @media(max-width:700px){#panel .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#panel .tabs{gap:2px}#panel .tabs button{padding:0 10px;font-size:14px}}
 @media(max-height:480px){#panel{gap:6px;padding:8px 16px}#panel input{height:34px}#panel button,#panel select{min-height:38px}}
 body.idle #panel{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,visibility 0s .15s}
@@ -99,10 +99,15 @@ input[type=range]{width:100%;margin:0;height:44px;accent-color:#a9b4ff}
     <label data-s="1"><span>Antal <output id="numV">1</output></span><input id="num2" type="range" min="1" max="24" step="1" value="1"></label>
     <label data-s="1">Storlek <input id="size2" type="range" min="0.3" max="1" step="0.05" value="0.8"></label>
     <label data-s="2">Zoom <input id="zoom3" type="range" min="-1" max="1" step="0.05" value="0"></label>
-    <label data-s="2"><span>Antal djur <output id="num3V">5</output></span><input id="num3" type="range" min="1" max="30" step="1" value="5"></label>
+    <label data-s="2"><span>Antal <output id="num3V">5</output></span><input id="num3" type="range" min="1" max="30" step="1" value="5"></label>
     <label data-s="2">Storlek <input id="size3" type="range" min="0.3" max="2" step="0.05" value="1"></label>
     <label data-s="2">Fart <input id="spd3" type="range" min="0.2" max="2.5" step="0.05" value="1"></label>
     <label data-s="2">Flockar sig <input id="flo3" type="range" min="0" max="1" step="0.05" value="0.15"></label>
+    <label data-s="3">Zoom <input id="zoom4" type="range" min="-1" max="1" step="0.05" value="0"></label>
+    <label data-s="3"><span>Antal blad <output id="num4V">8</output></span><input id="num4" type="range" min="3" max="16" step="1" value="8"></label>
+    <label data-s="3">Storlek <input id="size4" type="range" min="0.4" max="1.8" step="0.05" value="0.95"></label>
+    <label data-s="3">Snurr <input id="rot4" type="range" min="-1" max="1" step="0.05" value="0.3"></label>
+    <label data-s="3">Lutning <input id="tilt4" type="range" min="0" max="1" step="0.05" value="0.15"></label>
     <label>Känslighet <input id="sens" type="range" min="0.3" max="2.2" step="0.05" value="1"></label>
   </section>
   <section data-h="Former" data-p="form">
@@ -111,8 +116,13 @@ input[type=range]{width:100%;margin:0;height:44px;accent-color:#a9b4ff}
     <label class="one" data-s="0">Hur mycket formen följer musiken <input id="form" type="range" min="0" max="1" step="0.05" value="0.2"></label>
     <div class="row chips" data-s="0" id="kinds" role="group" aria-label="Former som får vara med"></div>
     <div class="row" data-s="0"><button id="same" aria-pressed="false">Samma form på alla</button></div>
-    <div class="row chips" data-s="2" id="kinds3" role="group" aria-label="Djur som får vara med"></div>
-    <label class="one" data-s="2">Hur mycket naturen följer musiken <input id="fol3" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+    <div class="row chips" data-s="3" id="kinds4" role="group" aria-label="Mönster som får vara med"></div>
+    <div class="row" data-s="3"><button id="full4" aria-pressed="false">Fyll hela skärmen</button></div>
+    <label class="one" data-s="3">Glipa mellan bladen <input id="gap4" type="range" min="0" max="1" step="0.05" value="0.3"></label>
+    <label class="one" data-s="3">Hur detaljerat mönstret är <input id="det4" type="range" min="1" max="3" step="1" value="2"></label>
+    <label class="one" data-s="3">Hur mycket mönstret följer musiken <input id="fol4" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+    <div class="row chips" data-s="2" id="kinds3" role="group" aria-label="Det som får vara med i havet"></div>
+    <label class="one" data-s="2">Hur mycket havet följer musiken <input id="fol3" type="range" min="0" max="1" step="0.05" value="0.5"></label>
     <div class="row chips" data-s="1" id="kinds2" role="group" aria-label="Former som får vara med"></div>
     <div class="row" data-s="1"><button id="full2" aria-pressed="false">Fyll hela skärmen</button></div>
     <label class="one" data-s="1">Hur snurrig virveln är <input id="tw2" type="range" min="0" max="1" step="0.05" value="0.35"></label>
@@ -120,8 +130,8 @@ input[type=range]{width:100%;margin:0;height:44px;accent-color:#a9b4ff}
     <label class="one" data-s="1">Hur mycket virveln följer musiken <input id="fol2" type="range" min="0" max="1" step="0.05" value="0.5"></label>
   </section>
   <section data-h="Bakgrund och färger" data-p="look">
-    <div class="row chips" data-s="0" id="bgs" role="group" aria-label="Bakgrund"></div><div class="row chips" data-s="2" id="envs" role="group" aria-label="Miljö"></div><label class="one" data-s="2">Ljus: från natt till dag <input id="day3" type="range" min="0" max="1" step="0.05" value="0.6"></label><div class="row chips" data-s="1" id="bgs2" role="group" aria-label="Bakgrund"></div>
-    <div class="row chips" data-s="0" id="cols" role="group" aria-label="Färger som får vara med"></div><div class="row chips" data-s="2" id="cols3" role="group" aria-label="Färger på djuren"></div><div class="row chips" data-s="1" id="cols2" role="group" aria-label="Färger som får vara med"></div>
+    <div class="row chips" data-s="0" id="bgs" role="group" aria-label="Bakgrund"></div><div class="row chips" data-s="3" id="bgs4" role="group" aria-label="Bakgrund"></div><div class="row chips" data-s="3" id="cols4" role="group" aria-label="Färger som får vara med"></div><div class="row chips" data-s="2" id="envs" role="group" aria-label="Miljö"></div><label class="one" data-s="2">Ljus i vattnet <input id="day3" type="range" min="0" max="1" step="0.05" value="0.6"></label><div class="row chips" data-s="1" id="bgs2" role="group" aria-label="Bakgrund"></div>
+    <div class="row chips" data-s="02" id="cols" role="group" aria-label="Färger som får vara med"></div><div class="row chips" data-s="1" id="cols2" role="group" aria-label="Färger som får vara med"></div>
     <div class="row chips" id="byt" role="group" aria-label="Byt färger till musiken"></div>
   </section>
   <section data-h="Ljud och TV" data-p="more"><div class="row chips srcs" id="srcB" role="group" aria-label="Ljudkälla"></div><div class="row">
@@ -308,175 +318,186 @@ void main(){
   float g=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
   O=vec4(c*fade+(g-.5)/170.,1.);}
 </script>
-<script id="nbg" type="x-shader">#version 300 es
+<script id="man" type="x-shader">#version 300 es
 precision highp float;
 out vec4 O;
-uniform vec2 R; uniform float T,V,L,W,bs,md,hi,fade; uniform int E; uniform vec3 Q[8]; uniform int NC;
-// E: miljö, L: ljus (natt till dag), W: hur mycket växterna vajar
+uniform vec2 R; uniform float T,V,SZ,RO,TL,GP,FL,LI,bs,md,hi,en; uniform int N,DT,NF,NC,BG,FULL,F[5]; uniform vec3 Q[8]; uniform vec4 PU,PI_;
+// Mandala: spända blad runt ett nav, speglat mönster som strömmar utåt, ritat med ljus på mörkt glas
+const float PI=3.14159265;
+float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*ns(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.1;a*=.5;}return v;}
+vec3 qc(float x){x=fract(x)*float(NC);int k=int(x);return mix(Q[k%NC],Q[(k+1)%NC],smoothstep(.25,.75,fract(x)));}
+float g2(float x){return exp(-x*x);}
+float W; // linjebredd i mönstrets egen skala, aldrig smalare än en bildpunkt
+float li(float x,float per,float w){float q=max(w,W*per*.9),f=abs(fract(x)-.5);return smoothstep(q,q*.15,.5-f)*clamp(.42/(W*per+.02),0.,1.)*min(1.,w/q*1.6);}
+vec3 mat(vec3 c,float k){return max(mix(vec3(dot(c,vec3(.3,.5,.2))),c,k),0.);}
+vec3 hot(vec3 c,float k){return mix(c*1.25,vec3(.95,.97,1.),k*.30);}
+vec3 pat(int k,vec2 g,float id,out float fyll){
+  vec2 c=vec2(fract(g.x)-.5,g.y-.5);float h=id*.17,r=length(c),a=atan(c.y,c.x);vec3 o=vec3(0.);fyll=0.;
+  if(k==0){ // spiraler som rullar ut sig
+    float s=r*6.5-a/(2.*PI)-T*.55+.25*bs,m=smoothstep(.50,.44,r);o+=hot(qc(h+r*1.1),.18)*li(s,6.5,.17)*m*(1.15-r);fyll=m*.5*(.5+.5*sin(s*6.28));
+    float y=g.y+.20*sin(g.x*2.*PI+T*.3);o+=qc(h+.45+.1*y)*li(y*4.,4.,.10)*(1.-m)*.75;o+=hot(qc(h+.3),.4)*(g2((r-.47)*38.)*.8+g2(r*13.)*(.6+1.6*bs));
+  }else if(k==1){ // fjädrar: droppar i droppar med fina strån
+    vec2 q=vec2(c.x*.95+.13,c.y*(1.35-.9*c.x));float e=length(q),b=atan(q.y,q.x+.25),m=smoothstep(.52,.46,e);o+=hot(qc(h+e*1.3),.15)*li(e*7.-T*.35,7.,.13)*m;
+    o+=qc(h+.5+e)*pow(.5+.5*cos(b*22.),8.)*m*smoothstep(.10,.30,e)*.45;fyll=m*.45*(1.-e*1.6);float d=length(vec2(fract(g.x*4.)-.5,(1.-g.y)*4.));o+=hot(qc(h+.2),.3)*(g2((d-.28)*9.)*.7+g2(d*7.)*hi)*smoothstep(.84,.88,g.y);
+    o+=hot(qc(h+.72),.45)*g2(length(q)*9.)*(.7+1.5*bs);
+  }else if(k==2){ // vågor av glasrör
+    float y=g.y*3.+(.42+.35*FL*md)*sin(g.x*PI+T*.5)+.22*sin(g.x*2.*PI-T*.7),f=fract(y),id2=floor(y);vec3 q=qc(h+id2*.21+.06*g.x);float t=1.-abs(f-.5)*2.,s=1.-t;
+    o+=q*(.10+.55*pow(s,5.))+hot(q,.5)*(li(y,3.,.07)*.9+.55*g2((f-.30)*13.)*(.35+.65*sin(g.x*6.+T)*.5+.3));fyll=.35*t;
+  }else if(k==3){ // fjäll
+    vec2 q=g*vec2(3.,3.);float rw=floor(q.y);vec3 b=vec3(0.);float da=0.;for(float j=1.;j>=0.;j--){float w=rw+j;vec2 z=vec2(fract(q.x+.5*mod(w,2.))-.5,q.y-w);float e=length(z*vec2(1.,.92)),m=smoothstep(.72,.69,e)*step(-.02,z.y+.0+j);vec3 cc=qc(h+w*.13+floor(q.x+.5*mod(w,2.))*.07);
+      vec3 l=cc*(.05+.30*smoothstep(.2,.7,e))+hot(cc,.35)*(g2((e-.66)*24.)*.95+g2((e-.44)*26.)*.45+g2(e*5.5)*(.10+1.2*hi));b=mix(b,l,m);da=mix(da,.4,m);}o=b;fyll=da;
+  }else{ // ögon
+    float al=abs(c.y)-.34*(1.-pow(abs(c.x)*2.04,1.7)),m=smoothstep(.01,-.02,al),e=length(c);vec3 q=qc(h+.1);o+=hot(q,.4)*g2(al*34.)*1.0+qc(h+.4)*li(al*6.-T*.3,6.,.10)*(1.-m)*.55;
+    o+=m*(qc(h+.55+e)*li(e*11.-T*.4,11.,.15)*smoothstep(.30,.24,e)*.9+qc(h+.3)*pow(.5+.5*cos(a*18.),6.)*smoothstep(.10,.16,e)*smoothstep(.29,.24,e)*.7+hot(q,.6)*g2((e-.085-.03*bs)*55.)+vec3(.9,.95,1.)*g2(length(c-vec2(.03,.04))*48.)*.8);fyll=m*.6;}
+  return o;}
+void main(){
+  float asp=R.x/R.y;vec2 u=(gl_FragCoord.xy/R*2.-1.)*vec2(asp,1.),p=u/V;
+  p.y=p.y*(1.+.45*TL)+.10*TL;p*=1.+.42*TL*p.y; // sedd snett underifrån
+  float r=length(p)/SZ+1e-4,a=atan(p.y,p.x)+RO,n=float(N),h=PI/n,sec=floor(a/(2.*h)+.5),af=abs(a-sec*2.*h),px=2./(R.y*V*SZ);
+  vec3 col=vec3(.0010,.0012,.0045);
+  if(BG==1){vec2 m=u*.62+vec2(T*.03,-T*.01);float w=fbm(m+.9*fbm(m*.8-T*.015)),k=fbm(m*1.9+w*1.4+7.),d=smoothstep(.26,.74,w*.72+k*.30);vec3 q=qc(w*.7+T*.004);col+=q*.10*d*d+q*.13*pow(d,3.)*(1.+.8*bs);}
+  else if(BG==2){vec2 q=u*7.,i=floor(q),f=fract(q)-.5;float s=hs(i);col+=qc(fbm(u*.6)*1.4)*.035*pow(fbm(u*.8+3.),2.)+mix(qc(s*3.),vec3(.9,.95,1.),.5)*step(.62,s)*g2(length(f-(vec2(hs(i+3.),hs(i+5.))-.5)*.7)*(16.+14.*s))*(.5+.5*sin(T*(.6+s)+s*40.)+hi);}
+  else if(BG==3){float b=atan(u.y,u.x),s=pow(.5+.25*sin(b*n+RO*n)+.25*sin(b*n*2.-T*.3),3.);col+=qc(b/(2.*PI)*2.+T*.01)*s*.16*exp(-length(u)*.7)*(1.+1.4*bs);}
+  else if(BG==4){float d=length(u),s=log(d+.02)*3.2-T*.25;col+=qc(floor(s)*.13)*(.22*pow(abs(fract(s)-.5)*2.,10.))*smoothstep(0.,.5,d)*(1.+bs);}
+  else if(BG==5){float w=fbm(u*.7+T*.02);col+=qc(.1+.35*w+u.y*.12)*(.05+.10*w)*(1.+.5*bs);}
+  // bladens form: bredast en bit ut, insvängda kanter, spets ytterst
+  float gp=mix(.03,.42,GP),rm=.60,am=h*(1.-gp),k=clamp((r-rm)/(1.-rm),0.,1.),ak=am*(r<rm?1.-gp*.25*sin(r/rm*PI):pow(1.-k,1.30)),d=max((af-ak)*r,r-1.);d=max(d,.055-r);
+  float mask=FULL==1?1.:smoothstep(px,-px,d);if(FULL==1)d=-.3;
+  float lr=log(r)*n/PI*.62,dt=float(DT);vec2 g=vec2(lr*dt-T*.16*FL-T*.05,af/h*dt*.5*1.24);g.y=abs(mod(g.y+1.,2.)-1.);
+  W=px*n/PI*.62*dt/max(r,.03);float ring=g.x/2.,id=floor(ring),fr=fract(ring),f1;int ki=int(mod(id,float(NF)));vec3 c=pat(F[ki],g,id,f1);
+  c+=hot(qc(id*.17+.6),.45)*(g2(min(fr,1.-fr)*2.*16.)*.75); // skiljering mellan zonerna
+  float pul=0.;for(int i=0;i<4;i++)pul+=PI_[i]*g2((r-PU[i])*9.);
+  float lit=.5+.5*cos(a-sec*0.-RO-1.1),mitt=exp(-r*5.);
+  c*=(.46+.34*en+1.5*pul+.5*bs*(1.-r*.6))*mix(1.,.55,smoothstep(.55,1.1,r)*(1.-float(FULL)*.6));
+  vec3 falt=mat(qc(id*.17+.50+.10*g.y),1.35);vec3 yta=col*.30+mat(qc(.82+.06*sin(r*5.-T*.05)),1.3)*.030+falt*f1*(.20+.22*en+.5*pul)*(.65+.35*sin(g.x*3.1));vec3 blad=yta+mat(c,1.30)*smoothstep(0.,-.022,d);
+  blad*=1.-.85*g2((d+.016)*70.); // mörk söm
+  vec3 kc=hot(qc(.15+r*.5+T*.01),.9);blad+=kc*(g2((d+.005)/(.0030+px))*(.10+.75*lit*lit)+.05*exp(d*30.)*lit)*(.6+.8*bs+1.3*pul)*smoothstep(.04,.22,r);
+  col=mix(col,blad,mask);col+=kc*exp(-max(d,0.)*13.)*(1.-mask)*(.016+.07*bs+.16*pul)*smoothstep(.05,.45,r);
+  if(FULL==0){float sn=abs(af-h)*r;col+=hot(qc(.5),.5)*g2(sn/(.0016+px))*.07*smoothstep(.05,.12,r)*smoothstep(rm+.02,rm-.02,r);} // linor mellan bladen
+  float e=abs(r-.045);col+=hot(qc(.4+T*.01),.5)*(g2(e/(.005+px))*.6+.06*exp(-r*16.)*(1.+6.*bs));
+  O=vec4(col*LI,1.);}
+</script>
+<script id="hbg" type="x-shader">#version 300 es
+precision highp float;
+out vec4 O;
+uniform vec2 R; uniform float T,V,L,W,H,bs,md,hi; uniform int E; uniform vec3 Q[18];
+// Havet: mörkt vatten, ljus och glasytor. Ritas i låg upplösning och är därför alltid mjukt.
 float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float h1(float n){return fract(sin(n*91.37)*4373.57);}
-float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
-float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<3;i++){v+=a*ns(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.1;a*=.5;}return v;}
-vec3 qc(float x){x=fract(x)*float(NC);int k=int(x);return mix(Q[k%NC],Q[(k+1)%NC],smoothstep(.2,.8,fract(x)));}
-float dots(vec2 p,float s,float d){p*=s;vec2 i=floor(p),f=fract(p)-.5;float a=hs(i),b=hs(i+7.7);vec2 o=(vec2(a,b)-.5)*.7;return step(1.-d,hs(i+3.3))*smoothstep(.10+.10*a,.0,length(f-o))*(.45+.55*sin(T*(.5+a)+b*40.)*sin(T*.3+a*20.)*.8);}
-float rays(vec2 u,float ox,float sp){vec2 d=vec2(u.x-ox,2.1-u.y);float a=atan(d.x,d.y)*sp;float r=sin(a*7.+T*.23)*.5+sin(a*13.-T*.17+1.)*.3+sin(a*23.+T*.11+2.)*.2;return pow(clamp(.5+.5*r,0.,1.),2.5);}
-// långa blad med ljus kant: tång i havet, gräs på ängen
-vec4 blades(vec2 u,float cw,float hmin,float hmax,float wd,float seed,float base){
-  vec4 o=vec4(0.);float y=u.y-base;if(y<-.05||y>hmax*1.05)return o;float c=floor(u.x/cw);
-  for(float i=-1.;i<=1.;i++){float id=c+i,a=h1(id+seed),b=h1(id*1.7+seed+4.),H=mix(hmin,hmax,a*a),t=clamp(y/H,0.,1.);if(y>H)continue;
-    float x=u.x-(id+.5+.55*(b-.5))*cw-W*t*t*H*(.30*sin(T*.55+id*1.3+t*2.4)+.12*sin(T*.9+t*5.+b*9.))-(b-.5)*.18*t*t*H;
-    float w=wd*min(1.,.15+H*1.7)*(.55+.6*b)*(1.-t*t)*(.75+.25*sin(t*14.+b*6.)),d=abs(x)-w,m=smoothstep(.006,-.006,d);
-    if(m>o.a)o=vec4(t,exp(-max(-d,0.)*60.),b,m);}
-  return o;}
-vec3 sea(vec2 u,float v,vec3 top,vec3 mid,vec3 low,float ox){
-  vec3 c=mix(low,mid,smoothstep(-.15,.45,v));c=mix(c,top,smoothstep(.40,1.05,v));
-  float r=rays(u,ox,1.);c+=top*r*smoothstep(-.1,1.1,v)*(.34+.5*bs)*(.35+.65*L);
-  c*=.90+.20*fbm(u*1.1+vec2(T*.03,-T*.02));return c;}
-vec3 trunks(vec2 u,vec3 mist,vec3 dark,vec3 c,float seed){
-  for(float l=0.;l<4.;l++){float cw=.34+.20*l,x=u.x+l*3.7+seed,id=floor(x/cw),a=h1(id+l*17.+seed),b=h1(id*2.3+l);
-    vec3 k=mix(mist,dark,.22+.24*l);
-    float w=(.022+.030*l)*(.6+.8*a),d=abs(x-(id+.5+.5*(b-.5))*cw-.05*(a-.5)*u.y*2.)-w*(1.-.12*u.y);
-    float m=smoothstep(.016-.003*l,-.004,d);vec3 tk=k+mist*.35*exp(-max(-d,0.)*(70.-8.*l))*(.4+.6*b);
-    c=mix(c,tk,m);
-    float g=-.98+.10*l*-.35+.28*(1.-l*.25)+.07*sin(u.x*(2.+l)+l*2.)+.035*sin(u.x*7.+l);c=mix(c,k*.9,smoothstep(.02,-.05,u.y-g)); // mark
-    float cn=.80+.10*(l-1.)-.35*(fbm(vec2(u.x*1.3+l*5.+W*.05*sin(T*.2+l),u.y*1.5+l))-.3);c=mix(c,k,smoothstep(-.06,.12,u.y-cn)*.85);} // lövverk
-  return c;}
-vec3 land(vec2 u){float asp=R.x/R.y,v=u.y*.5+.5;
-  if(E<=2){
-    vec3 c;
-    if(E==0)c=sea(u,v,mix(vec3(.012,.030,.22),vec3(.06,.26,.80),L),mix(vec3(.020,.008,.14),vec3(.13,.05,.52),L),mix(vec3(.10,.006,.10),vec3(.78,.07,.34),L),-.35*asp);
-    else if(E==1)c=sea(u,v,mix(vec3(.006,.10,.22),vec3(.16,.74,.82),L),mix(vec3(.004,.045,.15),vec3(.02,.36,.56),L),mix(vec3(.010,.020,.10),vec3(.03,.13,.38),L),.3*asp);
-    else{c=mix(vec3(.001,.002,.014),mix(vec3(.004,.010,.060),vec3(.010,.050,.19),L),smoothstep(-.1,1.1,v));c+=vec3(.05,.01,.16)*pow(fbm(u*1.2+vec2(T*.02,T*.03)),2.)*(.5+L);}
-    vec3 glow=E==0?vec3(1.,.16,.42):E==1?vec3(.10,.75,.75):vec3(.10,.22,.80);
-    if(E==0)c+=glow*.30*exp(-pow((u.y+1.02)*1.9,2.))*(.35+.65*L)*(1.+.7*bs)*(.75+.25*sin(u.x*1.3+T*.08));
-    // botten och tång i två lager
-    for(float l=0.;l<2.;l++){float g=-.97+.13*(1.-l)+.06*sin(u.x*(1.3+l)+l*2.)+.03*sin(u.x*3.7+l);vec3 k=mix(c*.55,vec3(.004,.004,.030),.35+.45*l);
-      if(E<2||l<1.){vec4 b=blades(u+vec2(l*9.,0.),.17+.10*l,.18,E==1?.50:.62+.25*l,.026+.014*l,l*31.+float(E)*7.,g-.02);
-        vec3 bc=mix(k,mix(glow,qc(b.z),.45)*.34,b.x*.8)+mix(glow,qc(b.z+.2),.6)*b.y*(.10+.26*b.x)*(1.+hi);c=mix(c,bc,b.a*(.55+.35*l));}
-      if(E==1){ // koraller som klungor av glaskapslar, samma familj som i första scenen
-        float cw=.52+.14*l,id0=floor((u.x+l*3.)/cw);for(float i=-1.;i<=1.;i++){float id=id0+i,a=h1(id+l*9.+2.);if(a<.30)continue;vec2 p=vec2(u.x+l*3.-(id+.5+.3*(a-.5))*cw,u.y-g+.03);if(p.y>.48||p.y<-.08||abs(p.x)>.40)continue;
-          for(float j=0.;j<5.;j++){float s=h1(id*3.1+j+l),an=(j-2.)*.30+.10*(s-.5)+W*.03*sin(T*.5+j+id),H=(.16+.20*s)*(.7+.5*l),r=.026+.022*h1(j+id*7.);vec2 d=vec2(sin(an),cos(an));float t=clamp(dot(p,d),0.,H),q=length(p-d*t)-r*(.8+.4*t/H);
-            vec3 cc=qc(a*3.+j*.07);float m=smoothstep(.006,-.006,q);c=mix(c,cc*(.14+.55*t/H)*(.45+.55*L)+cc*exp(-max(-q,0.)*95.)*(.5+.5*bs),m*.86);}}}
-      float s=smoothstep(.012,-.02,u.y-g);c=mix(c,k+glow*.10*exp(-abs(u.y-g)*26.)*(.4+.6*L),s);}
-    c+=(E==2?qc(.1+u.x*.2):mix(glow,vec3(.8,.9,1.),.6))*(dots(u+vec2(T*.012,-T*.018),7.,.30)*.35+dots(u+vec2(-T*.02,-T*.03)+4.,4.,.25)*.30)*(.5+1.6*hi)*(E==2?1.5:.8);
-    return c;}
-  if(E==3||E==4){
-    float n=E==4?1.:0.,f=fbm(u*1.2+vec2(T*.03,0.));
-    vec3 mist=n>.5?mix(vec3(.010,.022,.085),vec3(.035,.085,.24),L):mix(vec3(.035,.11,.12),vec3(.30,.74,.46),L),dark=n>.5?vec3(.002,.004,.018):vec3(.004,.050,.060);
-    vec3 c=mix(mist*.72,mist*1.15,smoothstep(-.9,.7,u.y)*(.7+.6*f));vec2 sp=vec2(.42*asp,.55);
-    if(n>.5){float d=length(u-sp);c+=vec3(.55,.65,.95)*(smoothstep(.125,.115,d)*.9+.16*exp(-d*3.2));c+=vec3(.6,.7,1.)*dots(u,9.,.35)*.5*smoothstep(0.,.5,u.y);}
-    else c+=vec3(1.,.66,.26)*(.75*exp(-length(u-sp)*1.7)+.5*exp(-length(u-sp)*5.))*L;
-    c=trunks(u,mist,dark,c,n*40.);
-    float r=rays(u,.75*asp,1.3);c+=(n>.5?vec3(.06,.10,.26):vec3(.85,.72,.26)*L)*r*(.26+.45*bs)*smoothstep(-1.1,.9,u.y);
-    vec4 b=blades(u,.085,.10,.34,.010,53.+n,-1.02);c=mix(c,mix(dark,mix(mist,qc(b.z),.35)*.45,b.x)+mist*b.y*.22*b.x,b.a*.95);return c;}
-  // himmel: äng i solnedgång eller fjäll under norrsken
-  vec3 c;
-  if(E==5){
-    c=mix(mix(vec3(.26,.07,.16),vec3(1.,.50,.26),L),mix(vec3(.03,.03,.16),vec3(.30,.34,.82),L),smoothstep(-.35,.95,u.y+.10*sin(u.x*.8)));
-    vec2 sp=vec2(-.32*asp,-.02);float d=length(u-sp);c+=vec3(1.,.55,.28)*(.55*exp(-d*2.3)+smoothstep(.215,.205,d)*.45)*(.35+.65*L)*(1.+.25*bs);
-    c=mix(c,mix(c,vec3(1.,.72,.66),.5),smoothstep(.48,.72,fbm(vec2(u.x*.8+T*.02,u.y*2.6)))*.55*smoothstep(-.1,.4,u.y));
-    for(float l=0.;l<3.;l++){float g=-.16-.22*l+.13*sin(u.x*(1.1+.3*l)+l*2.3)+.04*sin(u.x*3.1+l);vec3 k=mix(vec3(.62,.24,.42),vec3(.035,.10,.085),.25+.36*l)*(.28+.72*L);c=mix(c,k+vec3(1.,.5,.3)*.20*exp(-abs(u.y-g)*16.)*(1.-l*.25)*L,smoothstep(.006,-.006,u.y-g));}
-    for(float l=0.;l<2.;l++){vec4 b=blades(u+vec2(l*5.,0.),.075+.035*l,.16,.50+.16*l,.009+.005*l,70.+l*13.,-1.03);vec3 k=mix(vec3(.010,.045,.040),vec3(.22,.42,.14),b.x*.8)*(.35+.65*L);
-      k+=mix(vec3(1.,.7,.35),qc(b.z*2.),.65)*(b.y*.30*b.x+smoothstep(.80,.97,b.x)*.75);c=mix(c,k,b.a*.95);}
-    return c;}
-  float hz=-.38;vec2 w=u;float wat=0.;if(u.y<hz){wat=1.;w.y=2.*hz-u.y;w.x+=.018*sin(u.y*70.+T*1.2)*(hz-u.y)*3.;w.y*=1.;}
-  c=mix(mix(vec3(.02,.05,.13),vec3(.10,.22,.42),L),mix(vec3(.003,.006,.04),vec3(.02,.05,.20),L),smoothstep(-.4,.9,w.y))+vec3(.7,.8,1.)*dots(w,10.,.45)*.55*smoothstep(0.,.5,w.y);
-  for(float i=0.;i<3.;i++){float x=w.x*(.8+.15*i)+T*.02*(i-1.),y0=.16+.20*i+.16*sin(x*1.5+i*2.+T*.07)+.08*sin(x*3.3-T*.09+i),d=w.y-y0;
-    float a=exp(-max(d,0.)*(2.3-.3*i))*smoothstep(-.035,.03,d)*(.35+.65*pow(.5+.5*sin(x*21.+sin(x*5.+T*.3)*2.+i*3.),1.5));c+=qc(.15+.2*i+d*.35+T*.006)*a*(.24+.55*bs+.25*md);}
-  for(float l=0.;l<3.;l++){float x=w.x*(1.1+.25*l)+l*4.3,g=hz+.02+(.40-.13*l)*(.25+.75*abs(fract(x*.55+.13*sin(x*1.7))*2.-1.))*(.6+.6*ns(vec2(x*.9,l)))-.04*ns(vec2(x*6.,l));vec3 k=mix(vec3(.10,.17,.33),vec3(.006,.014,.045),.3+.35*l)*(.4+.6*L);
-    c=mix(c,k+qc(.2+l*.1)*.12*exp(-abs(w.y-g)*24.),smoothstep(.006,-.006,w.y-g));}
-  if(wat>.5)c=c*(.58+.20*ns(vec2(u.x*2.2+T*.1,u.y*46.+T*.25)))+vec3(.004,.010,.030);return c;}
-void main(){vec2 u=(gl_FragCoord.xy/R*2.-1.)*vec2(R.x/R.y,1.);u.x/=mix(1.,V,.35);vec3 c=pow(max(land(u),0.),vec3(1./2.2));
-  float g=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));O=vec4(c*fade+(g-.5)/170.,1.);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*ns(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.1;a*=.5;}return v;}
+vec3 pal(float x){x=fract(x)*18.;int k=int(x);return mix(Q[k%18],Q[(k+1)%18],fract(x));}
+float g2(float x){return exp(-x*x);}
+float rays(vec2 u,float ox,float oy,float f){vec2 d=vec2(u.x-ox,oy-u.y);float a=atan(d.x,max(d.y,.05))*f,r=.5+.25*sin(a*6.+T*.16)+.15*sin(a*11.-T*.11+1.7)+.10*sin(a*19.+T*.07+4.);return pow(clamp(r,0.,1.),3.);}
+// glasstavar och slingor: bara kanten lyser
+vec3 stav(float d,float r,vec3 c){float t=clamp(-d/r,0.,1.),s=1.-t;return c*(step(d,0.)*(.05+.75*s*s*s*s)+.35*exp(-max(d,0.)*26.));}
+void main(){
+  float asp=R.x/R.y;vec2 u=(gl_FragCoord.xy/R*2.-1.)*vec2(asp,1.);float y=u.y*.5+.5,li=.35+1.15*L;
+  vec3 a=pal(H+.02+.05*u.x),b=pal(H+.30+.04*u.y),c=pal(H+.62),col;
+  float f=fbm(u*.75+vec2(T*.02,-T*.015)),f2=fbm(u*1.5+f*1.3-vec2(T*.02,T*.01));
+  vec3 djup=vec3(.0012,.002,.0075);
+  if(E==0){ // öppet hav: ljus uppifrån som löses upp i mörkret
+    col=djup+a*.15*pow(y,2.2)*(.5+f)+b*.055*smoothstep(.9,.1,y)*f2;
+    col+=mix(a,vec3(.5,.75,1.),.35)*rays(u,-.3*asp,1.7,1.)*pow(y,1.5)*(.30+.45*bs);
+    col+=a*.35*g2((u.y-1.12)*1.9)*(.6+.8*f2);
+  }else if(E==1){ // akvarium: lampljus, vattenyta och glasram
+    float yt=.80+.014*sin(u.x*3.1+T*.5)+.010*sin(u.x*7.3-T*.7),d=u.y-yt;
+    col=djup+mix(a,b,y)*.055*(.3+f)+c*.10*g2((u.y+1.05)*1.9)*(.6+.6*f2);
+    col+=mix(b,vec3(1.,.9,1.),.25)*.15*exp(-length((u-vec2(0.,.95))*vec2(.8/asp,1.1))*2.3)*(1.+.9*bs);
+    col+=mix(a,vec3(.8,.9,1.),.4)*rays(u,0.,1.35,1.5)*smoothstep(-1.,.8,u.y)*.13*(1.+bs);
+    col=mix(col,djup+b*.03,smoothstep(0.,.02,d));col+=mix(a,vec3(.9,.95,1.),.5)*(.75*g2(d*70.)+.16*exp(-abs(d)*14.))*(.55+.45*sin(u.x*4.+T*.3));
+    vec2 q=abs(u)-vec2(asp-.20,.80);float k=length(max(q,0.))+min(max(q.x,q.y),0.)-.14;col+=mix(b,vec3(.85,.92,1.),.45)*(.26*g2(k*60.)+.05*exp(-abs(k)*16.))*(.35+.65*smoothstep(-.6,.9,sin(atan(u.y,u.x)*2.+.8)));col*=1.-.75*smoothstep(.0,.05,k);
+  }else if(E==2){ // berg under vattnet
+    col=djup+a*.13*pow(y,1.5)*(.5+f);col+=mix(a,vec3(.6,.8,1.),.3)*rays(u,.35*asp,1.6,1.)*pow(y,1.2)*(.24+.4*bs);
+    for(float l=0.;l<4.;l++){float x=u.x*(.55+.22*l)+l*7.3+T*.004*(l+1.),h=-.18-.24*l+(.78-.13*l)*pow(fbm(vec2(x,l*3.)),1.35)*1.5-.28,d=u.y-h;vec3 k=mix(a*.055,djup,.30+.22*l)*(.6+.5*f2),e=pal(H+.08+.13*l+u.x*.03);
+      col=mix(col,k+e*(.20*exp(d*30.)+.06*exp(d*7.))*(1.-.16*l)*(.7+.7*bs),smoothstep(.006+.008*(3.-l),-.004,d));col+=e*.035*exp(-abs(d)*9.);}
+  }else if(E==3){ // korallrev av glasrör, ringar och solfjädrar
+    col=djup+a*.12*pow(y,1.6)*(.5+f)+b*.05*f2;col+=mix(a,vec3(.5,.9,1.),.3)*rays(u,-.15*asp,1.6,1.2)*y*(.22+.4*bs);
+    for(float l=0.;l<2.;l++){float cw=.72+.2*l,x0=u.x+l*4.1,id0=floor(x0/cw);for(float i=-1.;i<=1.;i++){float id=id0+i,s=h1(id+l*11.);vec2 p=vec2(x0-(id+.5+.35*(s-.5))*cw,u.y+1.04-.05*l);vec3 e=pal(H+s*.9);
+        if(s<.55)for(float j=0.;j<6.;j++){float r0=h1(id*5.3+j+l),an=(j-2.5)*.24+.05*W*sin(T*.4+j+id),hh=(.20+.42*r0)*(1.05-.25*l),r=.030+.030*h1(j*3.+id);vec2 dd=vec2(sin(an),cos(an));float t=clamp(dot(p,dd),0.,hh);col=col*(1.-.45*smoothstep(.01,-.02,length(p-dd*t)-r))+stav(length(p-dd*t)-r,r,pal(H+s*.9+j*.03))*(.28+.20*l)*(.4+.9*t/hh)*(1.+bs);}
+        else{float r=length(p),an=atan(p.x,p.y),R0=.38+.26*h1(id*2.1);float m=smoothstep(R0,R0-.05,r)*smoothstep(1.15,.9,abs(an)),ln=pow(.5+.5*cos(an*26.+sin(r*16.+id)*1.4+W*.25*sin(T*.5+r*5.)),7.);col+=e*m*(.16*ln*(.3+r*1.6)+.02)*(1.+bs)+e*.30*g2((r-R0+.03)*34.)*smoothstep(1.2,.8,abs(an));}}}
+  }else if(E==4){ // djuphav
+    col=djup*.5+b*.045*pow(f2,2.)*2.+c*.10*pow(fbm(u*.9+7.-T*.02),3.)*3.;col+=a*.05*g2(length(u-vec2(.5*asp*sin(T*.05),-.3))*1.3)*(1.+2.*bs);
+  }else if(E==5){ // nattmoln
+    vec2 m=u*.62+vec2(T*.035,-T*.010);float w=fbm(m+.9*fbm(m*.8-T*.015)),n=fbm(m*1.9+w*1.4+7.),d=smoothstep(.26,.74,w*.72+n*.30);vec3 k=pal(H+.1+w*.55+u.y*.08);
+    col=mix(djup,k*.13+vec3(.003,.003,.014),d*d)+k*.17*pow(d,3.)*(1.+.8*bs);
+  }else{ // under isen
+    float d=.62+.10*sin(u.x*1.3+1.)+.06*sin(u.x*3.1)-u.y;vec2 q=vec2(u.x*1.6+.15*sin(u.y*5.),u.y*3.2);vec2 ip=floor(q),fp=fract(q);float m1=9.,m2=9.;for(float i=-1.;i<=1.;i++)for(float j=-1.;j<=1.;j++){vec2 o=vec2(i,j),r=o+vec2(hs(ip+o),hs(ip+o+9.1))*.9-fp;float l=dot(r,r);if(l<m1){m2=m1;m1=l;}else m2=min(m2,l);}
+    float sp=sqrt(m2)-sqrt(m1),is=smoothstep(.10,-.30,d);vec3 k=mix(a,vec3(.55,.85,1.),.45);
+    col=djup+a*.10*pow(y,1.4)*(.5+f)+k*.30*exp(-max(d,0.)*3.2)*(.5+.8*f2)*(1.+.7*bs);col+=k*is*(.05+.10*f2+.34*exp(-sp*26.));col+=k*rays(u,.1*asp,1.5,1.3)*y*.20*(1.+bs);}
+  // mörk, mjuk botten
+  if(E==0||E==1||E==3||E==6){float g=-.95+.05*sin(u.x*1.4+.6)+.025*sin(u.x*3.3),d=u.y-g;col=mix(col,djup+b*.025,smoothstep(.03,-.03,d)*.9);col+=b*.10*exp(-abs(d)*22.)*(.5+.6*f2);
+    // gräs av ljus
+    float cw=.16,id0=floor(u.x/cw);if(E!=3)for(float i=-1.;i<=1.;i++){float id=id0+i,s=h1(id+3.);if(s<.35)continue;float hh=.16+.42*s*s,t=clamp((u.y-g)/hh,0.,1.),x=u.x-(id+.5+.4*(s-.5))*cw-W*t*t*hh*.5*sin(T*.5+id+t*2.2);if(u.y<g||t>=1.)continue;float r=.016*(1.-t*t)*(.6+s);col+=pal(H+.3+s*.3)*(.24*g2((abs(x)-r)/.0075)+.05*step(abs(x),r))*(.25+t)*(1.-t*.5)*(1.+bs);}}
+  O=vec4(col*li,1.);}
 </script>
-<script id="nvs" type="x-shader">#version 300 es
+<script id="hvs" type="x-shader">#version 300 es
 precision highp float;
 layout(location=0) in vec4 a; layout(location=1) in vec4 b; layout(location=2) in vec4 c;
-uniform float V,asp,H; out vec2 p; flat out vec4 B,C; flat out float px;
-void main(){vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;p=q*(b.z<.5||b.z>1.5&&b.z<3.5?vec2(2.05,1.65):vec2(1.7));if(b.z>2.5&&b.z<3.5)p=q*vec2(1.25,2.2);
-  B=b;C=c;px=2./(H*V*a.z);vec2 s=p*vec2(b.x,1.)*a.z;float k=cos(a.w),n=sin(a.w);s=vec2(k*s.x-n*s.y,n*s.x+k*s.y)+a.xy;gl_Position=vec4(s*V/vec2(asp,1.),0.,1.);}
+uniform float V,asp,HH; out vec2 p; flat out vec4 B,C; flat out float px;
+void main(){vec2 e=b.z<.5?vec2(2.2,1.9):b.z<1.5?vec2(1.3,.8):b.z<2.5?vec2(2.0,1.7):b.z<3.5?vec2(1.35,2.5):b.z<4.5?vec2(2.6,.9):b.z<5.5?vec2(2.1,1.1):vec2(1.5);
+  p=(vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.)*e;B=b;C=c;px=2./(HH*V*a.z);vec2 s=p*vec2(b.x,c.w)*a.z;float k=cos(a.w),n=sin(a.w);s=vec2(k*s.x-n*s.y,n*s.x+k*s.y)+a.xy;gl_Position=vec4(s*V/vec2(asp,1.),0.,1.);}
 </script>
-<script id="nfs" type="x-shader">#version 300 es
+<script id="hfs" type="x-shader">#version 300 es
 precision highp float;
-in vec2 p; flat in vec4 B,C; flat in float px; out vec4 O; uniform vec3 Q[8],FG; uniform float hi,fade,L;
-// B: vändning, fas, djur, avstånd   C: färg 1, färg 2, glöd, frö
-vec3 cA,cB;vec3 col=vec3(0.);float al=0.;float soft;
-void put(vec3 c,float a){a=clamp(a,0.,1.);col=mix(col,c,a);al=al+a*(1.-al);}
-float ed(float d){float w=px*.9+soft;return smoothstep(w,-w,d);}
-float rim(float d,float k){return exp(-max(-d,0.)*k);}
-// fena som en solfjäder: a = fäste, t0 = riktning, sp = bredd, R = längd
-void fin(vec2 a,float t0,float sp,float R,float r0,float nr,float fl,float op,float mixo){
+in vec2 p; flat in vec4 B,C; flat in float px; out vec4 O;
+uniform vec3 Q[18]; uniform vec2 R; uniform float T,H,level,high; uniform sampler2D A;
+// B: förkortning, fas, sort, avstånd (0 nära, 1 långt bort)   C: färgläge, frö, energi, spegling
+vec3 pal(float x){x=fract(x)*18.;int k=int(x);return mix(Q[k%18],Q[(k+1)%18],fract(x));}
+float band(float x,float y,float w){x=(x-y)/w;return exp(-x*x);}
+vec3 add=vec3(0.);float al=0.,aa,en,ph;vec2 ld;
+// samma glas som kapslarna i Flytande glas: mörkt inuti, ljus kant på en sida, bakgrunden bryts i det
+void glas(float d,float rad,float hue,float st){
+  vec2 g=vec2(dFdx(d),dFdy(d));g/=max(length(g),1e-6);float m=smoothstep(aa,-aa,d)*st,t=clamp(-d/rad,0.,1.),s=1.-t,s2=s*s,s3=s2*s,fr=1.-sqrt(max(0.,1.-s2*s2*.98));fr*=sqrt(fr);
+  float lit=clamp(.5+.5*dot(g,ld),0.,1.),l2=lit*lit,il=1.-lit,wd=max(aa*.9,.011),dir=.06+.94*l2*lit+.26*il*il*il*il;
+  vec3 tint=pal(hue+.06*g.y*s),hot=mix(tint,vec3(.8,.88,1.),.34);
+  vec3 c=hot*(band(d,-wd,wd)+.30*band(t,.12,.03)+.5*s3*s3*s3)*dir*(.34+.22*level+1.1*en+.5*high*l2)+tint*(s2*(.035+.15*l2)*(.5+level)+en*(.05+.35*s3));
+  vec2 q=gl_FragCoord.xy/R-g*s3*(1.-s3*s3)*.045;vec3 tr=mix(vec3(.80),vec3(.26),fr)*(.775+.3*tint);
+  float a=m*(1.-.42*mix(.85,.3,fr));add=add*(1.-a)+m*c+m*.55*tr*texture(A,q).rgb;al=al+a*(1.-al);
+  add+=tint*(1.-smoothstep(aa,-aa,d))*exp(-max(d,0.)*9.)*(.018+.16*en)*st;}
+// slöja av ljustrådar, utbredd som en solfjäder
+void veil(vec2 a,float t0,float sp,float L,float r0,float nr,float fl,float hue,float st){
   vec2 q=p-a;float r=length(q),t=atan(q.y,q.x)-t0;t=mod(t+3.14159,6.28318)-3.14159;
-  float ph=B.y;t+=fl*(.20*sin(ph*.9-r*2.6)+.10*sin(ph*.55+r*3.9+1.))*smoothstep(.1,1.1,r);
-  float e=t/sp;if(abs(e)>1.35||r>R*1.3)return;
-  float Rr=R*(1.04-.24*e*e+.09*sin(e*2.6+ph*.45)+.045*sin(e*7.3-ph*.3+a.x*9.)+.022*abs(sin(e*nr*.5)));float d=max(r-Rr,(abs(e)-1.)*r*sp*.8);d=max(d,r0-r);
-  float m=ed(d),ray=.5+.5*cos(e*nr+.9*sin(e*5.+a.y*7.)),u=clamp(r/Rr,0.,1.),veck=sin(e*8.5-r*3.2+ph*.7)*.5+.5;ray=mix(.5,ray,smoothstep(.12,.6,u)*.72);
-  vec3 c=mix(cA,cB,smoothstep(.18,.95,u+mixo+.10*sin(e*5.+ph*.3)));
-  vec3 lit=mix(c,vec3(.93,.94,1.),.30);
-  c=c*(.40+.26*ray+.34*veck)+lit*(.20*pow(ray,4.)*u+.16*pow(veck,3.)*u)+lit*rim(d,15.)*(.50+.5*hi);
-  put(c,m*op*mix(.92,.50+.28*ray,smoothstep(.1,.9,u)));}
-void eye(vec2 e,float r){float d=length(p-e)-r;put(vec3(.93,.95,1.),ed(d)*.9);put(vec3(.01,.01,.04),ed(length(p-e-vec2(r*.12,0.))-r*.68));put(vec3(1.),ed(length(p-e-vec2(r*.25,r*.28))-r*.22));}
-void body(float h0,float x0,float x1,vec2 q,float bell){ // kropp av glas: mörkare rygg, ljus kant, mjuk glans
-  float t=(q.x-x0)/(x1-x0),h=h0*pow(clamp(t,0.,1.),.52)*pow(clamp(1.-t,0.,1.),.44)*1.95+.045*smoothstep(.0,.1,t)*(1.-t);
-  float d=max(abs(q.y+.02*sin(t*3.))-h,max(x0-q.x,q.x-x1));d*=.9;float m=ed(d),y=q.y/max(h,.02);
-  vec3 c=mix(cA,cB,smoothstep(.45,1.,t)*.75+bell*smoothstep(.1,-1.,y));c*=.58+.30*y*y+.12*y;
-  float sc=sin(q.x*64.+sin(q.y*58.)*1.6)*.5+.5;c+=mix(cA,vec3(1.),.35)*.10*sc*smoothstep(.02,.3,t)*smoothstep(.95,.6,t);
-  c+=mix(cA,vec3(.93,.95,1.),.55)*(.75+.4*hi)*rim(d,24.)+vec3(1.)*.22*exp(-pow((y-.48)*4.6,2.))*smoothstep(.05,.4,t)*smoothstep(1.,.7,t);
-  put(c,m*.97);}
+  t+=fl*(.24*sin(ph*.9-r*2.5)+.11*sin(ph*.53+r*3.7+1.))*smoothstep(.05,1.1,r);
+  float e=t/sp,rr=L*(1.05-.26*e*e+.10*sin(e*2.4+ph*.45)+.05*sin(e*6.3-ph*.3+a.x*9.)),u=clamp(r/rr,0.,1.),d=max(max(r-rr,(abs(e)-1.)*r*sp*.7),r0-r);
+  float m=smoothstep(.04+aa,-.05-aa,d)*step(abs(t),sp*1.5),w=px*nr/(max(r,.05)*sp)*1.6+.0,ln=pow(.5+.5*cos(e*nr+1.1*sin(e*4.+a.y*5.)),mix(9.,2.,clamp(w*.35+C.x*0.+B.w*.8,0.,1.))),fo=pow(.5+.5*sin(e*6.5-r*3.+ph*.6),3.);
+  vec3 c=pal(hue+.16*u),h=mix(c,vec3(.8,.88,1.),.30);float ed=band(r-rr,-.02,.022+aa)*smoothstep(1.05,.75,abs(e));
+  add=add*(1.-m*(.08+.16*fo)*st)+st*m*(h*ln*(.085+.13*u)*(1.-.35*u*u)+c*fo*(.055+.10*u)+c*.014)*(.75+.5*level+2.*en)+st*h*ed*(.20+.16*level+.6*en)*(.45+.55*fo);al=al+m*(.06+.16*fo)*st*(1.-al);}
 void main(){
-  int k=int(B.z+.5);float ph=B.y,far=B.w;cA=Q[int(C.x+.5)];cB=Q[int(C.y+.5)];soft=far*far*.030;float glow=0.,dd=9.;
-  if(k==0){ // slöjfisk
-    vec2 q=p;q.y-=.055*sin(ph-q.x*2.3)*smoothstep(.9,-.8,q.x);
-    fin(vec2(-.36,.02),3.24,1.30,1.42,.0,58.,1.15,.95,0.);
-    fin(vec2(.16,-.20),2.02,.60,1.02,.27,30.,.8,.90,.05);
-    fin(vec2(.14,.28),-2.02,.66,1.46,.32,42.,.95,.92,.10);
-    fin(vec2(.44,-.10),-2.10,.17,.78,.02,7.,1.3,.90,.35);
-    body(.215,-.62,.90,q,.55);eye(vec2(.655,.045+.055*sin(ph-1.5)*.1),.046);
-    fin(vec2(.34,-.03),2.75+.35*sin(ph*2.1),.55,.36,.0,15.,.5,.72,.25);dd=length(p*vec2(.62,.8))-.55;
-  }else if(k==1){ // liten fisk
-    vec2 q=p;q.y-=.13*sin(ph-q.x*2.7)*smoothstep(1.,-.9,q.x);
-    float u=(-.52-q.x)/.62,y=abs(q.y),d=max(max(y-(.05+.50*pow(clamp(u,0.,1.),1.15)),-u*.6),(u-1.+.62*(1.-smoothstep(0.,.5,y)))*.6);
-    vec3 c=mix(cA,cB,clamp(u,0.,1.));put(c*(.55+.25*sin(atan(q.y,q.x+.3)*40.))+vec3(.93,.95,1.)*.5*rim(d,16.),ed(d)*.86);
-    float ht=q.x-.05,fd=max(abs(ht)-.42,abs(q.y)-(.36+.20*smoothstep(.40,-.25,ht)-.5*ht*ht));put(mix(cA,cB,.6)*.75+.35*rim(fd,16.),ed(fd)*.60);
-    body(.30,-.62,.92,q,.8);eye(vec2(.62,.07),.062);dd=length(p*vec2(.7,1.))-.45;
-  }else if(k==2){ // rocka, sedd snett uppifrån
-    float fl=sin(ph*.8),y=abs(p.y)/(.80+.20*cos(ph*.8)),lead=.55-.62*pow(y,1.5)-.10*fl*y,trail=-.42+.30*sin(min(y,1.3)*2.4)-.40*y*y*.55;
-    trail=mix(trail,lead-.01,smoothstep(.55,1.42,y));float d=max(max(p.x-lead,trail-p.x),y-1.42)*.75;float tl=abs(p.y-.05*sin(ph*.7+p.x*3.))-.020*(1.+(p.x+.4)/1.5);tl=max(tl,max(p.x+.3,-1.9-p.x));put(cA*.8+.3,ed(tl)*.8);
-    vec3 c=mix(cA,cB,smoothstep(.1,1.3,y+.2*p.x));c*=.40+.26*smoothstep(1.,0.,abs(p.x-.05)+y*.4)+.10*fl*y;c+=mix(cB,vec3(.94,.95,1.),.6)*rim(d,15.)*(.8+.4*hi);
-    put(c,ed(d)*.93);for(int i=0;i<2;i++){float s=i==0?1.:-1.;put(vec3(.94,.96,1.),ed(length((p-vec2(.22,s*.24))*vec2(1.,1.6))-.085)*.35);}
-    dd=length(p*vec2(.9,.62))-.5;
-  }else if(k==3){ // manet
-    float b=.5+.5*sin(ph),w=.62*(1.-.16*b),h=.60*(1.+.14*b);vec2 q=p-vec2(0.,.72);
-    for(int i=0;i<7;i++){float f=float(i)-3.,y=(.72-p.y)/2.6,x=p.x-f*.155*(1.-.15*b)-(.10+.16*y)*sin(p.y*3.2+ph*.8+f*.9)*y*2.2,lw=.010+.022*(mod(f,2.)==0.?1.:.35)*(1.-y);
-      if(y>0.&&y<1.){float d=abs(x)-lw;put(mix(cB,cA,y)*.8+.35*rim(d,60.),ed(d)*(1.-y)*(1.-y)*.75);glow+=.02*exp(-abs(x)*22.)*(1.-y);}}
-    float sk=.07*cos(atan(q.x,abs(q.y)+.2)*9.),d=max(length(q*vec2(1./w,1./(q.y>0.?h:.30)))-1.,-(q.y+.20+sk*.6))*.5;float r=length(q/vec2(w,h));
-    vec3 c=mix(cB,cA,smoothstep(0.,1.1,r))*(.30+.25*r);c+=mix(cA,vec3(.94,.95,1.),.6)*(rim(d,12.)*.9+.16*pow(.5+.5*cos(atan(q.x,q.y+.35)*16.),3.));c+=cB*.8*exp(-length((q-vec2(0.,.12))*vec2(1.,1.5))*6.)*(1.+b);
-    put(c,ed(d)*.74);dd=length(q)-.5;
-  }else if(k==4){ // fågel
-    vec2 q=p;q.y-=.06*sin(ph*1.6);
-    for(int i=0;i<2;i++){float g=.34+.66*sin(ph*1.6-.35*float(1-i)),sg=g<0.?-1.:1.,ln=1.42*max(abs(g),.20)*(i==0?.88:1.),u=clamp(q.y*sg/ln,0.,1.),cx=.10+.16*sin(u*3.14)-.62*u*u+(i==0?.13:0.),ch=.27*pow(1.-u,.60)+.02;
-      float d=max(max(q.x-cx-ch*.55,cx-ch*1.15-.05*abs(sin(u*22.))*u-q.x),max(-q.y*sg,q.y*sg-ln))*.72;vec3 c=mix(cA,cB,smoothstep(.1,1.,u))*(i==0?.42:.80);
-      c+=vec3(.94,.95,1.)*(.55*rim(d,16.)+.10*pow(.5+.5*cos(u*34.+(q.x-cx)*16.),3.)*u);put(c,ed(d)*.95);
-      if(i==0){float t=(-.30-q.x)/.58,td=max(abs(q.y+.02)-(.035+.17*clamp(t,0.,1.)),max(-t,t-1.+.16*(1.-abs(q.y)*5.))*.5);put(mix(cA,cB,.7)*.75+.35*rim(td,18.),ed(td)*.9);
-        float bd=(length(vec2((q.x-.10)*.34,q.y))-.155+.03*smoothstep(.1,-.4,q.x));put(mix(cB,cA,smoothstep(-.10,.10,q.y))*.72+vec3(.93,.95,1.)*.55*rim(bd,22.),ed(bd));
-        float hd=length(q-vec2(.50,.07))-.135;put(cA*.78+vec3(.93,.95,1.)*.5*rim(hd,20.),ed(hd));float bk=max(abs(q.y-.06)-.05*(1.-(q.x-.61)/.17),max(.60-q.x,q.x-.78));put(vec3(1.,.66,.24),ed(bk));eye(vec2(.545,.10),.030);}}
-    dd=length(p)-.5;
-  }else if(k==5){ // fjäril
-    float f=.28+.72*abs(cos(ph*1.3));vec2 q=vec2(abs(p.x)/f,p.y);float s=.72,cc=.69;vec2 a=mat2(cc,-s,s,cc)*(q-vec2(.47,.40)),b=mat2(.83,.56,-.56,.83)*(q-vec2(.34,-.42));
-    float d1=length(a/vec2(.44,.74))-1.+.05*sin(atan(a.y,a.x)*5.),d2=length(b/vec2(.36,.50))-1.+.06*sin(atan(b.y,b.x)*6.);d1*=.42;d2*=.34;
-    vec3 c=mix(cB,cA,smoothstep(0.,1.1,length(q-vec2(.5,-.4))));put(c*.62+vec3(.94,.95,1.)*.55*rim(d2,16.),ed(d2)*.90);
-    float v=pow(.5+.5*cos(atan(q.y+.05,q.x)*22.),8.);c=mix(cA,cB,smoothstep(.2,1.15,length(q)));put(c*(.55+.3*f)+.16*v+vec3(.94,.95,1.)*.6*rim(d1,15.),ed(d1)*.93);put(mix(cB,vec3(1.),.5),ed(length(q-vec2(.72,.62))-.10)*.55);
-    float bd=length(vec2(p.x,p.y-clamp(p.y,-.42,.40)))-.045;put(vec3(.03,.02,.08)+.25*rim(bd,50.),ed(bd));dd=length(p)-.6;
-  }else if(k==6){ // löv
-    float f=cos(ph*.7);f=sign(f)*max(abs(f),.14);vec2 q=vec2(p.x/f,p.y);float d=(length(vec2(abs(q.x)+.42,q.y))-.98)*abs(f);vec3 c=mix(cA,cB,smoothstep(-.9,.9,q.y));
-    c*=.62+.25*sign(f)*sign(q.x);c+=vec3(1.)*.18*smoothstep(.03,.0,abs(q.x))+.07*sin((q.y+abs(q.x)*1.2)*30.);put(c+mix(c,vec3(1.),.5)*.6*rim(d,16.),ed(d)*.94);dd=9.;
-  }else if(k==7){ // eldfluga
-    float r=length(p),b=.35+.65*pow(.5+.5*sin(ph*1.1),2.);put(mix(cA,vec3(1.),.75),ed(r-.07)*b);glow=(.55*exp(-r*3.2)+.5*exp(-r*9.))*b*smoothstep(1.7,1.,r);dd=9.;cB=cA;
-  }else{ // bubbla
-    float r=length(p),d=r-.62;vec3 c=mix(cA,cB,.5+.5*p.y)*.35;c+=vec3(.94,.96,1.)*rim(d,11.)*.9;put(c,ed(d)*(.16+.6*rim(d,9.)));put(vec3(1.),ed(length((p-vec2(-.22,.27))*vec2(1.,1.5))-.10)*.8);dd=9.;}
-  glow+=C.z*.30*exp(-max(dd,0.)*3.6)*smoothstep(1.64,1.05,max(abs(p.x)*.8,abs(p.y)));
-  col=mix(col,FG,far*.62);float A=al*(1.-.35*far);
-  vec3 g=pow(mix(cA,cB,.5),vec3(1./2.2))*glow*(1.-.6*far)*(.55+.45*L);O=vec4((pow(max(col,0.),vec3(1./2.2))*A+g)*fade,A*fade);}
+  int k=int(B.z+.5);ph=B.y;float far=B.w,hu=H+C.x;aa=px*1.3+far*far*.045;en=C.z;ld=vec2(cos(T*.07+C.y),sin(T*.07+C.y));
+  if(k==0){ // slöjfisk: en glasdroppe med slöjor av ljus
+    vec2 q=p;q.y-=.07*sin(ph-q.x*2.1)*smoothstep(1.,-.8,q.x);
+    veil(vec2(-.34,0.),3.14159,1.18,1.62,.02,52.,1.15,hu+.10,1.);
+    veil(vec2(.10,-.10),2.12,.50,1.18,.20,26.,.9,hu+.20,.85);
+    veil(vec2(.06,.14),-2.14,.56,1.56,.22,34.,1.05,hu+.24,.9);
+    float t=clamp((q.x+.62)/1.30,0.,1.),h=.37*pow(t,.72)*pow(1.-t,.42);glas(max(abs(q.y)-h,max(-.62-q.x,q.x-.68))*.88,.15,hu,1.);
+  }else if(k==1){ // stim: små glasskärvor
+    vec2 q=p;q.y-=.10*sin(ph-q.x*3.)*smoothstep(.9,-1.,q.x);float t=clamp((q.x+.95)/1.75,0.,1.),h=.26*pow(t,.9)*pow(1.-t,.45)*1.5;
+    glas(max(abs(q.y)-h,max(-.95-q.x,q.x-.8))*.85,.13,hu,1.);add+=pal(hu+.1)*.35*exp(-length(q*vec2(.9,2.6))*3.)*(.3+2.*en);
+  }else if(k==2){ // rocka: en vinge av glas
+    float fl=sin(ph*.8),y=abs(p.y)/(.78+.22*cos(ph*.8)),lead=.52-.60*pow(y,1.55)-.12*fl*y,trail=-.40+.28*sin(min(y,1.3)*2.4)-.22*y*y;trail=mix(trail,lead-.01,smoothstep(.5,1.5,y));
+    float d=max(max(p.x-lead,trail-p.x),y-1.5)*.72;float sv=abs(p.y-.06*sin(ph*.7+p.x*3.));add+=pal(hu+.2)*.30*band(sv,0.,.012+aa)*smoothstep(-1.95,-.4,p.x)*step(p.x,-.3);
+    glas(d,.26,hu+.10*y,1.);float m=smoothstep(.02,-.10,d);add+=m*pal(hu+.2*y)*(.11*pow(.5+.5*cos((p.x-lead)*34.+y*3.),8.)+.05*pow(.5+.5*sin(y*5.-ph*.8),3.))*(.7+level+2.*en);
+  }else if(k==3){ // manet: glasklocka och trådar
+    float b=.5+.5*sin(ph),w=.66*(1.-.18*b),h=.62*(1.+.16*b);vec2 q=p-vec2(0.,1.05);
+    for(int i=0;i<9;i++){float f=float(i)-4.,y=clamp((1.0-p.y)/(2.6+.7*sin(f*2.3)),0.,1.),x=p.x-f*.13*(1.-.18*b)*(1.-.35*y)-(.05+.34*y)*sin(p.y*2.3+ph*.7+f*.7)*y;
+      float l=band(x,0.,.011+aa+.012*y)*step(p.y,1.)*pow(1.-y,1.6);add+=pal(hu+.12+.10*y+f*.01)*l*(.30+.5*pow(.5+.5*sin(y*16.+ph*1.4+f),4.))*(.7+level+1.8*en);}
+    vec2 n=q*vec2(1./w,1./(q.y>0.?h:.26));float r=length(n),d=(r-1.)*min(w,.5)*.85;glas(d,.30,hu,1.);
+    float m=smoothstep(.01,-.08,d);add+=m*pal(hu+.14)*(.15*pow(.5+.5*cos(atan(q.x,q.y+.5)*18.),6.)*smoothstep(.2,1.,r)+.34*exp(-length(q-vec2(0.,.10))*5.)*(.4+b))*(.7+level+2.*en);
+  }else if(k==4){ // ljusål: ett band som slingrar sig
+    float x=p.x,w=.34*sin(ph-x*1.75)*smoothstep(2.3,-1.2,x)+.05*sin(ph*.6+x*3.),t=clamp((x+2.4)/4.75,0.,1.),h=.105*pow(t,.45)*pow(1.-t,.30)*1.3,sl=inversesqrt(1.+pow(.6*cos(ph-x*1.75)*smoothstep(2.3,-1.2,x),2.)),y=(p.y-w)*sl;
+    float fe=abs(y)-h-.17*pow(t,.3)*(1.-t)*1.6*(.8+.2*sin(x*5.+ph));float m=smoothstep(.02,-.06,fe)*step(h*.6,abs(y))*smoothstep(0.,.1,t);add+=m*pal(hu+.18)*(.20*pow(.5+.5*cos(x*44.+y*9.),6.)+.02)*(.7+level+2.*en)+pal(hu+.2)*.22*band(fe,-.012,.014+aa)*smoothstep(0.,.1,t)*smoothstep(1.,.85,t);
+    glas(max(abs(y)-h,max(-2.4-x,x-2.35)),.10,hu+.12*t,1.);add+=pal(hu+.05)*.26*band(y,0.,.022+aa)*smoothstep(.02,.3,t)*smoothstep(1.,.8,t)*(.3+2.*en+.6*pow(.5+.5*sin(x*3.+ph*1.6),4.));
+  }else if(k==5){ // val: en stor, dov form långt bort
+    vec2 q=p;q.y-=.10*sin(ph*.7-q.x*1.3)*smoothstep(1.2,-1.6,q.x);float t=clamp((q.x+1.55)/3.1,0.,1.),h=.60*pow(t,.95)*pow(1.-t,.42)*1.45,d=max(abs(q.y+.05*t)-h,max(-1.55-q.x,q.x-1.55))*.85;
+    float s=(-1.42-q.x)/.5,fk=max(abs(q.x+1.72+.30*abs(q.y)-.25*q.y*q.y)-.13*(1.-abs(q.y)/.62),abs(q.y)-.62)*.8;vec2 b=q-vec2(.42,-.28);b=mat2(.72,-.69,.69,.72)*b;float fe=(length(b*vec2(1.15,4.2)+vec2(.5,0.))-.62)*.26;
+    d=min(d,min(fk,fe));glas(d,.34,hu,.92);float m=smoothstep(0.,-.1,d);add+=m*pal(hu+.1)*.07*pow(.5+.5*cos(q.y*46.+q.x*2.),6.)*smoothstep(.0,-.25,q.y)*smoothstep(-.2,.6,q.x)*(1.+2.*en);
+  }else if(k==6){ // bubbla
+    glas(length(p)-.85,.42,hu,.9);
+  }else{float r=length(p),b=.45+.55*sin(ph*1.3+C.y);add+=mix(pal(hu),vec3(.8,.9,1.),.35)*(.9*exp(-r*r*30./(1.+far*3.))+.10*exp(-r*3.4)*smoothstep(1.5,.9,r))*b*(.6+2.5*high+1.5*en);}
+  float dj=1.-.62*far;vec3 dis=texture(A,gl_FragCoord.xy/R).rgb;add=add*dj+dis*al*far*.35;O=vec4(max(add,0.)*clamp(C.w*C.w*6.,0.,1.),al*clamp(C.w*C.w*6.,0.,1.));}
 </script>
 <script id="lvs" type="x-shader">#version 300 es
 precision highp float;
@@ -2518,7 +2539,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       const k = ok.splice(Math.random() * ok.length | 0, 1)[0].c;
       k.g = Math.max(k.g, s * (0.5 + 0.4 * Math.random()));
     }
-  }, move4 = function(dt) {
+  }, move5 = function(dt) {
     const ce = 1 - Math.exp(-dt * 2);
     for (let i = 0; i < 54; i++) Q[i] += (goal[i] - Q[i]) * ce;
     if (bgM === 0 && bgWant !== bgA && bgReady(bgWant)) {
@@ -2671,7 +2692,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       $("linkBar").textContent = t || (!ready ? "Ansluter till TV:n …" : on ? "Styr TV:n" : viaCast ? castWhy() : "Hittar inte TV:n. Stämmer koden " + code + "?");
     }
   }, settings2 = function() {
-    const o = { same, base, bg: bgWant, cols, allow, s2: S2, s3: S3, th: theme, byt };
+    const o = { same, base, bg: bgWant, cols, allow, s2: S2, s3: S3, s4: S4, th: theme, byt };
     for (const k of KEYS) if (k !== "q" && k !== "lead") o[k] = +$(k).value;
     o.tv = { a: qAuto, q: +$("q").value };
     mem.ta = qAuto;
@@ -2710,12 +2731,18 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       S2.c = list2(x.c, COL2.length, S2.c);
       S2.full = !!x.full;
     }
+    if (o.s4) {
+      const x = o.s4;
+      S4.bg = num(x.bg, 0, BG4.length - 1) | 0;
+      S4.f = list2(x.f, 5, S4.f);
+      S4.c = list2(x.c, COL2.length, S4.c);
+      S4.full = !!x.full;
+    }
     if (o.s3) {
       const x = o.s3, e = num(x.e, 0, ENV.length - 1) | 0;
       if (e !== S3.e) fadeIn();
       S3.e = e;
       S3.k = list2(x.k, DJUR.length, S3.k);
-      S3.c = list2(x.c, COL2.length, S3.c);
     }
     showBase();
     showBg();
@@ -3079,7 +3106,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     memSave();
     return joinTV(c);
   };
-  var tune = tune2, wire = wire2, halt = halt2, stop = stop2, track = track2, drop = drop2, audio = audio2, shape = shape2, wanted = wanted2, height = height2, cull = cull2, ignite = ignite2, move = move4, begin = begin2, connect = connect2, open = open2, shut = shut2, status = status2, settings = settings2, apply = apply2, got = got2, autoQ = autoQ2, tuneVid = tuneVid2, playFilm = playFilm2, stopVideo = stopVideo2, videoFail = videoFail2, endVideo = endVideo2, showPair = showPair2, asScreen = asScreen2, asPhone = asPhone2;
+  var tune = tune2, wire = wire2, halt = halt2, stop = stop2, track = track2, drop = drop2, audio = audio2, shape = shape2, wanted = wanted2, height = height2, cull = cull2, ignite = ignite2, move = move5, begin = begin2, connect = connect2, open = open2, shut = shut2, status = status2, settings = settings2, apply = apply2, got = got2, autoQ = autoQ2, tuneVid = tuneVid2, playFilm = playFilm2, stopVideo = stopVideo2, videoFail = videoFail2, endVideo = endVideo2, showPair = showPair2, asScreen = asScreen2, asPhone = asPhone2;
   const DASH = "84912283", CAST_ID = DASH, DASH_NS = "urn:x-cast:com.madmod.dashcast", CAST_NS = "urn:x-cast:app.flytandeglas.kod";
   const isRx = /\/tv(\.html)?\/?$/.test(location.pathname), isTV = isRx || /Web0S|webOS|SmartTV|SMART-TV|Tizen/i.test(navigator.userAgent);
   if (isRx) document.documentElement.classList.add("rx");
@@ -3103,7 +3130,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     store = JSON.parse(localStorage.getItem("glas") || "{}");
   } catch {
   }
-  const S2K = ["zoom3", "num3", "size3", "spd3", "flo3", "fol3", "day3", "zoom2", "num2", "size2", "tw2", "soft2", "fol2"], KEYS = ["lead", "zoom", "amt", "pulse", "form", "dir", "sens", "q", ...S2K];
+  const S2K = ["zoom4", "num4", "size4", "rot4", "tilt4", "gap4", "det4", "fol4", "zoom3", "num3", "size3", "spd3", "flo3", "fol3", "day3", "zoom2", "num2", "size2", "tw2", "soft2", "fol2"], KEYS = ["lead", "zoom", "amt", "pulse", "form", "dir", "sens", "q", ...S2K];
   for (const k of KEYS) if (store[k] != null && (k !== "q" || +store.q > 0)) $(k).value = store[k];
   let qAuto = store.qa !== false;
   let sending = false, showVid = false, frozen = false, halfOn = () => {
@@ -3114,19 +3141,19 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
   }, onSave = null, onHit = null, onStop = null, linked = "", linkLead = 0, rxDraw = false, viaCast = false, echo = false;
   const castWhy = () => echo ? "Chromecasten öppnade sidan, väntar på svar …" : "Väntar på Chromecasten …";
   const RM = { b: 0, m: 0, h: 0, env: 0, hit: false, k: 0, at: -9 };
-  const NATUR = false, SCENES = ["Flytande glas", "Virvel", "Natur"].slice(0, NATUR ? 3 : 2), ENV = ["Hav", "Korallrev", "Djuphav", "Skog", "Nattskog", "Äng", "Fjäll"], DJUR = ["Slöjfisk", "Småfisk", "Rocka", "Manet", "Fågel", "Fjäril", "Löv", "Eldfluga", "Bubblor"], ENVK = [[0, 8], [1, 2, 8], [3, 8], [4, 6], [7, 5], [5, 4], [4]], FORM2 = ["Kapsel", "Cirkel", "Kvadrat", "Klöver", "Trekant", "Blomma"], BG2 = ["Mjuk gradient", "Moln", "Nattmoln", "Siden", "Gryning", "Ljus", "Svart"];
+  const NATUR = true, SCENES = ["Flytande glas", "Virvel", "Hav", "Mandala"].slice(0, NATUR ? 4 : 2), MONSTER = ["Spiraler", "Fjädrar", "Vågor", "Fjäll", "Ögon"], BG4 = ["Svart", "Nattmoln", "Stjärnor", "Strålar", "Ringar", "Dimma"], ENV = ["Öppet hav", "Akvarium", "Undervattensberg", "Korallrev", "Djuphav", "Nattmoln", "Under isen"], DJUR = ["Slöjfisk", "Stim", "Rocka", "Manet", "Ljusål", "Val", "Bubblor", "Plankton"], ENVK = [[0, 6, 7], [0, 6], [2, 5, 7], [1, 0, 6], [3, 4, 7], [0, 3], [5, 3, 7]], FORM2 = ["Kapsel", "Cirkel", "Kvadrat", "Klöver", "Trekant", "Blomma"], BG2 = ["Mjuk gradient", "Moln", "Nattmoln", "Siden", "Gryning", "Ljus", "Svart"];
   const COL2 = [["Turkos", "#1fc8c4"], ["Korall", "#ff6a5c"], ["Gul", "#ffd23e"], ["Lavendel", "#c9c6ff"], ["Lime", "#cbe512"], ["Rosa", "#f2587e"], ["Orange", "#f59000"], ["Himmel", "#6fb7ff"], ["Djupblå", "#2b3cf0"], ["Lila", "#8a3ff0"], ["Mint", "#a5f0c8"], ["Vinröd", "#a3123f"]];
   const on8 = (a) => {
     let n = 0;
     return a.map((v) => !!v && ++n <= 8);
   }, list2 = (a, n, d) => Array.isArray(a) && a.length === n && a.some(Boolean) ? on8(a) : d.slice();
-  const D2 = { f: FORM2.map((_, i) => i === 0), c: COL2.map((_, i) => i < 4) }, djur = (e) => DJUR.map((_, i) => ENVK[e].includes(i)), D3C = COL2.map((_, i) => [0, 5, 7, 9].includes(i)), S3 = { e: store.e3 > 0 && store.e3 < ENV.length ? store.e3 | 0 : 0 }, S2 = { on: store.sc > 0 && store.sc < SCENES.length ? store.sc | 0 : 0, bg: store.bg3 > 0 && store.bg3 < BG2.length ? store.bg3 | 0 : 0, f: list2(store.f2, FORM2.length, D2.f), c: list2(store.c2, COL2.length, D2.c), full: !!store.full2 };
-  S3.k = list2(store.k3, DJUR.length, djur(S3.e));
-  S3.c = list2(store.c3, COL2.length, D3C);
+  const D2 = { f: FORM2.map((_, i) => i === 0), c: COL2.map((_, i) => i < 4) }, djur = (e) => DJUR.map((_, i) => ENVK[e].includes(i)), S3 = { e: store.e4 > 0 && store.e4 < ENV.length ? store.e4 | 0 : 0 }, S2 = { on: store.sc > 0 && store.sc < SCENES.length ? store.sc | 0 : 0, bg: store.bg3 > 0 && store.bg3 < BG2.length ? store.bg3 | 0 : 0, f: list2(store.f2, FORM2.length, D2.f), c: list2(store.c2, COL2.length, D2.c), full: !!store.full2 };
+  S3.k = list2(store.k4, DJUR.length, djur(S3.e));
+  const D4 = { f: MONSTER.map((_, i) => i !== 3), c: COL2.map((_, i) => [0, 4, 5, 6, 8].includes(i)) }, S4 = { bg: store.b4 > 0 && store.b4 < BG4.length ? store.b4 | 0 : 0, f: list2(store.f4, 5, D4.f), c: list2(store.c4, COL2.length, D4.c), full: !!store.u4 };
   const save = () => {
     if (onSave) onSave();
     try {
-      localStorage.setItem("glas", JSON.stringify({ ...Object.fromEntries(KEYS.map((k) => [k, $(k).value])), qa: qAuto, light: $("light").dataset.v === void 0 ? store.light : $("light").dataset.v === "1", src: kind, byt, sc: S2.on, e3: S3.e, k3: S3.k, c3: S3.c, bg3: S2.bg, f2: S2.f, c2: S2.c, full2: S2.full, same, base, cols, bg: bgWant, off: allow.flatMap((a, i) => a ? [] : [i]) }));
+      localStorage.setItem("glas", JSON.stringify({ ...Object.fromEntries(KEYS.map((k) => [k, $(k).value])), qa: qAuto, light: $("light").dataset.v === void 0 ? store.light : $("light").dataset.v === "1", src: kind, byt, sc: S2.on, e4: S3.e, k4: S3.k, b4: S4.bg, f4: S4.f, c4: S4.c, u4: S4.full, bg3: S2.bg, f2: S2.f, c2: S2.c, full2: S2.full, same, base, cols, bg: bgWant, off: allow.flatMap((a, i) => a ? [] : [i]) }));
     } catch {
     }
   };
@@ -3524,134 +3551,143 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       gl.uniform1iv(u.RN, o.rn);
       gl.uniform1iv(u.F, F2);
       tri();
-    }, stock2 = function(asp) {
+    }, stock2 = function(X, Y) {
       const o = SW3, N2 = Math.round(+$("num3").value), K = DJUR.map((_, i) => i).filter((i) => S3.k[i]), key2 = N2 + "|" + K;
       if (key2 === o.key) return;
       const old = o.key ? o.l : [];
       o.key = key2;
       o.l = [];
-      const big = K.filter((k) => k < 6), want2 = {};
-      big.forEach((k, i) => {
-        want2[k] = (Math.floor(N2 / big.length) + (i < N2 % big.length ? 1 : 0)) * (k === 1 ? 3 : k === 5 ? 2 : 1);
-      });
-      K.filter((k) => k > 5).forEach((k) => {
-        want2[k] = Math.round(N2 * 1.6 + (k === 7 ? 10 : k === 8 ? 5 : 4));
-      });
-      for (const k of K) for (let i = 0; i < want2[k] && o.l.length < 105; i++) {
-        const j = old.findIndex((c) => c.k === k);
+      const big = K.filter((k) => k < 5 && k !== 1), want2 = {};
+      big.forEach((k, i) => want2[k] = Math.max(1, Math.floor(N2 / big.length) + (i < N2 % big.length ? 1 : 0)));
+      for (const k of K) if (k === 1) want2[k] = Math.min(70, 12 + N2 * 4);
+      else if (k === 5) want2[k] = N2 > 11 ? 3 : N2 > 6 ? 2 : 1;
+      else if (k > 5) want2[k] = Math.round(k === 6 ? 6 + N2 * 0.9 : 14 + N2 * 1.5);
+      for (const k of K) for (let i = 0; i < want2[k] && o.l.length < 155; i++) {
+        const j = old.findIndex((c2) => c2.k === k);
         if (j >= 0) {
-          const c = old.splice(j, 1)[0];
-          c.i = i;
-          o.l.push(c);
+          const c2 = old.splice(j, 1)[0];
+          c2.i = i;
+          o.l.push(c2);
           continue;
         }
-        const X = asp / o.V, Y = 1 / o.V, far = k < 4 ? clamp(i % 5 * 0.19 + rn(-0.06, 0.06), 0, 0.85) : rn(0, 0.85), dir = Math.random() < 0.5 ? -1 : 1;
-        o.l.push({ k, i, x: ((i * 0.618 + 0.5) % 1 * 2 - 1) * X * 0.85, y: k === 4 ? rn(0.05, 0.75) * Y : ((i * 0.382 + 0.55) % 1 * 1.35 - 0.62) * Y, hy: 0, dir, yw: dir, tl: 0, an: 0, sx: dir, ph: rn(0, 9), far, a: i, sd: rn(0, 99), tt: rn(5, 16), b: 0, g: 0, in_: old.length || i % 2 ? 0 : 1 });
-        o.l[o.l.length - 1].hy = o.l[o.l.length - 1].y;
+        const a = rn(0, 6.28), c = { k, i, x: ((i * 0.618 + rn(0.3, 0.6)) % 1 * 2 - 1) * X * 0.9, y: ((i * 0.382 + rn(0.3, 0.6)) % 1 * 2 - 1) * Y * 0.8, z: k === 5 ? rn(-1, -0.5) : ((i * 0.47 + 0.9) % 1 * 2 - 1) * 0.9, dx: Math.cos(a), dy: Math.sin(a) * 0.4, dz: rn(-0.5, 0.5), ph: rn(0, 9), sd: rn(0, 99), b: 0, g: 0, an: 0, sy: 1, sx: 1, in_: 0, ox: rn(-1, 1), oy: rn(-1, 1), oz: rn(-1, 1) };
+        nytt(c, X, Y);
+        o.l.push(c);
       }
-      o.l.sort((a, b) => b.far - a.far);
     }, move32 = function(dt) {
-      const o = SW3, fo = +$("fol3").value, calm2 = mode === "idle" ? 0.3 : act, asp = cv.width / cv.height, sp = +$("spd3").value, fl2 = +$("flo3").value, e = 1 - Math.exp(-dt * 5);
-      o.z += (Math.pow(2.2, +$("zoom3").value) - o.z) * e;
+      const o = SW3, fo = +$("fol3").value, calm2 = mode === "idle" ? 0.3 : act, asp = cv.width / cv.height, sp = +$("spd3").value, fl2 = +$("flo3").value;
+      const ce = 1 - Math.exp(-dt * 2);
+      for (let i = 0; i < 54; i++) Q[i] += (goal[i] - Q[i]) * ce;
+      hue += dt * calm2 * (35e-4 + 0.016 * au.level);
+      o.z += (Math.pow(2.2, +$("zoom3").value) - o.z) * (1 - Math.exp(-dt * 5));
       o.V = o.z;
       const X = asp / o.V, Y = 1 / o.V;
-      stock2(asp);
-      const lift = calm2 * (1 + fo * (2.4 * au.bass + 1.2 * au.mid)), go = (0.09 + lift * 0.8) * sp;
-      o.t += dt * (0.07 + calm2 * (0.48 + fo * 1.1 * au.level));
-      o.sway += (0.35 + calm2 * (0.45 + fo * 1.5 * au.mid) - o.sway) * (1 - Math.exp(-dt * 1.2));
+      stock2(X, Y);
+      const lift = calm2 * (1 + fo * (2.3 * au.bass + 1.2 * au.mid)), go = (0.12 + lift * 0.72) * sp;
+      o.t += dt * (0.1 + calm2 * (0.5 + fo * 1.2 * au.level));
+      o.sway += (0.35 + calm2 * (0.4 + fo * 1.4 * au.mid) - o.sway) * (1 - Math.exp(-dt * 1.2));
       o.fade = Math.min(1, o.fade + dt / 0.7);
       if (beat3) {
         beat3 = false;
         const f = o.l.filter((c) => c.k < 6);
-        if (f.length && fo > 0) for (let i = 0; i < 1 + f.length / 5; i++) f[Math.random() * f.length | 0].b = fo;
+        if (f.length && fo > 0) for (let i = 0; i < 1 + f.length / 6; i++) f[Math.random() * f.length | 0].b = fo;
       }
       const lead = {};
       for (const c of o.l) {
-        const k = c.k, sz = SIZ[k] * +$("size3").value, v = SPD[k] * go * (1 + 2.2 * c.b) * (1.15 - 0.45 * c.far);
-        c.b *= Math.exp(-dt * 1.6);
-        c.in_ = Math.min(1, c.in_ + dt * 0.8);
-        c.g += (calm2 * (0.25 + fo * 1.3 * au.bass) + c.b * 0.8 - c.g) * (1 - Math.exp(-dt * 7));
-        if (k < 3 || k === 4) {
-          const gk2 = k + "_" + (c.i / 7 | 0), L = lead[gk2] || (lead[gk2] = c);
+        const k = c.k, sz = SIZ[k] * +$("size3").value;
+        c.b *= Math.exp(-dt * 1.5);
+        c.in_ = Math.min(1, c.in_ + dt * 0.6);
+        c.g += (calm2 * (0.12 + fo * 0.75 * au.bass) + c.b * 0.5 - c.g) * (1 - Math.exp(-dt * 7));
+        if (k < 6) {
+          const gk2 = k + "_" + (k === 1 ? c.i / 26 | 0 : c.i / 6 | 0), L = lead[gk2] || (lead[gk2] = c), hang = k === 1 ? 0.92 : fl2;
           c.tt -= dt * go;
-          if (c.x * c.dir > X + sz * 1.1) {
-            c.dir *= -1;
-            c.hy = (k === 4 ? rn(0, 0.8) : rn(-0.62, 0.72)) * Y;
-            c.tt = rn(6, 18);
-          } else if (c.tt < 0) {
-            c.tt = rn(7, 20);
-            if (Math.abs(c.x) < X * 0.6 && Math.random() < 0.5) c.dir *= -1;
-            else c.hy = (k === 4 ? rn(0, 0.8) : rn(-0.62, 0.72)) * Y;
+          if (L === c || hang < 0.05) {
+            if (c.tt < 0 || Math.hypot(c.tx - c.x, c.ty - c.y, (c.tz - c.z) * 0.6) < 0.28) nytt(c, X, Y);
+          } else {
+            const w = k === 1 ? 0.17 + 0.1 * Math.sin(o.t * 0.5 + c.sd) : 0.9, t = o.t * 0.35 + c.sd;
+            const gx = L.x + (c.ox + 0.35 * Math.sin(t)) * w * (k === 1 ? 1.5 : 0.6) - L.dx * (k === 1 ? 0.05 : 0.35), gy = L.y + (c.oy + 0.35 * Math.cos(t * 1.3)) * w * (k === 1 ? 1 : 0.5), gz = clamp(L.z + c.oz * 0.35, -1, 1);
+            if (c.tt < 0) nytt(c, X, Y);
+            c.ux = c.tx + (gx - c.tx) * hang;
+            c.uy = c.ty + (gy - c.ty) * hang;
+            c.uz = c.tz + (gz - c.tz) * hang;
           }
-          let ty = c.hy + 0.1 * Math.sin(o.t * 0.5 + c.sd), px = 0;
-          if (L !== c && fl2 > 0.02) {
-            const q = c.i % 7, ox = -L.dir * sz * (0.9 + 0.75 * (q % 4)), oy = sz * ((q % 2 ? 1 : -1) * (0.35 + 0.28 * q));
-            ty += (L.y + oy - ty) * fl2;
-            px = clamp((L.x + ox - c.x) * 0.9, -1, 1) * fl2 * fl2;
-            if (fl2 > 0.55 && Math.abs(L.x + ox - c.x) < X) c.dir = L.dir;
+          const led = L === c || hang < 0.05;
+          let ax = (led ? c.tx : c.ux) - c.x, ay = (led ? c.ty : c.uy) - c.y, az = ((led ? c.tz : c.uz) - c.z) * 0.8, n = Math.hypot(ax, ay, az) || 1;
+          const avst = n;
+          ax /= n;
+          ay /= n;
+          az /= n;
+          if (k === 5) ay *= 0.35;
+          if (k === 1 && !led && avst < 0.1) {
+            ax = ax * 0.3 + L.dx * 0.7;
+            ay = ay * 0.3 + L.dy * 0.7;
+            az = L.dz;
           }
-          let ay = 0;
-          for (const d of o.l) if (d !== c && d.k === k && k !== 1 && Math.abs(d.far - c.far) < 0.5) {
-            const dx = d.x - c.x, dy = d.y - c.y, m = sz * (k === 0 ? 2.5 : 1.7);
-            if (dx * dx + dy * dy < m * m) ay -= Math.sign(dy || c.i - d.i || 1) * (m - Math.hypot(dx, dy)) * 0.5;
+          if (k !== 1) {
+            for (const d of o.l) if (d !== c && d.k < 6 && d.k !== 1) {
+              const ex = c.x - d.x, ey = c.y - d.y, ez = (c.z - d.z) * 0.7, q = Math.hypot(ex, ey, ez) + 0.01, m = (sz + SIZ[d.k] * +$("size3").value) * 1.25;
+              if (q < m) {
+                const f = (m - q) / m * 1.5 / q;
+                ax += ex * f;
+                ay += ey * f;
+                az += ez * f;
+              }
+            }
           }
-          const vy = clamp((ty - c.y) * 0.5 + ay, -0.8, 0.8) * Math.min(1, v * 5);
-          c.yw += clamp(c.dir - c.yw, -1, 1) * (1 - Math.exp(-dt * (0.5 + go * 1.6)));
-          c.x += (c.yw * v + px * v) * dt;
-          c.y += vy * dt;
-          c.tl += (clamp(vy / Math.max(v, 0.02) * 0.55, -0.5, 0.5) - c.tl) * (1 - Math.exp(-dt * 1.5));
-          c.sx = (c.yw < 0 ? -1 : 1) * Math.max(Math.abs(c.yw), 0.15);
-          c.an = c.tl * (c.yw < 0 ? -1 : 1);
-          c.ph += dt * (k === 4 ? 1.1 + lift * 2.6 * sp + c.b * 5 : k === 1 ? 0.8 + 1.4 * calm2 + v * 34 : k === 2 ? 0.35 + 0.45 * calm2 + v * 11 : 0.42 + 0.6 * calm2 + v * 17);
-        } else if (k === 3) {
-          c.ph += dt * (0.28 + lift * 1.5 * sp + c.b * 3);
-          const th = Math.max(0, Math.sin(c.ph + 1.2));
-          c.y += (th * v * 2.6 - 0.012 * go) * dt;
-          c.x += Math.sin(o.t * 0.35 + c.sd) * 0.035 * go * dt;
-          c.an = 0.16 * Math.sin(o.t * 0.3 + c.sd);
-          c.sx = 1;
-          if (c.y > Y + sz * 2.4) {
-            c.y = -Y - sz * 1.2;
-            c.x = rn(-0.9, 0.9) * X;
+          if (ax * c.dx + ay * c.dy + az * c.dz < -0.35) {
+            az += c.sd % 2 < 1 ? 1.1 : -1.1;
+            ay += 0.35 * Math.sin(c.sd);
           }
-        } else if (k === 5) {
-          c.tt -= dt * go;
-          if (c.tt < 0 || c.hx == null) {
-            c.tt = rn(2, 6);
-            c.hx = rn(-0.9, 0.9) * X;
-            c.hy = rn(-0.7, 0.7) * Y;
+          const puls = k === 3 ? Math.max(0, Math.sin(c.ph + 1.2)) * 1.9 + 0.12 : 1, v = FART[k] * go * (1 + 2.1 * c.b) * puls * (k === 1 && !led ? 1 + Math.min(1.2, avst * 3) : 1), st = 1 - Math.exp(-dt * SVANG[k] * (0.25 + go * 0.9 + c.b));
+          c.dx += (ax - c.dx) * st;
+          c.dy += (ay - c.dy) * st;
+          c.dz += (az - c.dz) * st;
+          n = Math.hypot(c.dx, c.dy, c.dz) || 1;
+          c.dx /= n;
+          c.dy /= n;
+          c.dz /= n;
+          c.x += c.dx * v * dt;
+          c.y += c.dy * v * dt;
+          c.z = clamp(c.z + c.dz * v * 0.9 * dt, -1.05, 1);
+          const h = Math.hypot(c.dx, c.dy), mål = k === 3 ? Math.atan2(c.dy, c.dx) - 1.5708 : Math.atan2(c.dy, c.dx);
+          if (h > 0.12) {
+            let d = mål - c.an;
+            d -= 6.28318 * Math.round(d / 6.28318);
+            c.an += d * (1 - Math.exp(-dt * (1.5 + v * 14)));
           }
-          const dx = c.hx - c.x, dy = c.hy - c.y, d = Math.hypot(dx, dy) + 0.2;
-          c.x += (dx / d * v * 1.5 + 0.1 * go * Math.sin(c.ph * 0.6 + c.sd)) * dt;
-          c.y += (dy / d * v * 1.5 + 0.14 * go * Math.sin(c.ph * 0.9)) * dt;
-          c.ph += dt * (1 + lift * 4.5 * sp + c.b * 6);
-          c.an += (clamp(-dx, -0.9, 0.9) * 0.7 + 0.15 * Math.sin(c.ph * 0.4) - c.an) * (1 - Math.exp(-dt * 1.6));
-          c.sx = 1;
-        } else if (k === 7) {
-          c.ph += dt * (0.5 + lift * 1.3);
-          c.x += Math.sin(o.t * 0.7 + c.sd) * 0.09 * go * dt;
-          c.y += Math.cos(o.t * 0.53 + c.sd * 1.7) * 0.08 * go * dt + (-0.15 * Y - c.y) * 0.02 * go * dt;
+          const fk = k === 3 ? Math.max(0.72, h) : Math.max(k === 4 ? 0.45 : 0.34, h);
+          c.sx += (fk - c.sx) * (1 - Math.exp(-dt * 3));
+          const rs = k === 3 ? 1 : clamp(Math.cos(c.an) * 2.4, -1, 1), mag = Math.max(Math.abs(rs), 0.62) * (rs < 0 ? -1 : 1);
+          c.sy += (mag - c.sy) * (1 - Math.exp(-dt * (k === 1 ? 6 : 2.2)));
+          c.ph += dt * (k === 3 ? 0.3 + lift * 1.35 * sp + c.b * 3 : k === 1 ? 1 + v * 36 : k === 5 ? 0.25 + v * 9 : k === 4 ? 0.5 + v * 15 : 0.4 + 0.5 * calm2 + v * 15);
+        } else if (k === 6) {
+          const v = FART[6] * (0.6 + go) * (0.6 + 0.8 * (c.sd * 3 % 1));
+          c.y += v * dt;
+          c.x += Math.sin(o.t * 1.1 + c.sd) * 0.05 * go * dt;
           c.an = 0;
-          c.sx = 1;
-        } else {
-          const up = k === 8 ? 1 : -1;
-          c.ph += dt * (0.6 + lift * 1.5);
-          c.y += up * v * (k === 8 ? 1.5 : 1) * dt;
-          c.x += Math.sin(c.ph * 0.8 + c.sd) * (k === 8 ? 0.03 : 0.1) * go * dt;
-          c.an = k === 6 ? c.sd + c.ph * 0.35 : 0;
-          c.sx = 1;
-          if (c.y * up > Y + 0.1) {
-            c.y = -up * (Y + 0.1);
+          c.sx = 1 + 0.06 * Math.sin(o.t * 2 + c.sd);
+          c.sy = 1;
+          if (c.y > Y + 0.12) {
+            c.y = -Y - 0.12;
             c.x = rn(-1, 1) * X;
+            c.z = rn(-1, 1);
           }
+        } else {
+          c.ph += dt * (0.25 + lift * 0.9);
+          c.x += (Math.sin(o.t * 0.25 + c.sd) * 0.05 + 0.02) * go * dt;
+          c.y += Math.cos(o.t * 0.21 + c.sd * 1.7) * 0.05 * go * dt;
+          c.an = 0;
+          c.sx = c.sy = 1;
+          if (c.x > X * 1.1) c.x = -X * 1.1;
         }
-        if (k >= 3 && k !== 4 && Math.abs(c.x) > X + sz) c.x = -Math.sign(c.x) * (X + sz * 0.9);
       }
+      o.l.sort((a, b) => a.z - b.z);
     }, drawNature2 = function() {
+      lightSetup2();
       const o = SW3;
       if (!o.bg) {
-        o.bg = begin_(VS, $("nbg").textContent.trim());
-        o.an = begin_($("nvs").textContent.trim(), $("nfs").textContent.trim());
+        o.bg = begin_(VS, $("hbg").textContent.trim());
+        o.an = begin_($("hvs").textContent.trim(), $("hfs").textContent.trim());
         o.vao = gl.createVertexArray();
         o.buf = gl.createBuffer();
         gl.bindVertexArray(o.vao);
@@ -3664,74 +3700,169 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
         }
         gl.bindVertexArray(VA);
       }
-      if (![o.bg, o.an].map(ready_).every(Boolean)) {
+      if (![o.bg, o.an, LP.copy, LP.final].map(ready_).every(Boolean)) {
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         gl.clearColor(4e-3, 6e-3, 0.03, 1);
         gl.clear(gl.COLOR_BUFFER_BIT);
         o.fade = 0;
         return;
       }
-      let n = 0;
-      for (const i of own(S3.c)) {
-        for (let j = 0; j < 3; j++) o.Q[n * 3 + j] += (lin[i][j] - o.Q[n * 3 + j]) * 0.08;
-        n++;
+      const fo = +$("fol3").value, asp = cv.width / cv.height, f = o.fade * o.fade * (3 - 2 * o.fade), on = (g, t, w, h) => {
+        gl.useProgram(g.p);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, t);
+        gl.viewport(0, 0, w, h);
+        gl.uniform2f(g.u.R, w, h);
+        return g.u;
+      };
+      let u;
+      if (!o.env || o.asp !== asp) {
+        if (o.env) {
+          gl.deleteTexture(o.env.t);
+          gl.deleteFramebuffer(o.env.f);
+        }
+        const q = isTV ? 400 : 640;
+        o.env = asp > 1 ? target(q, Math.round(q / asp)) : target(Math.round(q * asp), q);
+        o.asp = asp;
+        o.tick = 0;
       }
-      const fo = +$("fol3").value, day = +$("day3").value, f = o.fade * o.fade * (3 - 2 * o.fade), asp = cv.width / cv.height;
-      let u = o.bg.u;
-      gl.useProgram(o.bg.p);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      gl.viewport(0, 0, cv.width, cv.height);
-      gl.uniform2f(u.R, cv.width, cv.height);
-      gl.uniform1f(u.T, o.t);
-      gl.uniform1f(u.V, o.V);
-      gl.uniform1f(u.L, day);
-      gl.uniform1f(u.W, o.sway);
-      gl.uniform1f(u.bs, fo * Math.min(1.3, au.bass));
-      gl.uniform1f(u.md, fo * Math.min(1.3, au.mid));
-      gl.uniform1f(u.hi, fo * Math.min(1.3, au.high));
-      gl.uniform1f(u.fade, f);
-      gl.uniform1i(u.E, S3.e);
-      gl.uniform3fv(u.Q, o.Q);
-      gl.uniform1i(u.NC, n);
+      if (o.tick++ % 2 === 0) {
+        u = on(o.bg, o.env.f, o.env.w, o.env.h);
+        gl.uniform1f(u.T, o.t);
+        gl.uniform1f(u.V, o.V);
+        gl.uniform1f(u.L, +$("day3").value);
+        gl.uniform1f(u.W, o.sway);
+        gl.uniform1f(u.H, hue);
+        gl.uniform1f(u.bs, fo * Math.min(1.3, au.bass));
+        gl.uniform1f(u.md, fo * au.mid);
+        gl.uniform1f(u.hi, fo * au.high);
+        gl.uniform1i(u.E, S3.e);
+        gl.uniform3fv(u.Q, Q);
+        tri();
+      }
+      u = on(LP.copy, T[0].f, T[0].w, T[0].h);
+      tex(u.A, o.env.t);
       tri();
-      const pu = +$("pulse").value, fit = Math.min(1, 0.36 + 0.64 * asp), S = +$("size3").value * fit * (1 + pu * (0.5 * punch - 0.1 * act)), D = o.D;
+      const pu = +$("pulse").value, S = +$("size3").value * Math.min(1, 0.42 + 0.58 * asp) * (1 + pu * (0.5 * punch - 0.1 * act)), D = o.D;
       let m = 0;
       for (const c of o.l) {
-        const q = m++ * 12, e = c.in_ * c.in_ * (3 - 2 * c.in_);
-        D[q] = c.x;
-        D[q + 1] = c.y;
-        D[q + 2] = Math.max(1e-3, SIZ[c.k] * S * (1.18 - 0.62 * c.far) * e * (c.k > 5 ? 0.75 + 0.5 * (c.sd * 7 % 1) : 1));
+        if (m >= 158) break;
+        const q = m++ * 12, nära = (c.z + 1) / 2;
+        D[q] = c.x * (0.9 + 0.16 * nära);
+        D[q + 1] = c.y * (0.9 + 0.16 * nära);
+        D[q + 2] = Math.max(1e-3, SIZ[c.k] * S * (0.52 + 0.78 * nära) * c.in_ * (c.k > 5 ? 0.55 + 0.9 * (c.sd * 7 % 1) : 1));
         D[q + 3] = c.an;
         D[q + 4] = c.sx;
         D[q + 5] = c.ph;
         D[q + 6] = c.k;
-        D[q + 7] = c.far;
-        D[q + 8] = c.a % n;
-        D[q + 9] = (c.a + 1 + (c.a / n | 0) % Math.max(1, n - 1)) % n;
+        D[q + 7] = clamp(1 - nära, 0, 1);
+        D[q + 8] = ((c.k === 1 ? (c.i / 26 | 0) * 0.31 + 0.03 * c.ox : c.i * 0.19) + c.k * 0.13) % 1;
+        D[q + 9] = c.sd;
         D[q + 10] = c.g;
-        D[q + 11] = c.sd;
+        D[q + 11] = c.sy;
       }
-      if (!m) return;
-      u = o.an.u;
-      gl.useProgram(o.an.p);
-      gl.bindVertexArray(o.vao);
-      gl.bindBuffer(gl.ARRAY_BUFFER, o.buf);
-      gl.bufferSubData(gl.ARRAY_BUFFER, 0, D.subarray(0, m * 12));
-      const F2 = FOG[S3.e], b = 0.25 + 0.75 * day;
-      gl.uniform1f(u.V, o.V);
-      gl.uniform1f(u.asp, asp);
-      gl.uniform1f(u.H, cv.height);
+      if (m) {
+        u = on(o.an, T[0].f, T[0].w, T[0].h);
+        tex(u.A, o.env.t);
+        gl.bindVertexArray(o.vao);
+        gl.bindBuffer(gl.ARRAY_BUFFER, o.buf);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, D.subarray(0, m * 12));
+        gl.uniform1f(u.V, o.V);
+        gl.uniform1f(u.asp, asp);
+        gl.uniform1f(u.HH, cv.height);
+        gl.uniform1f(u.T, o.t);
+        gl.uniform1f(u.H, hue);
+        gl.uniform1f(u.level, 0.35 + fo * au.level);
+        gl.uniform1f(u.high, fo * Math.min(1, au.high));
+        gl.uniform3fv(u.Q, Q);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, m);
+        gl.disable(gl.BLEND);
+        gl.bindVertexArray(VA);
+      }
+      bloom2();
+      u = on(LP.final, null, cv.width, cv.height);
+      tex(u.A, T[0].t);
+      tex(u.B, T[1].t, 1);
+      gl.uniform1f(u.bass, fo * au.bass);
+      gl.uniform1f(u.gain, 1.05 * f);
+      tri();
+    }, move42 = function(dt) {
+      const o = SW4, fo = +$("fol4").value, calm2 = mode === "idle" ? 0.3 : act;
+      o.t += dt * (0.05 + calm2 * (0.35 + fo * (1.5 * au.bass + 0.9 * au.mid)));
+      o.ro += dt * +$("rot4").value * (0.012 + calm2 * (0.1 + fo * 0.38 * au.level));
+      o.sw += dt * (0.05 + calm2 * 0.25);
+      o.z += (Math.pow(2.6, +$("zoom4").value) - o.z) * (1 - Math.exp(-dt * 5));
+      o.fade = Math.min(1, o.fade + dt / 0.7);
+      o.en += (calm2 * fo * (1.1 * au.bass + 0.5 * au.level) - o.en) * (1 - Math.exp(-dt * 8));
+      if (beat3) {
+        beat3 = false;
+        const i = o.n++ % 4;
+        o.pu[i] = 0.03;
+        o.pi[i] = fo * Math.min(1.2, 0.35 + au.bass);
+      }
+      for (let i = 0; i < 4; i++) {
+        o.pu[i] += dt * 0.95;
+        o.pi[i] *= Math.exp(-dt * 1.7);
+      }
+    }, drawMandala2 = function() {
+      lightSetup2();
+      const o = SW4, g = o.p = o.p || begin_(VS, $("man").textContent.trim());
+      if (![g, LP.final].map(ready_).every(Boolean)) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.clearColor(0, 0, 0.01, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        o.fade = 0;
+        return;
+      }
+      let n = 0;
+      for (const i of own(S4.c)) {
+        for (let j = 0; j < 3; j++) o.Q[n * 3 + j] += (lin[i][j] - o.Q[n * 3 + j]) * 0.08;
+        n++;
+      }
+      const fo = +$("fol4").value, f = o.fade * o.fade * (3 - 2 * o.fade), asp = cv.width / cv.height, F2 = S4.f.flatMap((v, i) => v ? [i] : []), nf = F2.length;
+      while (F2.length < 5) F2.push(F2[0]);
+      const on = (g2, t, w, h) => {
+        gl.useProgram(g2.p);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, t);
+        gl.viewport(0, 0, w, h);
+        gl.uniform2f(g2.u.R, w, h);
+        return g2.u;
+      };
+      let u = on(g, T[0].f, T[0].w, T[0].h);
+      const pu = +$("pulse").value;
+      gl.uniform1f(u.T, o.t);
+      gl.uniform1f(u.V, o.z);
+      gl.uniform1f(u.SZ, +$("size4").value * Math.min(1, 0.3 + 0.7 * asp) * (1 + pu * (0.3 * punch - 0.06 * act) + 0.02 * fo * au.bass));
+      gl.uniform1f(u.RO, o.ro);
+      gl.uniform1f(u.TL, +$("tilt4").value * (1 + 0.25 * Math.sin(o.sw)));
+      gl.uniform1f(u.GP, +$("gap4").value);
+      gl.uniform1f(u.FL, 1);
+      gl.uniform1f(u.LI, 1);
+      gl.uniform1f(u.bs, fo * Math.min(1.3, au.bass));
+      gl.uniform1f(u.md, fo * Math.min(1.3, au.mid));
+      gl.uniform1f(u.hi, fo * Math.min(1.3, au.high));
+      gl.uniform1f(u.en, o.en);
+      gl.uniform1i(u.N, Math.round(+$("num4").value));
+      gl.uniform1i(u.DT, Math.round(+$("det4").value));
+      gl.uniform1i(u.NF, nf);
+      gl.uniform1i(u.NC, n);
+      gl.uniform1i(u.BG, S4.bg);
+      gl.uniform1i(u.FULL, S4.full ? 1 : 0);
+      gl.uniform1iv(u.F, F2);
       gl.uniform3fv(u.Q, o.Q);
-      gl.uniform3f(u.FG, F2[0] * b, F2[1] * b, F2[2] * b);
-      gl.uniform1f(u.hi, fo * Math.min(1, au.high));
-      gl.uniform1f(u.fade, f);
-      gl.uniform1f(u.L, day);
-      gl.enable(gl.BLEND);
-      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-      gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, m);
-      gl.disable(gl.BLEND);
-      gl.bindVertexArray(VA);
+      gl.uniform4fv(u.PU, o.pu);
+      gl.uniform4fv(u.PI_, o.pi);
+      tri();
+      bloom2();
+      u = on(LP.final, null, cv.width, cv.height);
+      tex(u.A, T[0].t);
+      tex(u.B, T[1].t, 1);
+      gl.uniform1f(u.bass, fo * au.bass);
+      gl.uniform1f(u.gain, 1.1 * f);
+      tri();
     }, draw2 = function() {
+      if (S2.on === 3) return drawMandala2();
       if (S2.on === 2) return drawNature2();
       if (S2.on) return drawSwirl2();
       if (light) return drawLight2();
@@ -3812,9 +3943,10 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       const real = (ms - last) / 1e3, dt = clamp(real, 1e-3, 0.05);
       last = ms;
       audio2(dt, ms / 1e3);
-      if (S2.on === 2) move32(dt);
+      if (S2.on === 3) move42(dt);
+      else if (S2.on === 2) move32(dt);
       else if (S2.on) move22(dt);
-      else move4(dt);
+      else move5(dt);
       if (linked === "phone" ? sending : !showVid || frozen) {
         size2();
         draw2();
@@ -3832,7 +3964,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
         if (qAuto || stage) tuneScale2(a);
       }
     };
-    var lightSetup = lightSetup2, drawLight = drawLight2, size = size2, bloom = bloom2, move2 = move22, drawSwirl = drawSwirl2, stock = stock2, move3 = move32, drawNature = drawNature2, draw = draw2, tuneScale = tuneScale2, frame = frame2;
+    var lightSetup = lightSetup2, drawLight = drawLight2, size = size2, bloom = bloom2, move2 = move22, drawSwirl = drawSwirl2, stock = stock2, move3 = move32, drawNature = drawNature2, move4 = move42, drawMandala = drawMandala2, draw = draw2, tuneScale = tuneScale2, frame = frame2;
     const fl11 = gl.getExtension("EXT_color_buffer_float"), fl = fl11 || gl.getExtension("EXT_color_buffer_half_float");
     const VS = "#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}";
     const prog = (id) => {
@@ -3940,9 +4072,15 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     }, tri = () => gl.drawArrays(gl.TRIANGLES, 0, 3);
     const SW2 = { p: null, t: Math.random() * 40, a: 0, bt: Math.random() * 60, k: 0, cp: 0, bp: 0.1, st: 0, fade: 0, dir: 1, q: COL2.map(() => 0), Q: new Float32Array(24), z: 1, u: 0, gx: 1, gy: 1 };
     const lin = COL2.map(([, h]) => [1, 3, 5].map((i) => Math.pow(parseInt(h.substr(i, 2), 16) / 255, 2.2)));
-    const SW3 = { bg: null, an: null, vao: null, l: [], key: "", t: Math.random() * 50, z: 1, fade: 0, sway: 0.5, Q: new Float32Array(24), D: new Float32Array(12 * 110), n: 0, V: 1 };
-    const SIZ = [0.36, 0.15, 0.34, 0.27, 0.25, 0.16, 0.075, 0.17, 0.045], SPD = [0.11, 0.19, 0.13, 0.07, 0.26, 0.11, 0.07, 0.05, 0.1], FOG = [[0.07, 0.025, 0.3], [0.02, 0.3, 0.46], [6e-3, 0.02, 0.11], [0.2, 0.5, 0.34], [0.02, 0.05, 0.16], [0.42, 0.22, 0.38], [0.06, 0.13, 0.28]];
-    const rn = (a, b) => a + Math.random() * (b - a);
+    const SW3 = { bg: null, an: null, vao: null, env: null, l: [], key: "", t: Math.random() * 50, z: 1, fade: 0, sway: 0.5, V: 1, D: new Float32Array(12 * 160), tick: 0 };
+    const SIZ = [0.28, 0.085, 0.33, 0.2, 0.25, 0.46, 0.05, 0.075], FART = [0.13, 0.24, 0.15, 0.085, 0.17, 0.085, 0.1, 0.03], SVANG = [0.9, 1.9, 0.7, 0.55, 1.2, 0.28, 0, 0];
+    const rn = (a, b) => a + Math.random() * (b - a), nytt = (c, X, Y) => {
+      c.tx = rn(-1.15, 1.15) * X;
+      c.ty = rn(-0.85, 0.85) * Y;
+      c.tz = c.k === 5 ? rn(-1, -0.45) : rn(-1, 0.9);
+      c.tt = rn(7, 16);
+    };
+    const SW4 = { p: null, t: Math.random() * 60, ro: 0, z: 1, fade: 0, Q: new Float32Array(24), pu: [9, 9, 9, 9], pi: [0, 0, 0, 0], n: 0, en: 0, sw: 0 };
     if (light) scale = weak ? 0.62 : 0.8;
     let busyN = 0, ups = 0, holdT = performance.now() + 4e3, slow = 0, last = 0, acc = 0, cnt = 0, fps = 0, ceil = 1, calmN = 0;
     cv.addEventListener("webglcontextlost", (e) => {
@@ -3954,7 +4092,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       half = v;
     };
     fadeIn = () => {
-      SW2.fade = SW3.fade = 0;
+      SW2.fade = SW3.fade = SW4.fade = 0;
     };
     stats = () => fps;
     scale_ = (v) => {
@@ -4071,13 +4209,14 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
   } catch {
   }
   for (const k of KEYS) if (k !== "q") $(k).oninput = () => {
-    if (k === "num2" || k === "num3") numT();
+    if (k === "num2" || k === "num3" || k === "num4") numT();
     save();
     wake();
   };
   const numT = () => {
     $("numV").textContent = $("num2").value;
     $("num3V").textContent = $("num3").value;
+    $("num4V").textContent = $("num4").value;
   };
   numT();
   const chips = NAMES.map((n, i) => {
@@ -4141,8 +4280,18 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     S3.e = i;
     S3.k = djur(i);
     shK3();
-  }), [, shK3] = pick("kinds3", DJUR, (i) => S3.k[i], (i) => flip(S3.k, i)), [cb3, shC3] = pick("cols3", COL2.map((c) => c[0]), (i) => S3.c[i], (i) => flip(S3.c, i));
-  cb3.forEach((b, i) => b.style.setProperty("--c", COL2[i][1]));
+  }), [, shK3] = pick("kinds3", DJUR, (i) => S3.k[i], (i) => flip(S3.k, i));
+  const [, shBg4] = pick("bgs4", BG4, (i) => S4.bg === i, (i) => {
+    S4.bg = i;
+  }), [, shF4] = pick("kinds4", MONSTER, (i) => S4.f[i], (i) => flip(S4.f, i)), [cb4, shC4] = pick("cols4", COL2.map((c) => c[0]), (i) => S4.c[i], (i) => flip(S4.c, i));
+  cb4.forEach((b, i) => b.style.setProperty("--c", COL2[i][1]));
+  const shFull4 = () => $("full4").setAttribute("aria-pressed", S4.full);
+  $("full4").onclick = () => {
+    S4.full = !S4.full;
+    shFull4();
+    save();
+    wake();
+  };
   const setScene = (i) => {
     if (i !== S2.on) fadeIn();
     S2.on = i;
@@ -4158,13 +4307,17 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
   const showScene = () => {
     document.body.classList.toggle("s1", S2.on === 1);
     document.body.classList.toggle("s2", S2.on === 2);
+    document.body.classList.toggle("s3", S2.on === 3);
     scA();
     scB();
   }, show2 = () => {
+    shBg4();
+    shF4();
+    shC4();
+    shFull4();
     shByt();
     shEnv();
     shK3();
-    shC3();
     shBg2();
     shF2();
     shC2();
@@ -4236,7 +4389,10 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     S2.full = false;
     S3.e = 0;
     S3.k = djur(0);
-    S3.c = D3C.slice();
+    S4.bg = 0;
+    S4.f = D4.f.slice();
+    S4.c = D4.c.slice();
+    S4.full = false;
     for (const k of KEYS) {
       const e = $(k);
       e.value = e.defaultValue;
