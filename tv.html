@@ -39,8 +39,8 @@ h1{font-weight:300;font-size:56px;font-size:clamp(40px,6vw,76px);line-height:1.0
 #panel .tabs button{border-color:#0000;background:none;color:#b4b9dc}#panel .tabs button[aria-selected=true]{background:#ffffff1f;color:#fff}
 #panel .chips button{color:#a3a8cc;border-style:dashed}#panel button[aria-pressed=true]{color:#080a1e;background:#c3cbff;border-style:solid}
 .srcs button[aria-pressed=true]{background:#c3cbff!important;color:#080a1e}#start .q{color:#fff;font-weight:500;margin-bottom:-8px}#start .srcs{gap:8px}#start .srcs button{padding:0 15px}
-body:not(.s1) [data-s="1"],body:not(.s2) [data-s="2"],body:not(.s3) [data-s="3"],.s3 [data-s="0"],.s3 [data-s="02"],.s1 [data-s="0"],.s2 [data-s="0"],.s1 [data-s="02"]{display:none!important}
-.s1 #start,.s2 #start,.s3 #start{background:linear-gradient(to top,#03040cf2,#03040cb8 60%,#03040c40)}
+body:not(.s1) [data-s="1"],body:not(.s2) [data-s="2"],body:not(.s3) [data-s="3"],.s3 [data-s="0"],.s3 [data-s="02"],body:not(.s4) [data-s="4"],.s4 [data-s="0"],.s1 [data-s="0"],.s2 [data-s="0"],.s1 [data-s="02"]{display:none!important}
+.s1 #start,.s2 #start,.s3 #start,.s4 #start{background:linear-gradient(to top,#03040cf2,#03040cb8 60%,#03040c40)}
 #start .scen,.scen{align-items:center;gap:8px}.scen button[aria-pressed=true]{background:#c3cbff!important;color:#080a1e}
 #cols button::before,#cols2 button::before,#cols4 button::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:-2px;box-shadow:0 0 0 1.5px #080a1e55}
 @media(max-width:700px){#panel .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#panel .tabs{gap:2px}#panel .tabs button{padding:0 10px;font-size:14px}}
@@ -111,6 +111,9 @@ window.onerror=function(m,f,l){err=String(m);e.style.display='block';e.textConte
     <label data-s="3">Storlek <input id="size4" type="range" min="0.4" max="1.8" step="0.05" value="0.95"></label>
     <label data-s="3">Snurr <input id="rot4" type="range" min="-1" max="1" step="0.05" value="0.3"></label>
     <label data-s="3">Lutning <input id="tilt4" type="range" min="0" max="1" step="0.05" value="0.15"></label>
+    <label data-s="4">Zoom <input id="zoom5" type="range" min="-1" max="1" step="0.05" value="0"></label>
+    <label data-s="4">Höjd <input id="size5" type="range" min="0.2" max="2" step="0.05" value="1"></label>
+    <label data-s="4">Fart <input id="spd5" type="range" min="0" max="2" step="0.05" value="1"></label>
     <label>Känslighet <input id="sens" type="range" min="0.3" max="2.2" step="0.05" value="1"></label>
   </section>
   <section data-h="Former" data-p="form">
@@ -119,6 +122,11 @@ window.onerror=function(m,f,l){err=String(m);e.style.display='block';e.textConte
     <label class="one" data-s="0">Hur mycket formen följer musiken <input id="form" type="range" min="0" max="1" step="0.05" value="0.2"></label>
     <div class="row chips" data-s="0" id="kinds" role="group" aria-label="Former som får vara med"></div>
     <div class="row" data-s="0"><button id="same" aria-pressed="false">Samma form på alla</button></div>
+    <div class="row chips" data-s="4" id="kinds5" role="group" aria-label="Form på ljudvågen"></div>
+    <div class="row" data-s="4"><button id="mid5" aria-pressed="true">Basen i mitten</button></div>
+    <label class="one" data-s="4">Antal trådar, stavar eller pärlor <input id="num5" type="range" min="10" max="64" step="2" value="40"></label>
+    <label class="one" data-s="4">Tjocklek <input id="tj5" type="range" min="0" max="1" step="0.05" value="0.4"></label>
+    <label class="one" data-s="4">Hur mjuk vågen är <input id="soft5" type="range" min="0" max="1" step="0.05" value="0.5"></label>
     <div class="row chips" data-s="3" id="kinds4" role="group" aria-label="Mönster som får vara med"></div>
     <div class="row" data-s="3"><button id="full4" aria-pressed="false">Fyll hela skärmen</button></div>
     <label class="one" data-s="3">Glipa mellan bladen <input id="gap4" type="range" min="0" max="1" step="0.05" value="0.3"></label>
@@ -133,7 +141,7 @@ window.onerror=function(m,f,l){err=String(m);e.style.display='block';e.textConte
     <label class="one" data-s="1">Hur mycket virveln följer musiken <input id="fol2" type="range" min="0" max="1" step="0.05" value="0.5"></label>
   </section>
   <section data-h="Bakgrund och färger" data-p="look">
-    <div class="row chips" data-s="0" id="bgs" role="group" aria-label="Bakgrund"></div><div class="row chips" data-s="3" id="bgs4" role="group" aria-label="Bakgrund"></div><div class="row chips" data-s="3" id="cols4" role="group" aria-label="Färger som får vara med"></div><div class="row chips" data-s="2" id="envs" role="group" aria-label="Miljö"></div><label class="one" data-s="2">Ljus i vattnet <input id="day3" type="range" min="0" max="1" step="0.05" value="0.6"></label><div class="row chips" data-s="1" id="bgs2" role="group" aria-label="Bakgrund"></div>
+    <div class="row chips" data-s="0" id="bgs" role="group" aria-label="Bakgrund"></div><div class="row chips" data-s="4" id="bgs5" role="group" aria-label="Bakgrund"></div><div class="row chips" data-s="3" id="bgs4" role="group" aria-label="Bakgrund"></div><div class="row chips" data-s="3" id="cols4" role="group" aria-label="Färger som får vara med"></div><div class="row chips" data-s="2" id="envs" role="group" aria-label="Miljö"></div><label class="one" data-s="2">Ljus i vattnet <input id="day3" type="range" min="0" max="1" step="0.05" value="0.6"></label><div class="row chips" data-s="1" id="bgs2" role="group" aria-label="Bakgrund"></div>
     <div class="row chips" data-s="02" id="cols" role="group" aria-label="Färger som får vara med"></div><div class="row chips" data-s="1" id="cols2" role="group" aria-label="Färger som får vara med"></div>
     <div class="row chips" id="byt" role="group" aria-label="Byt färger till musiken"></div>
   </section>
@@ -320,6 +328,53 @@ void main(){
   c=pow(max(c,0.),vec3(1./2.2));
   float g=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
   O=vec4(c*fade+(g-.5)/170.,1.);}
+</script>
+<script id="vag" type="x-shader">#version 300 es
+precision highp float; out vec4 O;
+uniform vec2 R; uniform float T,H,V,SZ,TJ,AG,bs,md,hi,lv,sil; uniform int M,N,BG,MI; uniform vec3 Q[18]; uniform sampler2D S; // S: frekvenser (x) och de senaste sekunderna (y)
+const float PI=3.14159265;
+float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*ns(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.1;a*=.5;}return v;}
+vec3 pal(float x){x=fract(x)*18.;int k=int(x);return mix(Q[k%18],Q[(k+1)%18],fract(x));}
+vec3 hot(vec3 c,float k){return mix(c,vec3(.8,.88,1.),k);}
+float g2(float x){return exp(-x*x);}
+float E0(float b,float age){return texture(S,vec2(clamp(b,.008,.992),(AG-age+.5)/64.)).r;}
+// x från -1 till 1 över skärmen, age = hur många steg bakåt i tiden
+float ljud(float x,float age){float a=abs(x),b=MI==1?a:x*.5+.5;return (.035+E0(b*.96,age))*(1.-smoothstep(.72,1.06,a));}
+vec3 back(vec2 u){
+  vec3 b=vec3(.0012,.002,.0075);
+  if(BG==0){vec2 m=u*.62+vec2(T*.03,-T*.01);float w=fbm(m+.9*fbm(m*.8-T*.015)),n=fbm(m*1.9+w*1.4+7.),d=smoothstep(.26,.74,w*.72+n*.30);vec3 k=pal(H+.1+w*.55);return b+k*.085*d*d+k*.11*pow(d,3.)*(1.+.8*bs);}
+  if(BG==2)return b+pal(H+.3+.08*u.x)*.10*exp(-abs(u.y)*2.2)*(.6+.9*bs)+pal(H+.05)*.02;
+  if(BG==3){vec2 q=u*7.,i=floor(q),f=fract(q)-.5;float s=hs(i);return b+hot(pal(H+s),.5)*step(.62,s)*g2(length(f-(vec2(hs(i+3.),hs(i+5.))-.5)*.7)*(16.+14.*s))*(.5+.5*sin(T*(.6+s)+s*40.)+hi);}
+  if(BG==4){vec2 d=vec2(u.x,1.5-u.y);float a=atan(d.x,d.y),r=.5+.25*sin(a*7.+T*.16)+.15*sin(a*13.-T*.11)+.10*sin(a*23.+T*.07);return b+pal(H+.1+.2*a)*.12*pow(clamp(r,0.,1.),3.)*(u.y*.5+.6)*(1.+1.2*bs);}
+  if(BG==5){float w=fbm(u*.7+T*.02);return b+pal(H+.3*w+u.y*.1)*(.02+.07*w)*(1.+.5*bs);}
+  return b;}
+vec3 glas(vec3 bg,float d,vec2 g,float rad,float hue,float en,float aa,float sk){
+  float m=smoothstep(aa,-aa,d),t=clamp(-d/rad,0.,1.),s=1.-t,s2=s*s,s3=s2*s,fr=1.-sqrt(max(0.,1.-s2*s2*.98)),lit=clamp(.5+.5*dot(g,vec2(-.486,.874)),0.,1.),l2=lit*lit,il=1.-lit,dir=.07+.95*l2*lit+.30*il*il*il*il;
+  vec3 c=pal(hue+.07*g.y*s),h=hot(c,.35);vec3 o=h*(g2((d+aa)/(aa*1.2))+.30*g2((t-.12)/.03)+.55*s3*s3*s3)*dir*(.45+en)+c*(s2*(.05+.20*l2)*(.5+en)+en*.06);
+  vec3 tr=mix(vec3(.80),vec3(.26),fr)*(.775+.3*c);return mix(bg,bg*.55*tr+o,m)+(1.-m)*c*exp(-max(d,0.)*9.)*sk*(.25+en);}
+void main(){
+  float asp=R.x/R.y;vec2 f0=(gl_FragCoord.xy/R*2.-1.)*vec2(asp,1.),u=f0/V;float px=2./(R.y*V),XS=1./asp,sk=.10,n=float(N),tj=mix(.5,2.2,TJ);vec3 c=back(f0);float lw=.0026*tj+px*.55,ef=mix(.34,.20,clamp((n-12.)/50.,0.,1.));
+  if(M==0){ // sidenband
+    for(int j=0;j<N;j++){float k=float(j)/(n-1.),w=(k-.5)*2.,e=ljud(u.x*XS,k*9.)*1.25*SZ;float a1=u.x*2.1+w*1.7+T*.35,a2=u.x*4.3-w*2.3-T*.27,y=e*(.62*sin(a1)*cos(w*1.2+T*.11)+.34*sin(a2))+.07*sin(u.x*1.1+w*2.+T*.2)+.045*w;
+      float s=e*(1.302*cos(a1)*cos(w*1.2+T*.11)+1.462*cos(a2)),d=abs(u.y-y)/sqrt(1.+s*s),f=.35+.65*pow(.5+.5*sin(u.x*1.7+w*5.+T*.3),2.);vec3 q=pal(H+.05+.40*k+.10*u.x);c+=hot(q,.35)*g2(d/lw)*ef*1.15*f*(.75+.6*lv)+q*.5/n*exp(-d*22.)*f*(.8+bs);}
+  }else if(M==1){ // glasstavar
+    float cw=2.*asp/n,i0=floor(u.x/cw);for(float j=-1.;j<=1.;j++){float id=i0+j,x0=(id+.5)*cw,r=cw*mix(.20,.44,TJ),Hh=(.012+.78*SZ*ljud(x0*XS*.97,0.));if(abs(x0)>asp)continue;vec2 p=vec2(u.x-x0,u.y),q=p-vec2(0.,clamp(p.y,-Hh,Hh));float l=length(q)+1e-5,hu=H+.02+.42*(x0*XS*.5+.5);
+      c=glas(c,l-r,q/l,r,hu,.25+1.0*Hh,px*1.5,.10*smoothstep(1.45*cw,.2*cw,l-r))+(l<r?hot(pal(hu),.2)*.55*g2((abs(p.y)-Hh+.02)*9.)*Hh:vec3(0.));}
+  }else if(M==2){ // ring
+    float r=length(u),a=atan(u.y,u.x),xa=abs(atan(u.x,u.y))/PI,B=.40*(1.+.10*bs)*mix(.7,1.25,clamp(SZ*.5,0.,1.));for(int j=0;j<N;j++){float k=float(j)/(n-1.),e=(.05+E0((MI==1?1.-xa:xa)*.93,k*11.))*SZ,R0=B+.10+.02*sin(a*3.+k*3.+T*.3)+(k-.22)*.42*e+.05*sin(a*9.+k*6.-T*.5)*e,d=abs(r-R0);vec3 q=pal(H+.02+.45*k+.12*sin(a));
+      c+=hot(q,.35)*g2(d/lw)*ef*1.2*(.35+.65*pow(.5+.5*sin(a*2.+k*4.+T*.25),2.))*(.75+.6*lv)+q*.45/n*exp(-d*20.);}
+    float d=abs(r-B)-.018*tj;c=glas(c,d,u/max(r,1e-4)*sign(r-B),.018*tj,H+.1+.1*sin(a),.45+1.1*bs,px*1.5,.10);c+=pal(H+.3)*.10*exp(-r*3.)*(.5+1.8*bs);
+  }else if(M==3){ // ljudhav
+    float hz=.24;c=c*.6+pal(H+.45)*.20*exp(-abs(u.y-hz)*4.8)*(.55+.9*bs);float fa=fract(AG);for(int j=0;j<N;j++){float i=(float(N-1-j)+fa)/n,z=i,zz=.12+z*z*2.6,x=u.x*zz*1.05*XS,e=ljud(clamp(x,-1.,1.)*.95,floor(AG)*0.+i*52.);float yb=hz+.01-.62/(zz+.38)*1.02+.33,h=(e*(.55+.9*ns(vec2(u.x*zz*2.6,floor(AG)*0.+i*9.+T*.15)))+.05*ns(vec2(u.x*zz*1.5+T*.05,i*6.)))*SZ*.27/(zz*.9+.35)*mix(.12,1.,smoothstep(.02,.45,z)),y=yb+h-.32,d=u.y-y,fd=smoothstep(1.,.86,i);vec3 q=pal(H+.02+.45*(1.-z)+.06*x);
+      if(d<0.)c=mix(c,vec3(.002,.003,.012)+q*.018*exp(d*10.),.80);c+=hot(q,.35)*g2(d/lw)*(.16+1.3*e)*fd+q*.05*exp(-abs(d)*26.)*fd*e;}
+  }else if(M==4){ // flytande rör: bas, mellanregister och diskant
+    float B[3]=float[3](bs,md,hi);for(int j=0;j<3;j++){float w=float(j)-1.,e=(.10+ljud(u.x*XS*.9+w*.06,3.*float(j))*.8+.55*B[j]*(1.-smoothstep(.5,1.1,abs(u.x*XS))))*SZ,A=.44-.06*abs(w),f1=2.3+.7*float(j),a=u.x*f1+w*2.1+.4+T*(.30+.12*float(j)),y=A*e*sin(a)+.10*sin(u.x*1.2+w*2.+T*.22)+w*.10,s=A*e*f1*cos(a)+.12*cos(u.x*1.2+w*2.+T*.22),ra=(.045+.065*min(e,1.3))*mix(.55,1.6,TJ)*(1.-.22*abs(w)),q=(u.y-y)/sqrt(1.+s*s);vec2 g=normalize(vec2(-s,1.))*sign(q);c=glas(c,abs(q)-ra,g,ra,H+.02+.20*float(j)+.08*u.x,.35+.8*B[j],px*1.5,.10);}
+  }else{ // pärlor
+    float cw=2./n*1.15;vec2 g0=floor(u/cw);for(float j=-1.;j<=1.;j++)for(float i=-1.;i<=1.;i++){vec2 id=g0+vec2(i,j),o=(id+.5)*cw;float e=ljud(o.x*XS,abs(o.y)*16.)*SZ,v=exp(-pow(o.y/(.05+.85*e),2.)*1.5),w=.5+.5*sin(o.x*3.+o.y*5.-T*.8);o.y+=.05*sin(o.x*4.+o.y*3.+T*.4)*e;float r=cw*(.07+mix(.26,.44,TJ)*v*(.35+.65*w)*clamp(.25+e*1.6,0.,1.));vec2 q=u-o;float l=length(q)+1e-5;
+      c=glas(c,l-r,q/l,r,H+.05+.38*(1.-v)+.10*o.x,(.10+1.1*v*w*clamp(e*2.,0.,1.)),px*1.5,.008);}}
+  O=vec4(c,1.);}
 </script>
 <script id="man" type="x-shader">#version 300 es
 precision highp float;
@@ -2542,7 +2597,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       const k = ok.splice(Math.random() * ok.length | 0, 1)[0].c;
       k.g = Math.max(k.g, s * (0.5 + 0.4 * Math.random()));
     }
-  }, move5 = function(dt) {
+  }, move6 = function(dt) {
     const ce = 1 - Math.exp(-dt * 2);
     for (let i = 0; i < 54; i++) Q[i] += (goal[i] - Q[i]) * ce;
     if (bgM === 0 && bgWant !== bgA && bgReady(bgWant)) {
@@ -2695,7 +2750,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       $("linkBar").textContent = t || (!ready ? "Ansluter till TV:n …" : on ? "Styr TV:n" : viaCast ? castWhy() : "Hittar inte TV:n. Stämmer koden " + code + "?");
     }
   }, settings2 = function() {
-    const o = { same, base, bg: bgWant, cols, allow, s2: S2, s3: S3, s4: S4, th: theme, byt };
+    const o = { same, base, bg: bgWant, cols, allow, s2: S2, s3: S3, s4: S4, s5: S5, th: theme, byt };
     for (const k of KEYS) if (k !== "q" && k !== "lead") o[k] = +$(k).value;
     o.tv = { a: qAuto, q: +$("q").value };
     mem.ta = qAuto;
@@ -2733,6 +2788,12 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       S2.f = list2(x.f, FORM2.length, S2.f);
       S2.c = list2(x.c, COL2.length, S2.c);
       S2.full = !!x.full;
+    }
+    if (o.s5) {
+      const x = o.s5;
+      S5.f = num(x.f, 0, VAG.length - 1) | 0;
+      S5.bg = num(x.bg, 0, BG5.length - 1) | 0;
+      S5.mi = !!x.mi;
     }
     if (o.s4) {
       const x = o.s4;
@@ -3109,7 +3170,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     memSave();
     return joinTV(c);
   };
-  var tune = tune2, wire = wire2, halt = halt2, stop = stop2, track = track2, drop = drop2, audio = audio2, shape = shape2, wanted = wanted2, height = height2, cull = cull2, ignite = ignite2, move = move5, begin = begin2, connect = connect2, open = open2, shut = shut2, status = status2, settings = settings2, apply = apply2, got = got2, autoQ = autoQ2, tuneVid = tuneVid2, playFilm = playFilm2, stopVideo = stopVideo2, videoFail = videoFail2, endVideo = endVideo2, showPair = showPair2, asScreen = asScreen2, asPhone = asPhone2;
+  var tune = tune2, wire = wire2, halt = halt2, stop = stop2, track = track2, drop = drop2, audio = audio2, shape = shape2, wanted = wanted2, height = height2, cull = cull2, ignite = ignite2, move = move6, begin = begin2, connect = connect2, open = open2, shut = shut2, status = status2, settings = settings2, apply = apply2, got = got2, autoQ = autoQ2, tuneVid = tuneVid2, playFilm = playFilm2, stopVideo = stopVideo2, videoFail = videoFail2, endVideo = endVideo2, showPair = showPair2, asScreen = asScreen2, asPhone = asPhone2;
   const DASH = "84912283", CAST_ID = DASH, DASH_NS = "urn:x-cast:com.madmod.dashcast", CAST_NS = "urn:x-cast:app.flytandeglas.kod";
   const isRx = /\/tv(\.html)?\/?$/.test(location.pathname), isTV = isRx || /Web0S|webOS|SmartTV|SMART-TV|Tizen/i.test(navigator.userAgent);
   if (isRx) document.documentElement.classList.add("rx");
@@ -3133,7 +3194,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     store = JSON.parse(localStorage.getItem("glas") || "{}");
   } catch {
   }
-  const S2K = ["zoom4", "num4", "size4", "rot4", "tilt4", "gap4", "det4", "fol4", "zoom3", "num3", "size3", "spd3", "flo3", "fol3", "day3", "zoom2", "num2", "size2", "tw2", "soft2", "fol2"], KEYS = ["lead", "zoom", "amt", "pulse", "form", "dir", "sens", "q", ...S2K];
+  const S2K = ["zoom5", "size5", "spd5", "num5", "tj5", "soft5", "zoom4", "num4", "size4", "rot4", "tilt4", "gap4", "det4", "fol4", "zoom3", "num3", "size3", "spd3", "flo3", "fol3", "day3", "zoom2", "num2", "size2", "tw2", "soft2", "fol2"], KEYS = ["lead", "zoom", "amt", "pulse", "form", "dir", "sens", "q", ...S2K];
   for (const k of KEYS) if (store[k] != null && (k !== "q" || +store.q > 0)) $(k).value = store[k];
   let qAuto = store.qa !== false;
   let sending = false, showVid = false, frozen = false, halfOn = () => {
@@ -3144,7 +3205,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
   }, onSave = null, onHit = null, onStop = null, linked = "", linkLead = 0, rxDraw = false, viaCast = false, echo = false;
   const castWhy = () => echo ? "Chromecasten öppnade sidan, väntar på svar …" : "Väntar på Chromecasten …";
   const RM = { b: 0, m: 0, h: 0, env: 0, hit: false, k: 0, at: -9 };
-  const NATUR = true, SCENES = ["Flytande glas", "Virvel", "Hav", "Mandala"].slice(0, NATUR ? 4 : 2), MONSTER = ["Spiraler", "Fjädrar", "Vågor", "Fjäll", "Ögon"], BG4 = ["Svart", "Nattmoln", "Stjärnor", "Strålar", "Ringar", "Dimma"], ENV = ["Öppet hav", "Akvarium", "Undervattensberg", "Korallrev", "Djuphav", "Nattmoln", "Under isen"], DJUR = ["Slöjfisk", "Stim", "Rocka", "Manet", "Ljusål", "Val", "Bubblor", "Plankton"], ENVK = [[0, 6, 7], [0, 6], [2, 5, 7], [1, 0, 6], [3, 4, 7], [0, 3], [5, 3, 7]], FORM2 = ["Kapsel", "Cirkel", "Kvadrat", "Klöver", "Trekant", "Blomma"], BG2 = ["Mjuk gradient", "Moln", "Nattmoln", "Siden", "Gryning", "Ljus", "Svart"];
+  const NATUR = true, SCENES = ["Flytande glas", "Virvel", "Hav", "Mandala", "Ljudvåg"].slice(0, NATUR ? 5 : 2), VAG = ["Sidenband", "Glasstavar", "Ring", "Ljudhav", "Flytande rör", "Pärlor"], BG5 = ["Nattmoln", "Svart", "Mjukt sken", "Stjärnor", "Strålar", "Dimma"], MONSTER = ["Spiraler", "Fjädrar", "Vågor", "Fjäll", "Ögon"], BG4 = ["Svart", "Nattmoln", "Stjärnor", "Strålar", "Ringar", "Dimma"], ENV = ["Öppet hav", "Akvarium", "Undervattensberg", "Korallrev", "Djuphav", "Nattmoln", "Under isen"], DJUR = ["Slöjfisk", "Stim", "Rocka", "Manet", "Ljusål", "Val", "Bubblor", "Plankton"], ENVK = [[0, 6, 7], [0, 6], [2, 5, 7], [1, 0, 6], [3, 4, 7], [0, 3], [5, 3, 7]], FORM2 = ["Kapsel", "Cirkel", "Kvadrat", "Klöver", "Trekant", "Blomma"], BG2 = ["Mjuk gradient", "Moln", "Nattmoln", "Siden", "Gryning", "Ljus", "Svart"];
   const COL2 = [["Turkos", "#1fc8c4"], ["Korall", "#ff6a5c"], ["Gul", "#ffd23e"], ["Lavendel", "#c9c6ff"], ["Lime", "#cbe512"], ["Rosa", "#f2587e"], ["Orange", "#f59000"], ["Himmel", "#6fb7ff"], ["Djupblå", "#2b3cf0"], ["Lila", "#8a3ff0"], ["Mint", "#a5f0c8"], ["Vinröd", "#a3123f"]];
   const on8 = (a) => {
     let n = 0;
@@ -3152,11 +3213,11 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
   }, list2 = (a, n, d) => Array.isArray(a) && a.length === n && a.some(Boolean) ? on8(a) : d.slice();
   const D2 = { f: FORM2.map((_, i) => i === 0), c: COL2.map((_, i) => i < 4) }, djur = (e) => DJUR.map((_, i) => ENVK[e].includes(i)), S3 = { e: store.e4 > 0 && store.e4 < ENV.length ? store.e4 | 0 : 0 }, S2 = { on: store.sc > 0 && store.sc < SCENES.length ? store.sc | 0 : 0, bg: store.bg3 > 0 && store.bg3 < BG2.length ? store.bg3 | 0 : 0, f: list2(store.f2, FORM2.length, D2.f), c: list2(store.c2, COL2.length, D2.c), full: !!store.full2 };
   S3.k = list2(store.k4, DJUR.length, djur(S3.e));
-  const D4 = { f: MONSTER.map((_, i) => i !== 3), c: COL2.map((_, i) => [0, 4, 5, 6, 8].includes(i)) }, S4 = { bg: store.b4 > 0 && store.b4 < BG4.length ? store.b4 | 0 : 0, f: list2(store.f4, 5, D4.f), c: list2(store.c4, COL2.length, D4.c), full: !!store.u4 };
+  const D4 = { f: MONSTER.map((_, i) => i !== 3), c: COL2.map((_, i) => [0, 4, 5, 6, 8].includes(i)) }, S4 = { bg: store.b4 > 0 && store.b4 < BG4.length ? store.b4 | 0 : 0, f: list2(store.f4, 5, D4.f), c: list2(store.c4, COL2.length, D4.c), full: !!store.u4 }, S5 = { f: store.f5 > 0 && store.f5 < VAG.length ? store.f5 | 0 : 0, bg: store.b5 > 0 && store.b5 < BG5.length ? store.b5 | 0 : 0, mi: store.m5 !== false };
   const save = () => {
     if (onSave) onSave();
     try {
-      localStorage.setItem("glas", JSON.stringify({ ...Object.fromEntries(KEYS.map((k) => [k, $(k).value])), qa: qAuto, light: $("light").dataset.v === void 0 ? store.light : $("light").dataset.v === "1", src: kind, byt, sc: S2.on, e4: S3.e, k4: S3.k, b4: S4.bg, f4: S4.f, c4: S4.c, u4: S4.full, bg3: S2.bg, f2: S2.f, c2: S2.c, full2: S2.full, same, base, cols, bg: bgWant, off: allow.flatMap((a, i) => a ? [] : [i]) }));
+      localStorage.setItem("glas", JSON.stringify({ ...Object.fromEntries(KEYS.map((k) => [k, $(k).value])), qa: qAuto, light: $("light").dataset.v === void 0 ? store.light : $("light").dataset.v === "1", src: kind, byt, sc: S2.on, e4: S3.e, k4: S3.k, f5: S5.f, b5: S5.bg, m5: S5.mi, b4: S4.bg, f4: S4.f, c4: S4.c, u4: S4.full, bg3: S2.bg, f2: S2.f, c2: S2.c, full2: S2.full, same, base, cols, bg: bgWant, off: allow.flatMap((a, i) => a ? [] : [i]) }));
     } catch {
     }
   };
@@ -3864,7 +3925,119 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       gl.uniform1f(u.bass, fo * au.bass);
       gl.uniform1f(u.gain, 1.1 * f);
       tri();
+    }, bands2 = function(dt) {
+      const o = SW5, sens = +$("sens").value, live = mode === "mic" && an;
+      let top = 0;
+      for (let i = 0; i < 64; i++) {
+        let x;
+        if (live) {
+          const a = 45 * Math.pow(240, i / 64), b = 45 * Math.pow(240, (i + 1) / 64), hz = ac.sampleRate / an.fftSize, p = Math.max(1, a / hz), q = Math.max(p + 0.01, b / hz);
+          let m = 0, k = 0;
+          if (q - p < 1) {
+            const j = Math.floor(p), f = p - j;
+            m = F[j] * (1 - f) + F[j + 1] * f;
+            k = 1;
+          } else for (let j = Math.floor(p); j <= q && j < F.length; j++) {
+            m += F[j];
+            k++;
+          }
+          x = m / k / 255 * (1 + 0.55 * i / 64);
+          o.n[i] = x < o.n[i] ? o.n[i] + (x - o.n[i]) * Math.min(1, dt * 6) : Math.min(0.22, o.n[i] + dt * 0.012);
+          x = Math.max(0, x - o.n[i]);
+          top = Math.max(top, x);
+          x = Math.pow(Math.min(1.25, x / o.pk), 1.5) * Math.min(1.5, 0.45 + 0.55 * sens) * smooth(0.02, 0.09, x);
+        } else {
+          const c = i / 64, w = mode === "idle" ? 0.1 : 1;
+          x = w * (raw.bass * Math.exp(-c * c * 26) * 0.9 + raw.mid * Math.exp(-Math.pow((c - 0.42) * 3.6, 2)) * (0.55 + 0.45 * Math.sin(i * 0.9 + o.t * 1.7)) + raw.high * Math.exp(-Math.pow((c - 0.85) * 5, 2)) * (0.6 + 0.4 * Math.sin(i * 2.3 - o.t * 2.6)));
+        }
+        o.v[i] += (x - o.v[i]) * (1 - Math.exp(-dt * (x > o.v[i] ? 26 : 5)));
+      }
+      if (live) o.pk = Math.max(top, o.pk - dt * 0.02, 0.16);
+    }, move52 = function(dt) {
+      const o = SW5, calm2 = mode === "idle" ? 0.3 : act;
+      {
+        const ce = 1 - Math.exp(-dt * 2);
+        for (let i = 0; i < 54; i++) Q[i] += (goal[i] - Q[i]) * ce;
+      }
+      hue += dt * calm2 * (35e-4 + 0.016 * au.level);
+      beat3 = false;
+      bands2(dt);
+      o.t += dt * +$("spd5").value * (0.06 + calm2 * (0.55 + 1.5 * au.level));
+      o.z += (Math.pow(2.4, +$("zoom5").value) - o.z) * (1 - Math.exp(-dt * 5));
+      o.fade = Math.min(1, o.fade + dt / 0.7);
+      const g = 0.4 + 5 * +$("soft5").value, R = Math.ceil(g * 2);
+      for (let i = 0; i < 64; i++) {
+        let a = 0, w = 0;
+        for (let j = -R; j <= R; j++) {
+          const q = Math.exp(-j * j / (2 * g * g)), k = i + j < 0 ? -(i + j) : i + j > 63 ? 126 - i - j : i + j;
+          a += o.v[k] * q;
+          w += q;
+        }
+        o.sm[i] = a / w;
+      }
+      o.ag += dt * 22;
+      for (let i = 0; i < 64; i++) o.buf[i] = clamp(o.sm[i] * 170, 0, 255);
+    }, drawWave2 = function() {
+      lightSetup2();
+      const o = SW5, g = o.p = o.p || begin_(VS, $("vag").textContent.trim());
+      if (![g, LP.final].map(ready_).every(Boolean)) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.clearColor(0, 0, 0.01, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        o.fade = 0;
+        return;
+      }
+      gl.activeTexture(gl.TEXTURE0);
+      if (!o.tx) {
+        o.tx = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, o.tx);
+        gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 64, 64, 0, gl.RED, gl.UNSIGNED_BYTE, new Uint8Array(4096));
+        for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.REPEAT]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+      }
+      gl.bindTexture(gl.TEXTURE_2D, o.tx);
+      const head2 = Math.floor(o.ag);
+      if (head2 - o.row > 64) o.row = head2 - 64;
+      while (o.row <= head2 + 1) {
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, (o.row % 64 + 64) % 64, 64, 1, gl.RED, gl.UNSIGNED_BYTE, o.buf);
+        o.row++;
+      }
+      o.row = head2;
+      const f = o.fade * o.fade * (3 - 2 * o.fade), asp = cv.width / cv.height, pu = +$("pulse").value, on = (g2, t, w, h) => {
+        gl.useProgram(g2.p);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, t);
+        gl.viewport(0, 0, w, h);
+        gl.uniform2f(g2.u.R, w, h);
+        return g2.u;
+      };
+      let u = on(g, T[0].f, T[0].w, T[0].h);
+      tex(u.S, o.tx);
+      gl.uniform1f(u.T, o.t);
+      gl.uniform1f(u.H, hue);
+      gl.uniform1f(u.V, o.z * Math.min(1, 0.62 + 0.38 * asp));
+      gl.uniform1f(u.SZ, 1.5 * +$("size5").value * (1 + pu * (0.45 * punch - 0.1 * act)));
+      gl.uniform1f(u.TJ, +$("tj5").value);
+      gl.uniform1f(u.AG, o.ag % 64);
+      gl.uniform1f(u.bs, Math.min(1.3, au.bass));
+      gl.uniform1f(u.md, Math.min(1.3, au.mid));
+      gl.uniform1f(u.hi, Math.min(1.3, au.high));
+      gl.uniform1f(u.lv, au.level);
+      const N2 = Math.round(+$("num5").value);
+      gl.uniform1i(u.M, S5.f);
+      gl.uniform1i(u.N, S5.f === 5 ? Math.round(N2 * 0.75) : N2);
+      gl.uniform1i(u.BG, S5.bg);
+      gl.uniform1i(u.MI, S5.mi ? 1 : 0);
+      gl.uniform3fv(u.Q, Q);
+      tri();
+      bloom2();
+      u = on(LP.final, null, cv.width, cv.height);
+      tex(u.A, T[0].t);
+      tex(u.B, T[1].t, 1);
+      gl.uniform1f(u.bass, au.bass);
+      gl.uniform1f(u.gain, 1.15 * f);
+      tri();
     }, draw2 = function() {
+      if (S2.on === 4) return drawWave2();
       if (S2.on === 3) return drawMandala2();
       if (S2.on === 2) return drawNature2();
       if (S2.on) return drawSwirl2();
@@ -3946,10 +4119,11 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       const real = (ms - last) / 1e3, dt = clamp(real, 1e-3, 0.05);
       last = ms;
       audio2(dt, ms / 1e3);
-      if (S2.on === 3) move42(dt);
+      if (S2.on === 4) move52(dt);
+      else if (S2.on === 3) move42(dt);
       else if (S2.on === 2) move32(dt);
       else if (S2.on) move22(dt);
-      else move5(dt);
+      else move6(dt);
       if (linked === "phone" ? sending : !showVid || frozen) {
         size2();
         draw2();
@@ -3967,7 +4141,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
         if (qAuto || stage) tuneScale2(a);
       }
     };
-    var lightSetup = lightSetup2, drawLight = drawLight2, size = size2, bloom = bloom2, move2 = move22, drawSwirl = drawSwirl2, stock = stock2, move3 = move32, drawNature = drawNature2, move4 = move42, drawMandala = drawMandala2, draw = draw2, tuneScale = tuneScale2, frame = frame2;
+    var lightSetup = lightSetup2, drawLight = drawLight2, size = size2, bloom = bloom2, move2 = move22, drawSwirl = drawSwirl2, stock = stock2, move3 = move32, drawNature = drawNature2, move4 = move42, drawMandala = drawMandala2, bands = bands2, move5 = move52, drawWave = drawWave2, draw = draw2, tuneScale = tuneScale2, frame = frame2;
     const fl11 = gl.getExtension("EXT_color_buffer_float"), fl = fl11 || gl.getExtension("EXT_color_buffer_half_float");
     const VS = "#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}";
     const prog = (id) => {
@@ -4084,6 +4258,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       c.tt = rn(7, 16);
     };
     const SW4 = { p: null, t: Math.random() * 60, ro: 0, z: 1, fade: 0, Q: new Float32Array(24), pu: [9, 9, 9, 9], pi: [0, 0, 0, 0], n: 0, en: 0, sw: 0 };
+    const SW5 = { p: null, tx: null, t: Math.random() * 50, z: 1, fade: 0, ag: 64, row: 0, v: new Float32Array(64), n: new Float32Array(64).fill(0.1), pk: 0.3, buf: new Uint8Array(64), sm: new Float32Array(64) };
     if (light) scale = weak ? 0.62 : 0.8;
     let busyN = 0, ups = 0, holdT = performance.now() + 4e3, slow = 0, last = 0, acc = 0, cnt = 0, fps = 0, ceil = 1, calmN = 0;
     cv.addEventListener("webglcontextlost", (e) => {
@@ -4095,7 +4270,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       half = v;
     };
     fadeIn = () => {
-      SW2.fade = SW3.fade = SW4.fade = 0;
+      SW2.fade = SW3.fade = SW4.fade = SW5.fade = 0;
     };
     stats = () => fps;
     scale_ = (v) => {
@@ -4295,6 +4470,18 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     save();
     wake();
   };
+  const [, shBg5] = pick("bgs5", BG5, (i) => S5.bg === i, (i) => {
+    S5.bg = i;
+  }), [, shF5] = pick("kinds5", VAG, (i) => S5.f === i, (i) => {
+    if (i !== S5.f) fadeIn();
+    S5.f = i;
+  }), shMid = () => $("mid5").setAttribute("aria-pressed", S5.mi);
+  $("mid5").onclick = () => {
+    S5.mi = !S5.mi;
+    shMid();
+    save();
+    wake();
+  };
   const setScene = (i) => {
     if (i !== S2.on) fadeIn();
     S2.on = i;
@@ -4311,9 +4498,13 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     document.body.classList.toggle("s1", S2.on === 1);
     document.body.classList.toggle("s2", S2.on === 2);
     document.body.classList.toggle("s3", S2.on === 3);
+    document.body.classList.toggle("s4", S2.on === 4);
     scA();
     scB();
   }, show2 = () => {
+    shBg5();
+    shF5();
+    shMid();
     shBg4();
     shF4();
     shC4();
@@ -4392,6 +4583,8 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     S2.full = false;
     S3.e = 0;
     S3.k = djur(0);
+    S5.f = S5.bg = 0;
+    S5.mi = true;
     S4.bg = 0;
     S4.f = D4.f.slice();
     S4.c = D4.c.slice();
