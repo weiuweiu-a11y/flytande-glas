@@ -43,12 +43,21 @@ body:not(.s1) [data-s="1"],body:not(.s2) [data-s="2"],body:not(.s3) [data-s="3"]
 .s1 #start,.s2 #start,.s3 #start,.s4 #start{background:linear-gradient(to top,#03040cf2,#03040cb8 60%,#03040c40)}
 #start .scen,.scen{align-items:center;gap:8px}.scen button[aria-pressed=true]{background:#c3cbff!important;color:#080a1e}
 #cols button::before,#cols2 button::before,#cols4 button::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:-2px;box-shadow:0 0 0 1.5px #080a1e55}
-@media(max-width:700px){#panel .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#panel .tabs{gap:2px}#panel .tabs button{padding:0 10px;font-size:14px}}
+@media(max-width:700px){#panel .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#panel .tabs{gap:2px}#panel .tabs{flex-wrap:nowrap}#panel .tabs button{padding:0 7px;font-size:14px}}
 @media(max-height:480px){#panel{gap:6px;padding:8px 16px}#panel input{height:34px}#panel button,#panel select{min-height:38px}}
 body.idle #panel{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,visibility 0s .15s}
 #panel label{display:flex;align-items:center;gap:10px}
 #panel select{min-height:44px;padding:0 12px;max-width:200px;font-size:16px}
 input[type=range]{width:100%;margin:0;height:44px;accent-color:#a9b4ff}
+.tom{margin:0;text-align:center;color:#c3c8ea}
+.favs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.favs:empty{display:none}
+#start .favs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;max-width:100%;padding:3px 3px 8px}
+.favs .f{flex:0 0 auto;width:132px;display:flex;flex-direction:column;gap:6px}
+#panel .favs button.v,#start .favs button.v{width:132px;min-height:0;padding:0;border-radius:16px;overflow:hidden;background:#0a0c20;color:#fff;border:1px solid #ffffff30;border-style:solid;display:block;font-size:14px;line-height:1.25}
+#panel .favs button.v[aria-pressed=true],#start .favs button.v[aria-pressed=true]{border-color:#c3cbff;box-shadow:0 0 0 2px #c3cbff;background:#0a0c20;color:#fff}
+.favs .v img,.favs .v i{display:block;width:100%;height:74px;object-fit:cover;background:linear-gradient(120deg,var(--a,#2338ff),var(--b,#b32cff))}
+.favs .v span{display:block;padding:7px 8px 9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.favs input{width:100%;min-height:44px;box-sizing:border-box;border-radius:14px;border:1px solid #ffffff60;background:#0a0c20e0;color:#fff;font:400 16px Outfit,sans-serif;padding:0 10px}
 #meter{width:70px;height:6px;border-radius:3px;background:#ffffff2b;overflow:hidden}
 #meter i{display:block;height:100%;width:100%;background:#a9b4ff;transform-origin:left;transform:scaleX(0)}
 #relay{flex-basis:100%}#pin{width:9em;min-height:44px;border-radius:22px;border:1px solid #ffffff60;background:#0a0c20e0;color:#fff;font:400 16px Outfit,sans-serif;text-align:center;margin-left:8px}
@@ -80,6 +89,8 @@ input[type=range]{width:100%;margin:0;height:44px;accent-color:#a9b4ff}
   <h1>Ljusvärldar</h1>
   <p id="msg" role="status">Ljudet används bara till bilden. Det sparas inte och skickas ingenstans.</p>
   <div class="row scen" id="scenA" role="group" aria-label="Scen"></div>
+  <p class="q" id="favQ" hidden>Favoriter</p>
+  <div class="favs" id="favA" role="group" aria-label="Favoriter"></div>
   <p class="q">Var kommer ljudet ifrån?</p>
   <div class="row srcs" id="srcA" role="group" aria-label="Ljudkälla"></div>
   <div class="row"><button id="go">Starta</button><button id="gcast" hidden>Casta till TV</button><button id="linkBtn">Koppla till TV</button><button id="demo">Titta utan ljud</button></div>
@@ -90,7 +101,8 @@ input[type=range]{width:100%;margin:0;height:44px;accent-color:#a9b4ff}
 <div id="linkBar" role="status" hidden></div>
 <div id="panel" hidden>
   <div class="row scen chips" id="scenB" role="group" aria-label="Scen"></div>
-  <div class="row tabs" role="tablist"><button role="tab" data-t="move">Rörelse</button><button role="tab" data-t="form">Former</button><button role="tab" data-t="look">Utseende</button><button role="tab" data-t="more">Mer</button></div>
+  <div class="row tabs" role="tablist"><button role="tab" data-t="move">Rörelse</button><button role="tab" data-t="form">Former</button><button role="tab" data-t="look">Utseende</button><button role="tab" data-t="fav">Favoriter</button><button role="tab" data-t="more">Mer</button></div>
+  <section data-h="Favoriter" data-p="fav" id="favS"><p class="tom" id="favTom">Inga favoriter än. Ställ in något du gillar och tryck på Spara favorit.</p><div class="favs" id="favB"></div><div class="row"><button id="favE" aria-pressed="false" hidden>Ändra</button></div></section>
   <section data-h="Rörelse" data-p="move" class="grid">
     <label data-s="0">Zoom <input id="zoom" type="range" min="-1" max="1" step="0.05" value="0"></label>
     <label data-s="0">Mängd <input id="amt" type="range" min="0" max="1" step="0.05" value="0.5"></label>
@@ -149,7 +161,7 @@ input[type=range]{width:100%;margin:0;height:44px;accent-color:#a9b4ff}
     <label class="one" style="flex-basis:100%"><span>Synk: ligg före slaget <output id="leadV">0 ms</output></span><input id="lead" type="range" min="0" max="400" step="10" value="0"></label>
     <button id="gcast2" hidden>Casta till TV</button><button id="cast" aria-pressed="false" hidden>Mobilen ritar bilden</button><span id="vidSt" role="status"></span><span id="vidDg"></span><div class="row" id="relay" hidden><label>Lösenkod till mellanstationen <input id="pin" type="password" autocomplete="off" maxlength="40"></label><button id="pinGo">Använd</button></div><button id="light" data-s="0" aria-pressed="false">Lätt grafik</button><button id="reset">Återställ allt</button><button id="stop">Stoppa</button>
   </div></section>
-  <div class="row"><button id="hide">Dölj meny</button><button id="fs">Helskärm</button></div>
+  <div class="row"><button id="fav">☆ Spara favorit</button><button id="hide">Dölj meny</button><button id="fs">Helskärm</button></div>
 </div>
 
 <script id="scene" type="x-shader">#version 300 es
@@ -3271,8 +3283,10 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
   const D2 = { f: FORM2.map((_, i) => i === 0), c: COL2.map((_, i) => i < 4) }, djur = (e) => DJUR.map((_, i) => ENVK[e].includes(i)), S3 = { e: store.e5 > 0 && store.e5 < ENV.length ? store.e5 | 0 : 0 }, S2 = { on: store.sc > 0 && store.sc < SCENES.length ? store.sc | 0 : 0, bg: store.bg3 > 0 && store.bg3 < BG2.length ? store.bg3 | 0 : 0, f: list2(store.f2, FORM2.length, D2.f), c: list2(store.c2, COL2.length, D2.c), full: !!store.full2 };
   S3.k = list2(store.k5, DJUR.length, djur(S3.e));
   const D4 = { f: MONSTER.map((_, i) => i !== 3), c: COL2.map((_, i) => [0, 4, 5, 6, 8].includes(i)) }, S4 = { bg: store.b4 > 0 && store.b4 < BG4.length ? store.b4 | 0 : 0, f: list2(store.f4, 5, D4.f), c: list2(store.c4, COL2.length, D4.c), full: !!store.u4 }, S5 = { f: store.f5 > 0 && store.f5 < VAG.length ? store.f5 | 0 : 0, bg: store.b5 > 0 && store.b5 < BG5.length ? store.b5 | 0 : 0, mi: store.m5 !== false };
+  let onFav = null, onBild = null;
   const save = () => {
     if (onSave) onSave();
+    if (onFav) onFav();
     try {
       localStorage.setItem("glas", JSON.stringify({ ...Object.fromEntries(KEYS.map((k) => [k, $(k).value])), qa: qAuto, light: $("light").dataset.v === void 0 ? store.light : $("light").dataset.v === "1", src: kind, byt, sc: S2.on, e5: S3.e, k5: S3.k, f5: S5.f, b5: S5.bg, m5: S5.mi, b4: S4.bg, f4: S4.f, c4: S4.c, u4: S4.full, bg3: S2.bg, f2: S2.f, c2: S2.c, full2: S2.full, same, base, cols, bg: bgWant, off: allow.flatMap((a, i) => a ? [] : [i]) }));
     } catch {
@@ -4351,6 +4365,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       if (linked === "phone" ? sending : !showVid || frozen) {
         size2();
         draw2();
+        if (onBild) onBild();
         if (film) film.push();
       }
       $("meter").firstChild.style.transform = "scaleX(" + clamp(au.level * 1.3, 0, 1) + ")";
@@ -5374,7 +5389,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     clearTimeout(idle);
     idle = setTimeout(() => {
       var _a2;
-      if (mode !== "idle" && linked !== "phone" && !$("panel").contains(((_a2 = document.activeElement) == null ? void 0 : _a2.matches("select")) ? document.activeElement : null)) document.body.classList.add("idle");
+      if (mode !== "idle" && linked !== "phone" && !$("panel").contains(((_a2 = document.activeElement) == null ? void 0 : _a2.matches("select,.favs input")) ? document.activeElement : null)) document.body.classList.add("idle");
     }, 5e3);
   };
   for (const e of ["pointermove", "pointerdown", "keydown"]) addEventListener(e, wake);
@@ -5719,6 +5734,152 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     if (ready) push("broadcast", { type: "broadcast", event, payload: payload || {} });
   };
   const num = (x, a, b) => clamp(+x || 0, a, b);
+  {
+    let F2 = [], edit = false, tM = 0;
+    try {
+      const x = JSON.parse(localStorage.getItem("glasFav"));
+      if (Array.isArray(x)) F2 = x.filter((f) => f && f.s && typeof f.n === "string").slice(0, 60);
+    } catch {
+    }
+    const snap = () => {
+      const o = JSON.parse(JSON.stringify(settings2()));
+      delete o.tv;
+      delete o.sens;
+      return o;
+    }, nyckel = (o) => JSON.stringify({ ...o, th: 0 }), keep = () => {
+      try {
+        localStorage.setItem("glasFav", JSON.stringify(F2));
+        return true;
+      } catch {
+        return false;
+      }
+    };
+    const namn = () => {
+      const d = [null, BG2[S2.bg], ENV[S3.e], MONSTER[S4.f.findIndex(Boolean)], VAG[S5.f]][S2.on], b = S2.on ? SCENES[S2.on] + " · " + d : SCENES[0] + (bgWant ? " · " + BGS[bgWant] : "");
+      let n = b, i = 2;
+      while (F2.some((f) => f.n === n)) n = b + " " + i++;
+      return n;
+    };
+    const use = (f) => {
+      fadeIn();
+      apply2(JSON.parse(JSON.stringify(f.s)));
+      mark2();
+      wake();
+    };
+    const mark2 = () => {
+      const k = nyckel(snap()), on = F2.findIndex((f) => nyckel(f.s) === k);
+      for (const b of document.querySelectorAll(".favs .v")) b.setAttribute("aria-pressed", +b.dataset.i === on);
+      $("fav").textContent = on < 0 ? "☆ Spara favorit" : "★ Sparad";
+      $("fav").setAttribute("aria-pressed", on >= 0);
+      return on;
+    };
+    const list = () => {
+      for (const id of ["favA", "favB"]) {
+        const box = $(id), ed = edit && id === "favB";
+        box.textContent = "";
+        F2.forEach((f, i) => {
+          const w = document.createElement("div");
+          w.className = "f";
+          const b = document.createElement("button");
+          b.className = "v";
+          b.dataset.i = i;
+          const m = document.createElement(f.b ? "img" : "i");
+          if (f.b) {
+            m.src = f.b;
+            m.alt = "";
+          }
+          const t = document.createElement("span");
+          t.textContent = f.n;
+          b.append(m, t);
+          b.onclick = () => use(f);
+          w.append(b);
+          if (ed) {
+            const q = document.createElement("input");
+            q.value = f.n;
+            q.maxLength = 40;
+            q.setAttribute("aria-label", "Namn på favoriten");
+            q.oninput = () => {
+              f.n = q.value.trim() || f.n;
+              t.textContent = f.n;
+              keep();
+            };
+            const x = document.createElement("button");
+            x.textContent = "Ta bort";
+            x.onclick = () => {
+              F2.splice(F2.indexOf(f), 1);
+              keep();
+              if (!F2.length) edit = false;
+              list();
+            };
+            w.append(q, x);
+          }
+          box.append(w);
+        });
+      }
+      $("favQ").hidden = !F2.length;
+      $("favTom").hidden = !!F2.length;
+      $("favE").hidden = !F2.length;
+      $("favE").textContent = edit ? "Klar" : "Ändra";
+      $("favE").setAttribute("aria-pressed", edit);
+      mark2();
+    };
+    $("favE").onclick = () => {
+      edit = !edit;
+      list();
+      wake();
+    };
+    $("fav").onclick = () => {
+      wake();
+      if (mark2() >= 0) {
+        tab("fav");
+        return;
+      }
+      if (F2.length >= 60) {
+        tellUser("Du har redan 60 favoriter. Ta bort någon först.");
+        return;
+      }
+      const f = { n: namn(), s: snap() };
+      F2.unshift(f);
+      const klar = () => {
+        let ok = keep();
+        if (!ok && f.b) {
+          delete f.b;
+          ok = keep();
+        }
+        if (!ok) {
+          F2.shift();
+          tellUser("Det gick inte att spara. Webbläsarens minne är fullt eller avstängt.");
+        } else tellUser("Sparad i Favoriter: " + f.n);
+        list();
+      };
+      let gjort = false;
+      const en = () => {
+        if (!gjort) {
+          gjort = true;
+          onBild = null;
+          klar();
+        }
+      };
+      onBild = () => {
+        try {
+          const c = document.createElement("canvas");
+          c.width = 264;
+          c.height = 148;
+          const g = c.getContext("2d"), k = Math.max(264 / cv.width, 148 / cv.height), w = cv.width * k, h = cv.height * k;
+          g.drawImage(cv, (264 - w) / 2, (148 - h) / 2, w, h);
+          f.b = c.toDataURL("image/jpeg", 0.72);
+        } catch {
+        }
+        en();
+      };
+      setTimeout(en, 500);
+    };
+    onFav = () => {
+      clearTimeout(tM);
+      tM = setTimeout(mark2, 160);
+    };
+    if (!isRx) setTimeout(list);
+  }
   onSave = () => {
     if (linked === "phone" && !tS) tS = setTimeout(() => {
       tS = 0;
