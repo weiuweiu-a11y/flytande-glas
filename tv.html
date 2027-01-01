@@ -43,19 +43,26 @@ body:not(.s1) [data-s="1"],body:not(.s2) [data-s="2"],body:not(.s3) [data-s="3"]
 .s1 #start,.s2 #start,.s3 #start,.s4 #start{background:linear-gradient(to top,#03040cf2,#03040cb8 60%,#03040c40)}
 #start .scen,.scen{align-items:center;gap:8px}.scen button[aria-pressed=true]{background:#c3cbff!important;color:#080a1e}
 #cols button::before,#cols2 button::before,#cols4 button::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:-2px;box-shadow:0 0 0 1.5px #080a1e55}
-@media(max-width:700px){#panel .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#panel .tabs{gap:2px}#panel .tabs{flex-wrap:nowrap}#panel .tabs button{padding:0 7px;font-size:14px}}
+@media(max-width:700px){#panel .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#panel .tabs{gap:2px}#panel .tabs button{padding:0 7px;font-size:14px}}
 @media(max-height:480px){#panel{gap:6px;padding:8px 16px}#panel input{height:34px}#panel button,#panel select{min-height:38px}}
 body.idle #panel{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,visibility 0s .15s}
 #panel label{display:flex;align-items:center;gap:10px}
 #panel select{min-height:44px;padding:0 12px;max-width:200px;font-size:16px}
 input[type=range]{width:100%;margin:0;height:44px;accent-color:#a9b4ff}
-.tom{margin:0;text-align:center;color:#c3c8ea}
+.fh{display:flex;justify-content:space-between;align-items:center}#panel .fh button{border:0;background:none;color:#b4b9dc;min-height:44px;padding:0 6px;font-size:14px}#panel .fh button[aria-pressed=true]{color:#fff;text-decoration:underline}
+#panel .favs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:3px 3px 6px}#panel .favs .f{width:112px}#panel .favs button.v{width:112px}#panel .favs .v :is(img,i){height:58px}#panel .favs .u{width:112px;height:90px}
+.remote .fh span{font-size:22px;color:#fff}
 .favs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.favs:empty{display:none}
+#start{justify-content:flex-start;overflow-y:auto}#start>*{flex-shrink:0}#start h1{margin-top:auto}
 #start .favs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;max-width:100%;padding:3px 3px 8px}
 .favs .f{flex:0 0 auto;width:132px;display:flex;flex-direction:column;gap:6px}
-#panel .favs button.v,#start .favs button.v{width:132px;min-height:0;padding:0;border-radius:16px;overflow:hidden;background:#0a0c20;color:#fff;border:1px solid #ffffff30;border-style:solid;display:block;font-size:14px;line-height:1.25}
+#panel .favs button.v,#start .favs button.v{min-height:0;padding:0;border-radius:16px;overflow:hidden;background:#0a0c20;color:#fff;border:1px solid #ffffff30;border-style:solid;display:block;font-size:14px;line-height:1.25}
 #panel .favs button.v[aria-pressed=true],#start .favs button.v[aria-pressed=true]{border-color:#c3cbff;box-shadow:0 0 0 2px #c3cbff;background:#0a0c20;color:#fff}
 .favs .v img,.favs .v i{display:block;width:100%;height:74px;object-fit:cover;background:linear-gradient(120deg,var(--a,#2338ff),var(--b,#b32cff))}
+.favs .f{position:relative}
+#panel .favs .x,#start .favs .x{position:absolute;top:0;right:0;width:44px;height:44px;min-height:0;padding:0;border:0;background:none;color:#fff;font-size:15px;line-height:1}
+.favs .x::before{content:"";position:absolute;inset:8px;border-radius:50%;background:#05060fcc;border:1px solid #ffffff50;z-index:-1}.favs .x{z-index:1}
+#start .favs .u{width:132px;height:108px}#start .favs button.v{width:132px}#panel .favs .u,#start .favs .u{border-radius:16px;border:1px dashed #ffffff60;background:none;color:#fff}
 .favs .v span{display:block;padding:7px 8px 9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .favs input{width:100%;min-height:44px;box-sizing:border-box;border-radius:14px;border:1px solid #ffffff60;background:#0a0c20e0;color:#fff;font:400 16px Outfit,sans-serif;padding:0 10px}
 #meter{width:70px;height:6px;border-radius:3px;background:#ffffff2b;overflow:hidden}
@@ -103,9 +110,9 @@ window.onerror=function(m,f,l){err=String(m);e.style.display='block';e.textConte
 <section id="pair" hidden aria-label="Koppla mobilen"><canvas id="qr" width="330" height="330" aria-label="QR-kod till kopplingen"></canvas><div><h2>Styr med mobilen</h2><ol><li>Skanna QR-koden med mobilens kamera.</li><li>Välj var musiken spelas och tryck på <b>Anslut och starta</b>.</li><li>Tillåt mikrofonen och låt mobilen ligga framme med skärmen tänd.</li></ol><p class="alt">Går det inte att skanna? Öppna <b id="addr"></b> på mobilen, välj Koppla till TV och skriv</p><p id="num"></p><p id="pairSt" role="status">Ansluter …</p><button id="pairX">Stäng</button><p class="alt" style="margin-top:10px">Tryck på OK för att visa rutan igen.</p></div></section>
 <div id="linkBar" role="status" hidden></div>
 <div id="panel" hidden>
+  <div id="favS" hidden><div class="fh"><span>Favoriter</span><button id="favE" aria-pressed="false">Byt namn</button></div><div class="favs" id="favB" role="group" aria-label="Favoriter"></div></div>
   <div class="row scen chips" id="scenB" role="group" aria-label="Scen"></div>
-  <div class="row tabs" role="tablist"><button role="tab" data-t="move">Rörelse</button><button role="tab" data-t="form">Former</button><button role="tab" data-t="look">Utseende</button><button role="tab" data-t="fav">Favoriter</button><button role="tab" data-t="more">Mer</button></div>
-  <section data-h="Favoriter" data-p="fav" id="favS"><p class="tom" id="favTom">Inga favoriter än. Ställ in något du gillar och tryck på Spara favorit.</p><div class="favs" id="favB"></div><div class="row"><button id="favE" aria-pressed="false" hidden>Ändra</button></div></section>
+  <div class="row tabs" role="tablist"><button role="tab" data-t="move">Rörelse</button><button role="tab" data-t="form">Former</button><button role="tab" data-t="look">Utseende</button><button role="tab" data-t="more">Mer</button></div>
   <section data-h="Rörelse" data-p="move" class="grid">
     <label data-s="0">Zoom <input id="zoom" type="range" min="-1" max="1" step="0.05" value="0"></label>
     <label data-s="0">Mängd <input id="amt" type="range" min="0" max="1" step="0.05" value="0.5"></label>
@@ -5751,7 +5758,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       return o;
     }, nyckel = (o) => JSON.stringify({ ...o, th: 0 }), keep = () => {
       try {
-        localStorage.setItem("glasFav", JSON.stringify(F2));
+        localStorage.setItem("glasFav", JSON.stringify(F2.filter((f) => !f.bort)));
         return true;
       } catch {
         return false;
@@ -5760,7 +5767,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     const namn = () => {
       const d = [null, BG2[S2.bg], ENV[S3.e], MONSTER[S4.f.findIndex(Boolean)], VAG[S5.f]][S2.on], b = S2.on ? SCENES[S2.on] + " · " + d : SCENES[0] + (bgWant ? " · " + BGS[bgWant] : "");
       let n = b, i = 2;
-      while (F2.some((f) => f.n === n)) n = b + " " + i++;
+      while (F2.some((f) => !f.bort && f.n === n)) n = b + " " + i++;
       return n;
     };
     const use = (f) => {
@@ -5770,7 +5777,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       wake();
     };
     const mark2 = () => {
-      const k = nyckel(snap()), on = F2.findIndex((f) => nyckel(f.s) === k);
+      const k = nyckel(snap()), on = F2.findIndex((f) => !f.bort && nyckel(f.s) === k);
       for (const b of document.querySelectorAll(".favs .v")) b.setAttribute("aria-pressed", +b.dataset.i === on);
       $("fav").textContent = on < 0 ? "☆ Spara favorit" : "★ Sparad";
       $("fav").setAttribute("aria-pressed", on >= 0);
@@ -5783,6 +5790,22 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
         F2.forEach((f, i) => {
           const w = document.createElement("div");
           w.className = "f";
+          if (f.bort) {
+            const u = document.createElement("button");
+            u.className = "u";
+            u.textContent = "Ångra";
+            u.setAttribute("aria-label", "Ångra: behåll " + f.n);
+            u.onclick = () => {
+              clearTimeout(f.bort);
+              delete f.bort;
+              keep();
+              list();
+              wake();
+            };
+            w.append(u);
+            box.append(w);
+            return;
+          }
           const b = document.createElement("button");
           b.className = "v";
           b.dataset.i = i;
@@ -5795,7 +5818,23 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
           t.textContent = f.n;
           b.append(m, t);
           b.onclick = () => use(f);
-          w.append(b);
+          const x = document.createElement("button");
+          x.className = "x";
+          x.textContent = "✕";
+          x.setAttribute("aria-label", "Ta bort " + f.n);
+          x.onclick = () => {
+            f.bort = setTimeout(() => {
+              const k = F2.indexOf(f);
+              if (k >= 0) F2.splice(k, 1);
+              if (!F2.length) edit = false;
+              keep();
+              list();
+            }, 6e3);
+            keep();
+            list();
+            wake();
+          };
+          w.append(b, x);
           if (ed) {
             const q = document.createElement("input");
             q.value = f.n;
@@ -5806,23 +5845,14 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
               t.textContent = f.n;
               keep();
             };
-            const x = document.createElement("button");
-            x.textContent = "Ta bort";
-            x.onclick = () => {
-              F2.splice(F2.indexOf(f), 1);
-              keep();
-              if (!F2.length) edit = false;
-              list();
-            };
-            w.append(q, x);
+            w.append(q);
           }
           box.append(w);
         });
       }
       $("favQ").hidden = !F2.length;
-      $("favTom").hidden = !!F2.length;
-      $("favE").hidden = !F2.length;
-      $("favE").textContent = edit ? "Klar" : "Ändra";
+      $("favS").hidden = !F2.length;
+      $("favE").textContent = edit ? "Klar" : "Byt namn";
       $("favE").setAttribute("aria-pressed", edit);
       mark2();
     };
@@ -5834,7 +5864,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     $("fav").onclick = () => {
       wake();
       if (mark2() >= 0) {
-        tab("fav");
+        tellUser("Den är redan sparad. Ta bort den med krysset.");
         return;
       }
       if (F2.length >= 60) {
