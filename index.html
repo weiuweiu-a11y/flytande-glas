@@ -122,6 +122,7 @@ input[type=range]{width:100%;margin:0;height:44px;accent-color:#a9b4ff}
   <section data-h="Bakgrund och färger" data-p="look">
     <div class="row chips" data-s="0" id="bgs" role="group" aria-label="Bakgrund"></div><div class="row chips" data-s="2" id="envs" role="group" aria-label="Miljö"></div><label class="one" data-s="2">Ljus: från natt till dag <input id="day3" type="range" min="0" max="1" step="0.05" value="0.6"></label><div class="row chips" data-s="1" id="bgs2" role="group" aria-label="Bakgrund"></div>
     <div class="row chips" data-s="0" id="cols" role="group" aria-label="Färger som får vara med"></div><div class="row chips" data-s="2" id="cols3" role="group" aria-label="Färger på djuren"></div><div class="row chips" data-s="1" id="cols2" role="group" aria-label="Färger som får vara med"></div>
+    <div class="row chips" id="byt" role="group" aria-label="Byt färger till musiken"></div>
   </section>
   <section data-h="Ljud och TV" data-p="more"><div class="row chips srcs" id="srcB" role="group" aria-label="Ljudkälla"></div><div class="row">
     <span class="in"><span id="src">Mikrofon</span><span id="meter"><i></i></span></span>
@@ -267,7 +268,7 @@ vec3 swirl(vec2 p,float id,float px){
   p=rot(-(.62+TW*2.1+K*.6)*exp(-dot(p,p)*1.25))*p;
   vec2 q=rot(.30+AN)*p; vec3 f=fold(q,-.38-.06*K,2.5,r1);
   float w=smoothstep(.45,1.,TW+.30*K); vec3 f2=fold(rot(1.35+AN*.6)*p*1.15,-.24,2.6,r2);
-  float e=smoothstep(-px,px,f.z),e2=smoothstep(-px,px,f2.z),x=CP+ph+.42/float(NC)+n4*(-q.y*.19+.05*q.x+.025*sin(q.x*2.+t*.7)),j=n4*.21,j2=n4*.15*w;
+  float ew=px+.010+.055*SF,e=smoothstep(-ew,ew,f.z),e2=smoothstep(-ew,ew,f2.z),x=CP+ph+.42/float(NC)+n4*(-q.y*.19+.05*q.x+.025*sin(q.x*2.+t*.7)),j=n4*.21,j2=n4*.15*w;
   #define SIDE(A,B) mix(mix(pal(x+j*A+j2*f2.x),PALE*1.12,clamp(B*(.72+.2*hi)+r2.x*w*.5,0.,1.)),mix(pal(x+j*A+j2*f2.y),PALE*1.12,clamp(B*(.72+.2*hi)+r2.y*w*.5,0.,1.)),e2)
   return mix(SIDE(f.x,r1.x),SIDE(f.y,r1.y),e);}
 float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -297,8 +298,12 @@ void main(){
     int k=clamp(int(floor(float(n)*.5+u.x/G.x)),0,n-1);float id=float(at+k);
     vec2 m=vec2((float(k)-float(n-1)*.5)*G.x,(float(NR-1)*.5-float(r))*G.y),p=(u-m)/U;
     float d=sd(p,id)*U;c=back(u);
-    c*=1.-.20*exp(-max(d,0.)*9./(.35+U*.65))*smoothstep(-.02,.0,d)*(NR==1&&n==1?1.:smoothstep(1.,.7,max(abs(u.x-m.x)/G.x,abs(u.y-m.y)/G.y)*2.)); // mjuk skugga runt figuren
-    float w=px*.75;if(d<w)c=mix(c,swirl(p,id,px/U),smoothstep(w,-w,d));}
+    float kant=NR==1&&n==1?1.:smoothstep(1.,.66,max(abs(u.x-m.x)/G.x,abs(u.y-m.y)/G.y)*2.),o=max(d,0.)/U;
+    vec3 sken=pal(CP+id*.37+.42/float(NC)+p.y*.16-p.x*.05); // mjukt sken i figurens egna färger i stället för skugga
+    c=mix(c,mix(sken,PALE,.18),(.50*exp(-o*7.)+.20*exp(-o*2.6))*kant*(.85+.35*hi));
+    float w=px*.8+(.008+.030*SF)*U;if(d<w){float r=max(-d,0.)/U;vec3 k=swirl(p,id,px/U);
+      k=mix(k,PALE*1.10,.55*exp(-r*(26.-9.*SF))+.14*exp(-r*7.));k*=1.-.10*smoothstep(.10,.26,r)*(1.-smoothstep(.26,.5,r)); // ljus glaskant som tonar in
+      c=mix(c,k,smoothstep(w,-w,d));}}
   c=pow(max(c,0.),vec3(1./2.2));
   float g=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
   O=vec4(c*fade+(g-.5)/170.,1.);}
@@ -2355,6 +2360,20 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       return 2;
     }
     return 1;
+  }, drop2 = function(dt, now, e, hit) {
+    dr.s += (e - dr.s) * (1 - Math.exp(-dt * (e > dr.s ? 9 : 2.2)));
+    const low = dr.s < dr.l * 0.62;
+    if (!low) dr.l += (dr.s - dr.l) * (1 - Math.exp(-dt * (dr.s > dr.l ? 0.25 : 0.06)));
+    else dr.l *= Math.exp(-dt * 0.012);
+    dr.low = low ? dr.low + dt : Math.max(0, dr.low - dt * 2);
+    if (dr.low > 2.2) dr.arm = now;
+    if (dr.last < -50) dr.last = now;
+    if (!byt || dr.l < 0.02) return;
+    const back = now - dr.arm < 2.5 && dr.s > dr.l * 0.8 && hit, lyft = dr.s > dr.l * 1.75 && dr.s > 0.16 && hit;
+    if ((back || lyft) && now - dr.last > 10) {
+      dr.arm = -99;
+      nextTheme(now);
+    } else if (byt === 2 && hit && now - dr.last > 18) nextTheme(now);
   }, audio2 = function(dt, now) {
     const sens = +$("sens").value;
     boost = mode === "idle" ? 0 : clamp((sens - 1) / 1.2, 0, 1);
@@ -2379,6 +2398,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       prevBass += (raw.bass - prevBass) * Math.min(1, dt * 14);
       fluxAvg += (fl - fluxAvg) * dt * 1.2;
       hit = fl > Math.max(0.1 - 0.05 * boost, fluxAvg * (1.7 - 0.5 * boost));
+      dropE = Math.max(v.bass, v.low2 * 0.8);
       const tot = v.bass + v.mid + v.high;
       if (tot > 0.15) heard = true;
       quiet = heard ? 0 : quiet + dt;
@@ -2424,6 +2444,11 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     const awake = live ? smooth(0.015, 0.14, au.level) : 1;
     act += (awake - act) * (1 - Math.exp(-dt * (awake > act ? 12 : 0.9)));
     if (mode === "mic" && raw.bass < 0.06) hit = false;
+    if (mode === "mic") drop2(dt, now, dropE, hit);
+    else if (mode === "demo" && byt && hit && now - dr.last > (byt === 2 ? 12 : 20)) {
+      if (dr.last < 0) dr.last = now;
+      else nextTheme(now);
+    }
     const tr = mode === "mic" ? track2(dt, now, hit ? 1 : 0) : 0;
     trOn = tr > 0;
     if (tr) hit = tr === 2;
@@ -2441,7 +2466,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     M.set([k[2] * u, k[3] + clamp(e / 2.5, 0, 0.98), k[4] * m, k[5] * m], i * 4);
     N.set([Math.cos(rot), Math.sin(rot), k[6] * m, k[7] * m], i * 4);
   }, wanted2 = function() {
-    let l = COLORS.filter((_, i) => cols[i]).map((c) => c[1]);
+    let l = (theme ? TEMA[theme - 1].map((i) => COLORS[i]) : COLORS.filter((_, i) => cols[i])).map((c) => c[1]);
     if (l.length === 1) l = [l[0], l[0].map((v) => v * 0.45)];
     else if (cols[0] && cols[2] && cols[4] && !cols[5] && !cols[6] && !cols[7]) l.push([0.26, 0.03, 0.8]);
     const o = [];
@@ -2646,7 +2671,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       $("linkBar").textContent = t || (!ready ? "Ansluter till TV:n …" : on ? "Styr TV:n" : viaCast ? castWhy() : "Hittar inte TV:n. Stämmer koden " + code + "?");
     }
   }, settings2 = function() {
-    const o = { same, base, bg: bgWant, cols, allow, s2: S2, s3: S3 };
+    const o = { same, base, bg: bgWant, cols, allow, s2: S2, s3: S3, th: theme, byt };
     for (const k of KEYS) if (k !== "q" && k !== "lead") o[k] = +$(k).value;
     o.tv = { a: qAuto, q: +$("q").value };
     mem.ta = qAuto;
@@ -2659,6 +2684,9 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     mark();
     base = num(o.base, 0, 2) | 0;
     bgWant = num(o.bg, 0, BGS.length - 1) | 0;
+    byt = num(o.byt, 0, 2) | 0;
+    theme = num(o.th, 0, TEMA.length) | 0;
+    goal = wanted2();
     if (okList(o.cols, cols.length)) {
       cols = o.cols.map(Boolean);
       goal = wanted2();
@@ -2796,12 +2824,12 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       aX = null;
       return;
     }
-    const n = sec(), own = stats();
+    const n = sec(), own2 = stats();
     if (n - aT < 7) {
       aX = x || null;
       return;
     }
-    let bad = own < 25, hard = false;
+    let bad = own2 < 25, hard = false;
     if (Array.isArray(x)) {
       const d = (i) => aX ? num(x[i], 0, 1e9) - num(aX[i], 0, 1e9) : 0;
       hard = d(3) + d(4) > 1;
@@ -3051,7 +3079,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     memSave();
     return joinTV(c);
   };
-  var tune = tune2, wire = wire2, halt = halt2, stop = stop2, track = track2, audio = audio2, shape = shape2, wanted = wanted2, height = height2, cull = cull2, ignite = ignite2, move = move4, begin = begin2, connect = connect2, open = open2, shut = shut2, status = status2, settings = settings2, apply = apply2, got = got2, autoQ = autoQ2, tuneVid = tuneVid2, playFilm = playFilm2, stopVideo = stopVideo2, videoFail = videoFail2, endVideo = endVideo2, showPair = showPair2, asScreen = asScreen2, asPhone = asPhone2;
+  var tune = tune2, wire = wire2, halt = halt2, stop = stop2, track = track2, drop = drop2, audio = audio2, shape = shape2, wanted = wanted2, height = height2, cull = cull2, ignite = ignite2, move = move4, begin = begin2, connect = connect2, open = open2, shut = shut2, status = status2, settings = settings2, apply = apply2, got = got2, autoQ = autoQ2, tuneVid = tuneVid2, playFilm = playFilm2, stopVideo = stopVideo2, videoFail = videoFail2, endVideo = endVideo2, showPair = showPair2, asScreen = asScreen2, asPhone = asPhone2;
   const DASH = "84912283", CAST_ID = DASH, DASH_NS = "urn:x-cast:com.madmod.dashcast", CAST_NS = "urn:x-cast:app.flytandeglas.kod";
   const isRx = /\/tv(\.html)?\/?$/.test(location.pathname), isTV = isRx || /Web0S|webOS|SmartTV|SMART-TV|Tizen/i.test(navigator.userAgent);
   if (isRx) document.documentElement.classList.add("rx");
@@ -3098,7 +3126,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
   const save = () => {
     if (onSave) onSave();
     try {
-      localStorage.setItem("glas", JSON.stringify({ ...Object.fromEntries(KEYS.map((k) => [k, $(k).value])), qa: qAuto, light: $("light").dataset.v === void 0 ? store.light : $("light").dataset.v === "1", src: kind, sc: S2.on, e3: S3.e, k3: S3.k, c3: S3.c, bg3: S2.bg, f2: S2.f, c2: S2.c, full2: S2.full, same, base, cols, bg: bgWant, off: allow.flatMap((a, i) => a ? [] : [i]) }));
+      localStorage.setItem("glas", JSON.stringify({ ...Object.fromEntries(KEYS.map((k) => [k, $(k).value])), qa: qAuto, light: $("light").dataset.v === void 0 ? store.light : $("light").dataset.v === "1", src: kind, byt, sc: S2.on, e3: S3.e, k3: S3.k, c3: S3.c, bg3: S2.bg, f2: S2.f, c2: S2.c, full2: S2.full, same, base, cols, bg: bgWant, off: allow.flatMap((a, i) => a ? [] : [i]) }));
     } catch {
     }
   };
@@ -3178,7 +3206,29 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
   }
   let topB = 0.3, punch = 0, bassAvg = 0.3, pulseS = +$("pulse").value, noise, heard = false, act = 1;
   const beat = { n: 900, e: new Float32Array(900), i: 0, t: 0, next: 0, p: 0, at: 0, conf: 0, kick: 0, last: -9, fired: -9, real: -9 };
-  let beat3 = false, bassTop = 0, trOn = false, boost = 0;
+  const TEMA = [[7, 0, 6], [4, 5, 3], [2, 3, 7], [1, 0, 7], [5, 4, 2], [6, 7, 1]], TEMA2 = [[0, 7, 10, 8], [1, 2, 6, 5], [9, 5, 0, 3], [8, 7, 3, 0], [6, 2, 11, 5], [4, 10, 0, 9]], BYT = ["Behåll färgerna", "Byt vid drop", "Byt ofta"];
+  let theme = 0, byt = store.byt == null ? 1 : clamp(store.byt | 0, 0, 2), onTheme = () => {
+  };
+  const dr = { s: 0, l: 0.05, low: 0, arm: -99, last: -99, sed: -99, n: 0 };
+  const setTheme = (t) => {
+    theme = t;
+    goal = wanted2();
+    onTheme();
+  }, nextTheme = (now) => {
+    dr.last = now;
+    dr.n++;
+    let t = 0;
+    if (dr.n % 3) do
+      t = 1 + Math.floor(Math.random() * TEMA.length);
+    while (t === theme);
+    setTheme(t);
+  };
+  const NYANS = [5, 11, 1, 6, 2, 4, 10, 0, 7, 8, 9, 3], ring = (l) => l.sort((a, b) => NYANS.indexOf(a) - NYANS.indexOf(b));
+  const own = (c) => {
+    const l = c.flatMap((v, i) => v ? [i] : []).slice(0, 8);
+    return ring(theme ? l.map((_, j) => TEMA2[theme - 1][j % 4]) : l);
+  };
+  let beat3 = false, dropE = 0, bassTop = 0, trOn = false, boost = 0;
   const smooth = (a, b, x) => {
     x = clamp((x - a) / (b - a), 0, 1);
     return x * x * (3 - 2 * x);
@@ -3440,12 +3490,10 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
         return;
       }
       let n = 0;
-      S2.c.forEach((v, i) => {
-        if (v && n < 8) {
-          for (let j = 0; j < 3; j++) o.Q[n * 3 + j] += (lin[i][j] - o.Q[n * 3 + j]) * 0.08;
-          n++;
-        }
-      });
+      for (const i of own(S2.c)) {
+        for (let j = 0; j < 3; j++) o.Q[n * 3 + j] += (lin[i][j] - o.Q[n * 3 + j]) * 0.08;
+        n++;
+      }
       const u = g.u, pu = +$("pulse").value, sz = +$("size2").value * (1 + pu * (0.45 * punch - 0.12 * act) + 0.025 * au.bass), F2 = S2.f.flatMap((v, i) => v ? [i] : []), nf = F2.length;
       while (F2.length < 6) F2.push(F2[0]);
       gl.useProgram(g.p);
@@ -3624,12 +3672,10 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
         return;
       }
       let n = 0;
-      S3.c.forEach((v, i) => {
-        if (v && n < 8) {
-          for (let j = 0; j < 3; j++) o.Q[n * 3 + j] += (lin[i][j] - o.Q[n * 3 + j]) * 0.08;
-          n++;
-        }
-      });
+      for (const i of own(S3.c)) {
+        for (let j = 0; j < 3; j++) o.Q[n * 3 + j] += (lin[i][j] - o.Q[n * 3 + j]) * 0.08;
+        n++;
+      }
       const fo = +$("fol3").value, day = +$("day3").value, f = o.fade * o.fade * (3 - 2 * o.fade), asp = cv.width / cv.height;
       let u = o.bg.u;
       gl.useProgram(o.bg.p);
@@ -4102,12 +4148,20 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     S2.on = i;
     showScene();
   }, [, scA] = pick("scenA", SCENES, (i) => S2.on === i, setScene), [, scB] = pick("scenB", SCENES, (i) => S2.on === i, setScene);
+  const [, shByt] = pick("byt", BYT, (i) => byt === i, (i) => {
+    byt = i;
+    if (!i) setTheme(0);
+  });
+  onTheme = () => {
+    if (onSave) onSave();
+  };
   const showScene = () => {
     document.body.classList.toggle("s1", S2.on === 1);
     document.body.classList.toggle("s2", S2.on === 2);
     scA();
     scB();
   }, show2 = () => {
+    shByt();
     shEnv();
     shK3();
     shC3();
@@ -4163,6 +4217,8 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
   leadText();
   $("lead").addEventListener("input", leadText);
   $("reset").onclick = () => {
+    byt = 1;
+    theme = 0;
     cols = [...STD];
     goal = wanted2();
     bgWant = 0;
