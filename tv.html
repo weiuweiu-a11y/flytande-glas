@@ -59,7 +59,7 @@ input[type=range]{width:100%;margin:0;height:44px;accent-color:#a9b4ff}
 #num{font-size:44px!important;font-weight:500;letter-spacing:.12em;line-height:1.1}
 .rx body>section,.rx #panel,.rx #note,.rx #linkBar{display:none!important}.rx,.rx *{cursor:none}.rx #c{opacity:0}.rx .rxd #c{opacity:1}
 .rx body::before,.rx body::after{content:"";position:fixed;top:-30%;left:-30%;right:-30%;bottom:-30%;background:radial-gradient(closest-side,#4a2bd8b0,#4a2bd800) 20% 30%/70% 90% no-repeat,radial-gradient(closest-side,#0f5fd0a0,#0f5fd000) 85% 75%/80% 90% no-repeat;animation:lugn 24s ease-in-out infinite alternate}.rx body::after{background:radial-gradient(closest-side,#c02aa890,#c02aa800) 75% 20%/70% 80% no-repeat;animation-duration:33s;animation-direction:alternate-reverse}.vidOn::before,.vidOn::after,.rxd::before,.rxd::after{display:none}@keyframes lugn{from{transform:translate(-6%,-4%)}to{transform:translate(7%,5%)}}
-.vq{display:none!important}.remote .vq{display:flex!important;flex-basis:100%}.vsend #q,.vsend #qa{display:none}
+
 .remote #cast[hidden]{display:inline-block!important}#vidSt,#vidDg{display:none;flex-basis:100%;text-align:center;color:#c3c8ea;font-size:15px}.remote #vidSt,.remote #vidDg{display:block}
 .remote #c,.remote .tabs,.remote #hide,.remote #fs{display:none}
 .remote{overflow:auto;background:#080a18}
@@ -131,7 +131,7 @@ window.onerror=function(m,f,l){err=String(m);e.style.display='block';e.textConte
     <label id="devL" hidden>Ingång <select id="dev"></select></label>
     <label class="one" style="flex-basis:100%"><span>Kvalitet <output id="qV"></output></span><input id="q" type="range" min="25" max="100" step="5" value="75"></label><button id="qa" aria-pressed="true">Auto kvalitet</button>
     <label class="one" style="flex-basis:100%"><span>Synk: ligg före slaget <output id="leadV">0 ms</output></span><input id="lead" type="range" min="0" max="400" step="10" value="0"></label>
-    <div class="row chips vq" id="vres" role="group" aria-label="Upplösning på videon"></div><div class="row chips vq" id="vcod" role="group" aria-label="Videoformat"></div><div class="row chips vq" id="vfps" role="group" aria-label="Bilder per sekund"></div><button id="gcast2" hidden>Casta till TV</button><button id="cast" aria-pressed="false" hidden>Mobilen ritar bilden</button><span id="vidSt" role="status"></span><span id="vidDg"></span><div class="row" id="relay" hidden><label>Lösenkod till mellanstationen <input id="pin" type="password" autocomplete="off" maxlength="40"></label><button id="pinGo">Använd</button></div><button id="light" data-s="0" aria-pressed="false">Lätt grafik</button><button id="reset">Återställ allt</button><button id="stop">Stoppa</button>
+    <button id="gcast2" hidden>Casta till TV</button><button id="cast" aria-pressed="false" hidden>Mobilen ritar bilden</button><span id="vidSt" role="status"></span><span id="vidDg"></span><div class="row" id="relay" hidden><label>Lösenkod till mellanstationen <input id="pin" type="password" autocomplete="off" maxlength="40"></label><button id="pinGo">Använd</button></div><button id="light" data-s="0" aria-pressed="false">Lätt grafik</button><button id="reset">Återställ allt</button><button id="stop">Stoppa</button>
   </div></section>
   <div class="row"><button id="hide">Dölj meny</button><button id="fs">Helskärm</button></div>
 </div>
@@ -2777,11 +2777,14 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       }
       if (ev === "st") {
         peer = now;
-        if (sending) diag(d.g, d.x);
+        if (sending) {
+          autoQ2(d.g, d.x);
+          diag(d.g, d.x);
+        }
         if (film && Array.isArray(d.x)) linkLead = clamp(num(d.x[2], 0, 2) + 0.14, 0, 0.95);
         tvLight = sending ? getLight() : !!d.l;
         $("light").setAttribute("aria-pressed", tvLight);
-        $("qV").textContent = (d.v ? "på TV:n (video, mobilen ritar " + Math.round(stats()) + "/s): " : "på TV:n (ritar själv): ") + (num(d.w, 0, 9999) | 0) + " × " + (num(d.h, 0, 9999) | 0) + ", " + Math.round(num(d.f, 0, 240)) + " bilder/s";
+        $("qV").textContent = (d.v ? "på TV:n: " : "på TV:n (ritar själv): ") + (num(d.w, 0, 9999) | 0) + " × " + (num(d.h, 0, 9999) | 0) + ", " + Math.round(num(d.f, 0, 240)) + " bilder/s";
       }
       if (ev === "q") {
         peer = now;
@@ -2791,17 +2794,57 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
         status2();
       }
     }
+  }, autoQ2 = function(g, x) {
+    if (!sending || !qAuto) {
+      aX = null;
+      return;
+    }
+    const n = sec(), own = stats();
+    if (n - aT < 7) {
+      aX = x || null;
+      return;
+    }
+    let bad = own < 25, hard = false;
+    if (Array.isArray(x)) {
+      const d = (i) => aX ? num(x[i], 0, 1e9) - num(aX[i], 0, 1e9) : 0;
+      hard = d(3) + d(4) > 1;
+      bad = bad || d(3) + d(4) > 0 || d(1) > 6 || num(x[0], 0, 999) < 24;
+      aX = x;
+    } else if (Array.isArray(g)) bad = bad || num(g[1], 0, 999) < 24;
+    const k = STEG.indexOf(aR), set = (v) => {
+      aR = v;
+      aT = n;
+      aGood = aBad = 0;
+      tuneVid2();
+      showQ();
+    };
+    if (bad) {
+      aGood = 0;
+      if ((++aBad >= 2 || hard) && k > 0) {
+        aCeil = STEG[k - 1];
+        mem.aR = aCeil;
+        memSave();
+        set(aCeil);
+      }
+    } else {
+      aBad = 0;
+      if (++aGood === 6) {
+        mem.aR = aR;
+        memSave();
+      }
+      if (aGood >= 9 && k < STEG.length - 1 && aR < aCeil) set(STEG[k + 1]);
+    }
   }, tuneVid2 = function() {
     if (!sending) return;
-    const R = resNow(), f60 = mem.fps === 60;
-    halfOn(!f60);
+    const R = resNow();
+    halfOn(true);
     scale_(R / 1080);
     if (film) film.want = true;
     if (vidSnd) try {
       const q = vidSnd.getParameters();
       if (q.encodings && q.encodings[0]) {
-        q.encodings[0].maxBitrate = Math.min(vidIce ? 4e6 : 15e6, { 360: 25e5, 540: 4e6, 720: 7e6, 1080: 1e7 }[R] * (f60 ? 1.45 : 1));
-        q.encodings[0].maxFramerate = f60 ? 60 : 30;
+        q.encodings[0].maxBitrate = Math.min(vidIce ? 4e6 : 15e6, rate(R));
+        q.encodings[0].maxFramerate = 30;
         q.degradationPreference = "maintain-framerate";
         vidSnd.setParameters(q).catch(() => {
         });
@@ -2938,6 +2981,13 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     }
     scale_(1);
   }, videoFail2 = function(w) {
+    if (sending && useFilm()) {
+      noFilm = true;
+      autoStart();
+      vidSt("Byter till direktvideo …");
+      sendVideo();
+      return;
+    }
     stopVideo2();
     tell("vx");
     vidSt("Video gick inte: " + (w || "okänt fel") + "." + (tvIce.length || /kontakt|nätverk/.test(w || "") ? netText() : "") + " Tryck på knappen för att försöka igen.");
@@ -3004,7 +3054,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     memSave();
     return joinTV(c);
   };
-  var tune = tune2, wire = wire2, halt = halt2, stop = stop2, track = track2, audio = audio2, shape = shape2, wanted = wanted2, height = height2, cull = cull2, ignite = ignite2, move = move4, begin = begin2, connect = connect2, open = open2, shut = shut2, status = status2, settings = settings2, apply = apply2, got = got2, tuneVid = tuneVid2, playFilm = playFilm2, stopVideo = stopVideo2, videoFail = videoFail2, endVideo = endVideo2, showPair = showPair2, asScreen = asScreen2, asPhone = asPhone2;
+  var tune = tune2, wire = wire2, halt = halt2, stop = stop2, track = track2, audio = audio2, shape = shape2, wanted = wanted2, height = height2, cull = cull2, ignite = ignite2, move = move4, begin = begin2, connect = connect2, open = open2, shut = shut2, status = status2, settings = settings2, apply = apply2, got = got2, autoQ = autoQ2, tuneVid = tuneVid2, playFilm = playFilm2, stopVideo = stopVideo2, videoFail = videoFail2, endVideo = endVideo2, showPair = showPair2, asScreen = asScreen2, asPhone = asPhone2;
   const DASH = "84912283", CAST_ID = DASH, DASH_NS = "urn:x-cast:com.madmod.dashcast", CAST_NS = "urn:x-cast:app.flytandeglas.kod";
   const isRx = /\/tv(\.html)?\/?$/.test(location.pathname), isTV = isRx || /Web0S|webOS|SmartTV|SMART-TV|Tizen/i.test(navigator.userAgent);
   if (isRx) document.documentElement.classList.add("rx");
@@ -3033,6 +3083,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
   let qAuto = store.qa !== false;
   let sending = false, showVid = false, frozen = false, halfOn = () => {
   }, fadeIn = () => {
+  }, onQ = () => {
   }, bgReady = () => true, setLight = () => {
   }, getLight = () => false, sendLight = null, tvLight = false, stats = () => 0, scale_ = () => {
   }, onSave = null, onHit = null, onStop = null, linked = "", linkLead = 0, rxDraw = false, viaCast = false, echo = false;
@@ -3351,8 +3402,8 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       o.t += dt * (0.035 + calm2 * (0.1 + fo * (0.9 * au.bass + 0.5 * au.mid)));
       o.bt += dt * (0.1 + calm2 * (0.25 + fo * 0.9 * au.level));
       o.k += (kT - o.k) * (1 - Math.exp(-dt * (kT > o.k ? 7 : 1.1)));
-      const aT = calm2 * fo * (0.85 * Math.sin(o.t * 0.55) + 0.5 * Math.sin(o.t * 0.21 + 2)) * Math.min(1, 0.25 + 1.5 * au.level);
-      o.a += (aT - o.a) * (1 - Math.exp(-dt * 0.8));
+      const aT2 = calm2 * fo * (0.85 * Math.sin(o.t * 0.55) + 0.5 * Math.sin(o.t * 0.21 + 2)) * Math.min(1, 0.25 + 1.5 * au.level);
+      o.a += (aT2 - o.a) * (1 - Math.exp(-dt * 0.8));
       const cv_ = calm2 * (6e-3 + fo * 0.1 * au.level);
       o.cp += dt * cv_;
       if (calm2 < 0.5) o.cp += (Math.round(o.cp * nc) / nc - o.cp) * (1 - Math.exp(-dt * 0.6)) * (1 - 2 * calm2);
@@ -3674,14 +3725,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       gl.uniform1f(u.gain, 0.5 + 0.5 * act);
       tri();
     }, tuneScale2 = function(a) {
-      if (stage) {
-        slow = a > 0.045 ? slow + 1 : 0;
-        if (slow >= 6 && scale > 0.4) {
-          slow = 0;
-          scale = scale > 0.7 ? 2 / 3 : scale > 0.45 ? scale > 0.6 ? 0.5 : 1 / 3 : 1 / 3;
-        }
-        return;
-      }
+      if (stage) return;
       const goal2 = half ? 1 / 30 : 1 / 60, steps = [1, 0.8, 0.62, 0.5, 0.4, 0.3].filter((x) => x >= least - 0.01), down = () => steps.find((x) => x < scale - 0.01);
       if (performance.now() < holdT) return;
       if (a > goal2 * 1.3) {
@@ -4152,16 +4196,22 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
   };
   const markQ = () => $("qa").setAttribute("aria-pressed", qAuto);
   markQ();
+  let qT = 0;
   $("q").oninput = () => {
     qAuto = false;
     markQ();
     save();
     wake();
+    if (sending) {
+      clearTimeout(qT);
+      qT = setTimeout(onQ, 250);
+    }
   };
   $("qa").onclick = () => {
     qAuto = !qAuto;
     markQ();
     save();
+    if (sending) onQ();
   };
   const LINK_URL = "wss://voisialjupnbehiuafjd.supabase.co/realtime/v1/websocket", LINK_KEY = "sb_publishable_7zmXmu4axcHdDLD6NPwE0A_YFGTNK51";
   const screenRole = !phone;
@@ -4350,24 +4400,23 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       vidSt(bad ? "Fel lösenkod. Försök igen." : "Mellanstationen svarar inte. Kontrollera nycklarna på Netlify.");
     }
   };
-  const resNow = () => viaCast ? useFilm() ? mem.rf || 720 : mem.rc || 540 : mem.res || 720;
+  const STEG = [360, 540, 720, 900, 1080];
+  let aR = 720, aCeil = 1080, aGood = 0, aBad = 0, aT = 0, aX = null;
+  const resNow = () => qAuto ? aR : Math.max(20, Math.round($("q").value * 0.6)) * 18, autoStart = () => {
+    aR = STEG.includes(mem.aR) ? mem.aR : 720;
+    if (viaCast && !useFilm()) aR = Math.min(aR, 540);
+    aCeil = 1080;
+    aGood = aBad = 0;
+    aT = sec();
+    aX = null;
+  };
+  const showQ = () => {
+    if (sending && qAuto) $("q").value = Math.round(aR / 10.8);
+  };
+  const rate = (R) => Math.round(22e5 + 83e5 * Math.pow((R - 360) / 720, 1.2));
   let vidSnd = null, vidIce = false;
-  const codNow = () => viaCast ? useFilm() ? 2 : mem.cc === 1 ? 1 : 0 : mem.cod === 1 ? 1 : 0, RES = [360, 540, 720, 1080], [, showRes] = pick("vres", RES.map((x) => x + "p"), (i) => resNow() === RES[i], (i) => {
-    mem[viaCast ? useFilm() ? "rf" : "rc" : "res"] = RES[i];
-    memSave();
-    tuneVid2();
-  }), [, showCod] = pick("vcod", ["Direkt H.264", "Direkt VP8", "Film"], (i) => codNow() === i, (i) => {
-    if (codNow() === i) return;
-    mem[viaCast ? "cc" : "cod"] = i;
-    memSave();
-    if (sending) sendVideo();
-    showRes();
-  }), [, showFps] = pick("vfps", ["30 bilder/s", "60 bilder/s"], (i) => mem.fps === 60 === !!i, (i) => {
-    mem.fps = i ? 60 : 30;
-    memSave();
-    tuneVid2();
-  });
-  const filmOk = () => !!(window.VideoEncoder && window.VideoFrame), useFilm = () => viaCast && (mem.cc == null ? 2 : mem.cc) === 2 && filmOk();
+  let noFilm = false;
+  const filmOk = () => !!(window.VideoEncoder && window.VideoFrame), useFilm = () => viaCast && !noFilm && filmOk();
   const mp4 = (() => {
     const u32 = (n) => [n >>> 24 & 255, n >>> 16 & 255, n >>> 8 & 255, n & 255], u16 = (n) => [n >> 8 & 255, n & 255], str = (s) => [...s].map((c) => c.charCodeAt(0)), z = (n) => Array(n).fill(0);
     const box = (t, ...p) => {
@@ -4432,12 +4481,12 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       o.sent++;
     };
     o.conf = async () => {
-      const f = mem.fps === 60 ? 60 : 30, R = resNow(), W = cv.width, H = cv.height;
+      const f = 30, R = resNow(), W = cv.width, H = cv.height;
       if (W % 2 || H % 2) return;
       o.w = W;
       o.h = H;
       o.busy = true;
-      const base2 = { width: W, height: H, bitrate: { 360: 25e5, 540: 4e6, 720: 65e5, 1080: 11e6 }[R] * (f === 60 ? 1.45 : 1), framerate: f, latencyMode: "realtime", avc: { format: "avc" } };
+      const base2 = { width: W, height: H, bitrate: rate(R), framerate: f, latencyMode: "realtime", avc: { format: "avc" } };
       let ok = null;
       for (const c of ["avc1.42E02A", "avc1.42E028", "avc1.42E01F", "avc1.4D402A"]) for (const hw of ["prefer-hardware", "no-preference"]) {
         if (ok || o.codec && c !== o.codec) continue;
@@ -4529,6 +4578,11 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     }
     $("vidDg").textContent = o;
   }
+  onQ = () => {
+    if (qAuto) autoStart();
+    tuneVid2();
+    showQ();
+  };
   async function sendVideo() {
     if (!getLightReady()) return;
     if (!window.RTCPeerConnection || !cv.captureStream) {
@@ -4549,9 +4603,9 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     document.body.classList.add("vsend");
     vidSnd = null;
     if (film) film.stop();
-    showRes();
-    showCod();
+    if (first) autoStart();
     tuneVid2();
+    showQ();
     const nr = ++vidNr, ice = await getRelay();
     if (nr !== vidNr || !sending) return;
     const p = pc = new RTCPeerConnection(ice ? { iceServers: ice } : ICE), id = pcId = Date.now() % 1e9;
@@ -4574,7 +4628,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       }
       snd = p.addTrack(tr, st);
       try {
-        const c = RTCRtpSender.getCapabilities("video").codecs, re = codNow() === 1 ? /vp8/i : /h264/i, h = c.filter((x) => re.test(x.mimeType));
+        const c = RTCRtpSender.getCapabilities("video").codecs, re = /h264/i, h = c.filter((x) => re.test(x.mimeType));
         if (h.length) p.getTransceivers()[0].setCodecPreferences([...h, ...c.filter((x) => !re.test(x.mimeType))]);
       } catch {
       }
@@ -4871,6 +4925,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     }
     note("");
     viaCast = true;
+    noFilm = false;
     await joinTV(c);
     if (linked !== "phone") viaCast = false;
   }
