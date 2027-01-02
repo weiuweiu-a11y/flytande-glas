@@ -39,6 +39,7 @@ h1{font-weight:300;font-size:56px;font-size:clamp(40px,6vw,76px);line-height:1.0
 #panel .tabs button{border-color:#0000;background:none;color:#b4b9dc}#panel .tabs button[aria-selected=true]{background:#ffffff1f;color:#fff}
 #panel .chips button{color:#a3a8cc;border-style:dashed}#panel button[aria-pressed=true]{color:#080a1e;background:#c3cbff;border-style:solid}
 .srcs button[aria-pressed=true]{background:#c3cbff!important;color:#080a1e}#start .q{color:#fff;font-weight:500;margin-bottom:-8px}#start .srcs{gap:8px}#start .srcs button{padding:0 15px}
+body:not(.enk) .ek,.enk #panel [data-p=move]>label:not(.ek):not(.ab),.enk [data-t=form],.enk #panel [data-p=form],.enk :is(#bgs,#bgs2,#bgs4,#bgs5,#envs),.enk label:has(#day3){display:none!important}
 body:not(.s1) [data-s="1"],body:not(.s2) [data-s="2"],body:not(.s3) [data-s="3"],.s3 [data-s="0"],.s3 [data-s="02"],body:not(.s4) [data-s="4"],.s4 [data-s="0"],.s1 [data-s="0"],.s2 [data-s="0"],.s1 [data-s="02"]{display:none!important}
 .s1 #start,.s2 #start,.s3 #start,.s4 #start{background:linear-gradient(to top,#03040cf2,#03040cb8 60%,#03040c40)}
 #start .scen,.scen{align-items:center;gap:8px}.scen button[aria-pressed=true]{background:#c3cbff!important;color:#080a1e}
@@ -99,6 +100,7 @@ window.onerror=function(m,f,l){err=String(m);e.style.display='block';e.textConte
   <h1>Ljusvärldar</h1>
   <p id="msg" role="status">Ljudet används bara till bilden. Det sparas inte och skickas ingenstans.</p>
   <div class="row scen" id="scenA" role="group" aria-label="Scen"></div>
+  <div class="row"><button id="enkA" aria-pressed="false">Enkelt läge</button></div>
   <p class="q" id="favQ" hidden>Favoriter</p>
   <div class="favs" id="favA" role="group" aria-label="Favoriter"></div>
   <p class="q">Var kommer ljudet ifrån?</p>
@@ -112,6 +114,7 @@ window.onerror=function(m,f,l){err=String(m);e.style.display='block';e.textConte
 <div id="panel" hidden>
   <div id="favS" hidden><div class="fh"><span>Favoriter</span><button id="favE" aria-pressed="false">Byt namn</button></div><div class="favs" id="favB" role="group" aria-label="Favoriter"></div></div>
   <div class="row scen chips" id="scenB" role="group" aria-label="Scen"></div>
+  <div class="row"><button id="enkB" aria-pressed="false">Enkelt läge</button></div>
   <div class="row tabs" role="tablist"><button role="tab" data-t="move">Rörelse</button><button role="tab" data-t="form">Former</button><button role="tab" data-t="look">Utseende</button><button role="tab" data-t="more">Mer</button></div>
   <section data-h="Rörelse" data-p="move" class="grid">
     <label data-s="0">Zoom <input id="zoom" type="range" min="-1" max="1" step="0.05" value="0"></label>
@@ -133,7 +136,9 @@ window.onerror=function(m,f,l){err=String(m);e.style.display='block';e.textConte
     <label data-s="4">Zoom <input id="zoom5" type="range" min="-1" max="1" step="0.05" value="0"></label>
     <label data-s="4">Höjd <input id="size5" type="range" min="0.2" max="2" step="0.05" value="1"></label>
     <label data-s="4">Fart <input id="spd5" type="range" min="0" max="2" step="0.05" value="1"></label>
-    <label>Känslighet <input id="sens" type="range" min="0.3" max="2.2" step="0.05" value="1"></label>
+    <label class="ek">Storlek <input id="enz" type="range" min="0.5" max="1.5" step="0.05" value="1"></label>
+    <label class="ek">Ljusstyrka <input id="enl" type="range" min="0.4" max="1.8" step="0.05" value="1"></label>
+    <label class="ab">Känslighet <input id="sens" type="range" min="0.3" max="2.2" step="0.05" value="1"></label>
   </section>
   <section data-h="Former" data-p="form">
     <label class="one">Puls: storleken följer basen <input id="pulse" type="range" min="0" max="1" step="0.05" value="0"></label>
@@ -161,6 +166,7 @@ window.onerror=function(m,f,l){err=String(m);e.style.display='block';e.textConte
   </section>
   <section data-h="Bakgrund och färger" data-p="look">
     <div class="row chips" data-s="0" id="bgs" role="group" aria-label="Bakgrund"></div><div class="row chips" data-s="4" id="bgs5" role="group" aria-label="Bakgrund"></div><div class="row chips" data-s="3" id="bgs4" role="group" aria-label="Bakgrund"></div><div class="row chips" data-s="3" id="cols4" role="group" aria-label="Färger som får vara med"></div><div class="row chips" data-s="2" id="envs" role="group" aria-label="Miljö"></div><label class="one" data-s="2">Ljus i vattnet <input id="day3" type="range" min="0" max="1" step="0.05" value="0.4"></label><div class="row chips" data-s="1" id="bgs2" role="group" aria-label="Bakgrund"></div>
+    <div class="row chips ek" data-s="2" id="enkD" role="group" aria-label="Djur i den enkla bilden"></div>
     <div class="row chips" data-s="02" id="cols" role="group" aria-label="Färger som får vara med"></div><div class="row chips" data-s="1" id="cols2" role="group" aria-label="Färger som får vara med"></div>
     <div class="row chips" id="byt" role="group" aria-label="Byt färger till musiken"></div>
   </section>
@@ -542,6 +548,22 @@ void main(){
   // mjuk botten i dunkel
   if(E==0){float g=-.97+.07*(fbm(vec2(u.x*.8+3.,1.))*2.-1.),d=u.y-g;col=mix(col,djup*.8+b*.014*(.4+f2),smoothstep(.10,-.06,d)*.85);}
   O=vec4(kvall(col*li),1.);}
+</script>
+<script id="evs" type="x-shader">#version 300 es
+precision highp float;
+layout(location=0) in vec4 a; layout(location=1) in vec4 b; layout(location=2) in vec4 c; uniform float asp; out vec2 v; flat out vec4 A,B,C;
+void main(){A=a;B=b;C=c;vec2 q=vec2((gl_VertexID&1)*2-1,(gl_VertexID>>1)*2-1);float m=.02+.16*smoothstep(0.,.3,b.w);v=q*vec2(a.w+m,a.z+a.w+m);gl_Position=vec4((a.xy+vec2(v.x*b.x-v.y*b.y,v.x*b.y+v.y*b.x))/vec2(asp,1.),0.,1.);}
+</script>
+<script id="efs" type="x-shader">#version 300 es
+precision highp float;
+// Enkelt läge: en tunn glödtråd runt varje form, tänd från ena sidan
+in vec2 v; flat in vec4 A,B,C; out vec4 O; uniform float px,H,L; uniform vec3 Q[18];
+vec3 pal(float x){x=fract(x)*18.;int k=int(x);return mix(Q[k%18],Q[(k+1)%18],fract(x));}
+void main(){vec2 p=v;p.y-=clamp(p.y,-A.z,A.z);float l=length(p)+1e-5,d=l-A.w,e=B.w,w=max(px*1.1,.0022);vec2 n=p/l;
+  float c=dot(n,vec2(cos(C.x),sin(C.x))),s=pow(clamp(.5+.5*c,0.,1.),3.),o=pow(clamp(.5-.5*c,0.,1.),6.),y=v.y/(A.z+A.w),t=step(0.,-d),ly=mix(.30,1.,pow(.5+.5*sin(y*1.7+C.z),1.4)); // ljuset tonar bort längs formen
+  float tr=exp(-d*d/(w*w)),inn=t*(exp(d/(A.w*.42))*s*.62+exp(d/(A.w*.10))*(.05+.40*s+.10*o)),m=.02+.16*smoothstep(0.,.3,e),q=clamp(1.-d/m,0.,1.),ut=(1.-t)*exp(-d*24.)*q*q*e*(.25+.75*s);
+  vec3 k=pal(H+B.z),hot=mix(k,vec3(.80,.89,1.),clamp(.10+.42*e,0.,.55));
+  O=vec4((hot*tr*(.035+.62*s+.10*o)*(.24+2.1*e)+mix(k,hot,.35)*inn*(.17+1.35*e)+k*ut*.20)*ly*C.y*L,0.);}
 </script>
 <script id="svs" type="x-shader">#version 300 es
 precision highp float; precision highp int;
@@ -2836,7 +2858,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       $("linkBar").textContent = t || (!ready ? "Ansluter till TV:n …" : on ? "Styr TV:n" : viaCast ? castWhy() : "Hittar inte TV:n. Stämmer koden " + code + "?");
     }
   }, settings2 = function() {
-    const o = { same, base, bg: bgWant, cols, allow, s2: S2, s3: S3, s4: S4, s5: S5, th: theme, byt, c3: cols3 };
+    const o = { same, base, bg: bgWant, cols, allow, s2: S2, s3: S3, s4: S4, s5: S5, th: theme, byt, c3: cols3, en: [...ENK], ed: enkD };
     for (const k of KEYS) if (k !== "q" && k !== "lead") o[k] = +$(k).value;
     o.tv = { a: qAuto, q: +$("q").value };
     mem.ta = qAuto;
@@ -2892,6 +2914,12 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       S3.e = e;
       S3.k = list2(x.k, DJUR.length, S3.k);
     }
+    ENK.forEach((v, i) => {
+      const n = !!(Array.isArray(o.en) && o.en[i]);
+      if (n !== v && i === S2.on) fadeIn();
+      ENK[i] = n;
+    });
+    if (ENKD.includes(o.ed)) enkD = o.ed;
     goal = wanted2();
     showBase();
     showBg();
@@ -3279,7 +3307,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     store = JSON.parse(localStorage.getItem("glas") || "{}");
   } catch {
   }
-  const S2K = ["zoom5", "size5", "spd5", "num5", "tj5", "soft5", "zoom4", "num4", "size4", "rot4", "tilt4", "gap4", "det4", "fol4", "zoom3", "num3", "size3", "spd3", "flo3", "fol3", "day3", "zoom2", "num2", "size2", "tw2", "soft2", "fol2"], KEYS = ["lead", "zoom", "amt", "pulse", "form", "dir", "sens", "q", ...S2K];
+  const S2K = ["zoom5", "size5", "spd5", "num5", "tj5", "soft5", "zoom4", "num4", "size4", "rot4", "tilt4", "gap4", "det4", "fol4", "zoom3", "num3", "size3", "spd3", "flo3", "fol3", "day3", "zoom2", "num2", "size2", "tw2", "soft2", "fol2"], KEYS = ["enz", "enl", "lead", "zoom", "amt", "pulse", "form", "dir", "sens", "q", ...S2K];
   for (const k of KEYS) if (store[k] != null && (k !== "q" || +store.q > 0)) $(k).value = store[k];
   let qAuto = store.qa !== false;
   let sending = false, showVid = false, frozen = false, halfOn = () => {
@@ -3302,12 +3330,14 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
   const D2 = { f: FORM2.map((_, i) => i === 0), c: COL2.map((_, i) => i < 4) }, djur = (e) => DJUR.map((_, i) => ENVK[e].includes(i)), S3 = { e: store.e5 > 0 && store.e5 < ENV.length ? store.e5 | 0 : 0 }, S2 = { on: store.sc > 0 && store.sc < SCENES.length ? store.sc | 0 : 0, bg: store.bg3 > 0 && store.bg3 < BG2.length ? store.bg3 | 0 : 0, f: list2(store.f2, FORM2.length, D2.f), c: list2(store.c2, COL2.length, D2.c), full: !!store.full2 };
   S3.k = list2(store.k5, DJUR.length, djur(S3.e));
   const D4 = { f: MONSTER.map((_, i) => i !== 3), c: COL2.map((_, i) => [0, 4, 5, 6, 8].includes(i)) }, S4 = { bg: store.b4 > 0 && store.b4 < BG4.length ? store.b4 | 0 : 0, f: list2(store.f4, 5, D4.f), c: list2(store.c4, COL2.length, D4.c), full: !!store.u4 }, S5 = { f: store.f5 > 0 && store.f5 < VAG.length ? store.f5 | 0 : 0, bg: store.b5 > 0 && store.b5 < BG5.length ? store.b5 | 0 : 0, mi: store.m5 !== false };
-  let onFav = null, onBild = null;
+  const ENK = SCENES.map((_, i) => !!(Array.isArray(store.en) && store.en[i])), ENKD = [0, 2, 3, 4, 5, 6, 8];
+  let enkD = ENKD.includes(store.ed) ? store.ed : 0;
+  let shED = null, onFav = null, onBild = null;
   const save = () => {
     if (onSave) onSave();
     if (onFav) onFav();
     try {
-      localStorage.setItem("glas", JSON.stringify({ ...Object.fromEntries(KEYS.map((k) => [k, $(k).value])), qa: qAuto, light: $("light").dataset.v === void 0 ? store.light : $("light").dataset.v === "1", src: kind, byt, sc: S2.on, e5: S3.e, k5: S3.k, f5: S5.f, b5: S5.bg, m5: S5.mi, b4: S4.bg, f4: S4.f, c4: S4.c, u4: S4.full, bg3: S2.bg, f2: S2.f, c2: S2.c, full2: S2.full, same, base, cols, c3: cols3, bg: bgWant, off: allow.flatMap((a, i) => a ? [] : [i]) }));
+      localStorage.setItem("glas", JSON.stringify({ ...Object.fromEntries(KEYS.map((k) => [k, $(k).value])), qa: qAuto, light: $("light").dataset.v === void 0 ? store.light : $("light").dataset.v === "1", src: kind, byt, sc: S2.on, e5: S3.e, k5: S3.k, f5: S5.f, b5: S5.bg, m5: S5.mi, b4: S4.bg, f4: S4.f, c4: S4.c, u4: S4.full, bg3: S2.bg, f2: S2.f, c2: S2.c, full2: S2.full, en: ENK, ed: enkD, same, base, cols, c3: cols3, bg: bgWant, off: allow.flatMap((a, i) => a ? [] : [i]) }));
     } catch {
     }
   };
@@ -4300,7 +4330,221 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       gl.uniform1f(u.bass, au.bass);
       gl.uniform1f(u.gain, 1.15 * f);
       tri();
+    }, byggE2 = function(sc, asp) {
+      let sd2 = sc * 977 + 5;
+      const rnd2 = () => {
+        sd2 = sd2 + 1831565813 | 0;
+        let t = Math.imul(sd2 ^ sd2 >>> 15, 1 | sd2);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      }, rr = (a, b) => a + (b - a) * rnd2(), l = [], put = (x, y, h, r, an2, hu, w, m = 1, la = rr(0, 6.28)) => l.push({ x, y, h, r, an: an2, hu, w, m, la, y2: rr(0, 6.28), e: 0, g: 0 }), fit = Math.min(1, asp);
+      if (sc === 0) {
+        const rx = Math.min(asp * 0.8, 1.2), ry = 0.8, n = Math.round(46 + 26 * Math.min(1, rx));
+        for (let t = 0; l.length < n && t < 4e3; t++) {
+          const a = rr(0, 6.283), q = Math.sqrt(rnd2()), x = Math.cos(a) * q * rx, y = Math.sin(a) * q * ry, r = rr(0.05, 0.088) * Math.min(1, 0.55 + 0.6 * asp);
+          if (l.some((c) => Math.abs(c.x - x) < r * 0.55 && Math.abs(c.y - y) < 0.3)) continue;
+          put(x, y, rr(0.07, 0.3), r, 0, rnd2() < 0.5 ? rr(0, 0.16) : rr(0.46, 0.66), q, Math.pow(1 - q * q * 0.85, 0.8), rnd2() < 0.5 ? rr(-0.5, 0.5) : rr(2.6, 3.7));
+        }
+      } else if (sc === 1) {
+        const n = 34;
+        for (let k = 0; k < 3; k++) for (let i = 0; i < n; i++) {
+          const q = i / (n - 1), a = k * 2.0944 + q * 5, R = 0.07 + 0.83 * Math.pow(q, 1.15);
+          put(Math.cos(a) * R * (asp < 1 ? fit * 0.9 : Math.min(1.35, asp * 0.76)), Math.sin(a) * R * (asp < 1 ? Math.min(1, asp * 1.5) : 0.9), (0.02 + 0.105 * q) * Math.max(0.6, fit), (0.016 + 0.066 * q) * Math.max(0.6, fit), a + 0.95, k / 3 + q * 0.25, q, 0.55 + 0.45 * q, a + 1.2);
+        }
+      } else if (sc === 3) {
+        const ring2 = (n, R, h, r, hu, w, o = 0, m = 1) => {
+          for (let i = 0; i < n; i++) {
+            const a = (i + o) / n * 6.2832;
+            put(Math.cos(a) * R * fit, Math.sin(a) * R * fit, h * fit, r * fit, a - Math.PI / 2, hu, w, m, Math.PI / 2);
+          }
+        };
+        put(0, 0, 0, 0.06 * fit, 0, 0, 0);
+        ring2(12, 0.17, 0.06, 0.052, 0.04, 0.14);
+        ring2(12, 0.33, 0.135, 0.085, 0.2, 0.34, 0.5);
+        ring2(24, 0.53, 0.12, 0.08, 0.42, 0.55);
+        ring2(12, 0.66, 0.2, 0.055, 0.6, 0.7, 0.5, 0.8);
+        ring2(24, 0.84, 0.045, 0.036, 0.8, 0.9, 0.5);
+      } else if (sc === 4) {
+        const n = asp < 1 ? 21 : 41, w = asp * 0.86, d = 2 * w / (n - 1);
+        for (let i = 0; i < n; i++) {
+          const q = Math.abs(i / (n - 1) * 2 - 1);
+          put(-w + i * d, 0, 0, d * 0.34, 0, q * 0.55, S5.mi ? q : i / (n - 1), 1, Math.PI / 2);
+        }
+      }
+      return l;
+    }, moveE2 = function(dt) {
+      const o = EN, sc = S2.on, ce = 1 - Math.exp(-dt * 2), tyst = mode === "idle" ? 0.35 : act;
+      for (let i = 0; i < 54; i++) Q[i] += (goal[i] - Q[i]) * ce;
+      o.fade = Math.min(1, o.fade + dt / 0.7);
+      if (sc === 4) bands2(dt);
+      if (sc === 1 || sc === 3) {
+        const c = own(sc === 1 ? S2.c : S4.c).map((i) => lin[i]);
+        for (let i = 0; i < 18; i++) {
+          const x = i / 18 * c.length, k = Math.floor(x), t = smooth(0, 1, x - k), a = c[k % c.length], b = c[(k + 1) % c.length];
+          for (let j = 0; j < 3; j++) o.Q[i * 3 + j] += (a[j] + (b[j] - a[j]) * t - o.Q[i * 3 + j]) * (o.sp ? ce : 1);
+        }
+        o.sp = 1;
+      }
+      const slag = beat3;
+      beat3 = false;
+      if (slag) {
+        const s = clamp(0.55 + 0.6 * raw.bass, 0, 1.2) * Math.max(0.3, tyst);
+        if (sc === 0 && o.l.length) {
+          for (let z = 0; z < 2; z++) {
+            const c = o.l[Math.random() * o.l.length | 0];
+            o.l.map((d) => [Math.hypot(d.x - c.x, (d.y - c.y) * 0.55), d]).sort((a, b) => a[0] - b[0]).slice(0, z ? 4 : 7).forEach(([, d], i2) => {
+              d.g = Math.max(d.g, s * (1 - i2 * 0.09));
+            });
+          }
+        }
+        const i = o.n++ % 3;
+        o.wv[i] = -0.05;
+        o.wi[i] = s;
+        o.f = Math.max(o.f, s);
+      }
+      for (let i = 0; i < 3; i++) {
+        o.wv[i] += dt * 1.5;
+        o.wi[i] *= Math.exp(-dt * 1.2);
+      }
+      o.f *= Math.exp(-dt * 3);
+      for (const c of o.l) {
+        let m;
+        if (sc === 0) {
+          c.g *= Math.exp(-dt * 2.4);
+          m = c.g + 0.16 * au.bass * tyst;
+        } else if (sc === 4) {
+          const i = clamp(c.w * 63, 0, 63), k = i | 0;
+          m = SW5.v[k] + (SW5.v[Math.min(63, k + 1)] - SW5.v[k]) * (i - k);
+        } else {
+          m = 0.1 * tyst * (c.w < 0.35 ? au.bass : c.w < 0.7 ? au.mid : au.high);
+          for (let i = 0; i < 3; i++) {
+            const d = (c.w - o.wv[i]) / (sc === 1 ? 0.11 : 0.13);
+            m += o.wi[i] * Math.exp(-d * d) * 0.95;
+          }
+        }
+        c.e += (m - c.e) * (1 - Math.exp(-dt * (m > c.e ? 28 : sc === 4 ? 9 : 4.5)));
+      }
+      o.fe = (o.fe || 0) + (Math.min(1.2, o.f + 0.25 * au.bass * tyst) - (o.fe || 0)) * (1 - Math.exp(-dt * (o.f > (o.fe || 0) ? 26 : 4)));
+    }, fiskE2 = function(asp) {
+      if (!SF.p) SF.p = begin_($("svs").textContent.trim(), $("sfs").textContent.trim());
+      if (!ready_(SF.p)) return;
+      const k = enkD, b = strabuf2(k), sta = asp < 1, up = k === 3 || k === 6, K = { 0: 0.8, 2: 0.66, 3: 0.62, 4: 1.08, 5: 1.02, 6: 0.64, 8: 0.66 }[k] * +$("enz").value * (sta && !up ? Math.min(1, 0.45 + 0.75 * asp) : Math.min(1, 0.5 + 0.7 * asp)), e = EN.fe || 0, u = SF.p.u;
+      let a = up ? Math.PI / 2 - 0.12 : sta ? 1.15 : 0.22, x = 0, y = 0, X = 0, Y = 0;
+      for (let i = 0; i < 20; i++) {
+        NU[i * 4] = x;
+        NU[i * 4 + 1] = y;
+        if (i < 16) {
+          X += x / 16;
+          Y += y / 16;
+        }
+        const t = a + (k === 4 ? 0.62 : up ? 0.1 : 0.34) * Math.sin(i * (k === 4 ? 0.46 : 0.27) + 0.5);
+        x -= Math.cos(t) * K / 10;
+        y -= Math.sin(t) * K / 10;
+      }
+      for (let i = 0; i < 20; i++) {
+        NU[i * 4] -= X;
+        NU[i * 4 + 1] -= Y;
+      }
+      riktning2();
+      gl.useProgram(SF.p.p);
+      gl.uniform1f(u.V, 1);
+      gl.uniform1f(u.asp, asp);
+      gl.uniform1f(u.T, 5);
+      gl.uniform1i(u.SEG, SEGM);
+      gl.uniform3fv(u.Q, Q);
+      gl.uniform4fv(u.N, NU);
+      gl.uniform1f(u.K, K);
+      gl.uniform1f(u.WB, SORT[k].w);
+      gl.uniform1f(u.PH, up ? 4.5 : 1.2);
+      gl.uniform1f(u.kick, up ? -0.1 + 0.12 * e : 0.3 * e);
+      gl.uniform1f(u.lugn, 0);
+      gl.uniform1f(u.hue, hue);
+      const n = Math.min(b.n, isTV ? 700 : 1300);
+      gl.uniform1f(u.ljus, (0.17 + 0.75 * e) * +$("enl").value * SORT[k].l * (3200 / n) * (T[0].h / 720) * 0.17 * Math.pow(K / 0.44, 0.9));
+      gl.bindVertexArray(b.vao);
+      gl.drawArraysInstanced(gl.LINE_STRIP, 0, SEGM + 1, n);
+    }, drawEnk2 = function() {
+      lightSetup2();
+      const o = EN, sc = S2.on, asp = cv.width / cv.height;
+      if (!o.p) {
+        o.p = begin_($("evs").textContent.trim(), $("efs").textContent.trim());
+        o.vao = gl.createVertexArray();
+        o.buf = gl.createBuffer();
+        gl.bindVertexArray(o.vao);
+        gl.bindBuffer(gl.ARRAY_BUFFER, o.buf);
+        gl.bufferData(gl.ARRAY_BUFFER, o.D.byteLength, gl.DYNAMIC_DRAW);
+        for (let i = 0; i < 3; i++) {
+          gl.enableVertexAttribArray(i);
+          gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 48, i * 16);
+          gl.vertexAttribDivisor(i, 1);
+        }
+        gl.bindVertexArray(VA);
+      }
+      const key2 = sc + "/" + asp.toFixed(3) + S5.mi;
+      if (o.key !== key2) {
+        o.key = key2;
+        o.l = byggE2(sc, asp);
+      }
+      gl.bindFramebuffer(gl.FRAMEBUFFER, T[0].f);
+      gl.viewport(0, 0, T[0].w, T[0].h);
+      gl.clearColor(6e-4, 7e-4, 15e-4, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      if (![o.p, LP.final].map(ready_).every(Boolean)) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.clearColor(0, 0, 0, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        o.fade = 0;
+        return;
+      }
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE);
+      if (sc === 2) fiskE2(asp);
+      else {
+        const S = +$("enz").value, D = o.D;
+        let m = 0;
+        for (const c of o.l) {
+          if (m >= 130) break;
+          const q = m++ * 12;
+          D[q] = c.x * (sc === 4 ? 1 : S);
+          D[q + 1] = c.y * S;
+          D[q + 2] = sc === 4 ? Math.min(0.9, c.e * 0.62 * S) : c.h * S;
+          D[q + 3] = c.r * (sc === 4 ? 1 : S);
+          D[q + 4] = Math.cos(c.an);
+          D[q + 5] = Math.sin(c.an);
+          D[q + 6] = c.hu;
+          D[q + 7] = sc === 4 ? Math.min(1, c.e * 0.8) : c.e;
+          D[q + 8] = c.la;
+          D[q + 9] = c.m;
+          D[q + 10] = c.y2;
+          D[q + 11] = 0;
+        }
+        const u2 = o.p.u;
+        gl.useProgram(o.p.p);
+        gl.uniform1f(u2.asp, asp);
+        gl.uniform1f(u2.px, 2 / T[0].h);
+        gl.uniform1f(u2.H, sc === 1 || sc === 3 ? 0 : hue);
+        gl.uniform1f(u2.L, 1.15 * +$("enl").value);
+        gl.uniform3fv(u2.Q, sc === 1 || sc === 3 ? o.Q : Q);
+        gl.bindVertexArray(o.vao);
+        gl.bindBuffer(gl.ARRAY_BUFFER, o.buf);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, D.subarray(0, m * 12));
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, m);
+      }
+      gl.disable(gl.BLEND);
+      gl.bindVertexArray(VA);
+      bloom2();
+      const f = o.fade * o.fade * (3 - 2 * o.fade), g = LP.final, u = g.u;
+      gl.useProgram(g.p);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, cv.width, cv.height);
+      gl.uniform2f(u.R, cv.width, cv.height);
+      tex(u.A, T[0].t);
+      tex(u.B, T[1].t, 1);
+      gl.uniform1f(u.bass, 0.6 * au.bass);
+      gl.uniform1f(u.gain, 1.15 * f);
+      tri();
     }, draw2 = function() {
+      if (ENK[S2.on]) return drawEnk2();
       if (S2.on === 4) return drawWave2();
       if (S2.on === 3) return drawMandala2();
       if (S2.on === 2) return drawNature2();
@@ -4383,7 +4627,8 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       const real = (ms - last) / 1e3, dt = clamp(real, 1e-3, 0.05);
       last = ms;
       audio2(dt, ms / 1e3);
-      if (S2.on === 4) move52(dt);
+      if (ENK[S2.on]) moveE2(dt);
+      else if (S2.on === 4) move52(dt);
       else if (S2.on === 3) move42(dt);
       else if (S2.on === 2) move32(dt);
       else if (S2.on) move22(dt);
@@ -4406,7 +4651,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
         if (qAuto || stage) tuneScale2(a);
       }
     };
-    var lightSetup = lightSetup2, drawLight = drawLight2, size = size2, bloom = bloom2, move2 = move22, drawSwirl = drawSwirl2, stock = stock2, move3 = move32, strabuf = strabuf2, rygg = rygg2, riktning = riktning2, drawStrands = drawStrands2, kuliss = kuliss2, drawNature = drawNature2, move4 = move42, drawMandala = drawMandala2, bands = bands2, move5 = move52, drawWave = drawWave2, draw = draw2, tuneScale = tuneScale2, frame = frame2;
+    var lightSetup = lightSetup2, drawLight = drawLight2, size = size2, bloom = bloom2, move2 = move22, drawSwirl = drawSwirl2, stock = stock2, move3 = move32, strabuf = strabuf2, rygg = rygg2, riktning = riktning2, drawStrands = drawStrands2, kuliss = kuliss2, drawNature = drawNature2, move4 = move42, drawMandala = drawMandala2, bands = bands2, move5 = move52, drawWave = drawWave2, byggE = byggE2, moveE = moveE2, fiskE = fiskE2, drawEnk = drawEnk2, draw = draw2, tuneScale = tuneScale2, frame = frame2;
     const fl11 = gl.getExtension("EXT_color_buffer_float"), fl = fl11 || gl.getExtension("EXT_color_buffer_half_float");
     const VS = "#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}";
     const prog = (id) => {
@@ -5379,6 +5624,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     }
     const SW4 = { p: null, t: Math.random() * 60, ro: 0, z: 1, fade: 0, Q: new Float32Array(24), pu: [9, 9, 9, 9], pi: [0, 0, 0, 0], n: 0, en: 0, sw: 0 };
     const SW5 = { p: null, tx: null, t: Math.random() * 50, z: 1, fade: 0, ag: 64, row: 0, v: new Float32Array(64), n: new Float32Array(64).fill(0.1), pk: 0.3, buf: new Uint8Array(64), sm: new Float32Array(64) };
+    const EN = { p: null, fade: 0, key: "", l: [], D: new Float32Array(12 * 130), wv: [9, 9, 9], wi: [0, 0, 0], n: 0, f: 0, Q: new Float32Array(54), sp: 0 };
     if (light) scale = weak ? 0.62 : 0.8;
     let busyN = 0, ups = 0, holdT = performance.now() + 4e3, slow = 0, last = 0, acc = 0, cnt = 0, fps = 0, ceil = 1, calmN = 0;
     cv.addEventListener("webglcontextlost", (e) => {
@@ -5390,7 +5636,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       half = v;
     };
     fadeIn = () => {
-      SW2.fade = SW3.fade = SW4.fade = SW5.fade = 0;
+      EN.fade = SW2.fade = SW3.fade = SW4.fade = SW5.fade = 0;
     };
     stats = () => fps;
     scale_ = (v) => {
@@ -5609,6 +5855,18 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     showScene();
     showCols();
   }, [, scA] = pick("scenA", SCENES, (i) => S2.on === i, setScene), [, scB] = pick("scenB", SCENES, (i) => S2.on === i, setScene);
+  shED = pick("enkD", ENKD.map((i) => DJUR[i]), (i) => enkD === ENKD[i], (i) => {
+    if (enkD !== ENKD[i]) fadeIn();
+    enkD = ENKD[i];
+  })[1];
+  for (const k of ["enkA", "enkB"]) $(k).onclick = () => {
+    ENK[S2.on] = !ENK[S2.on];
+    fadeIn();
+    if (ENK[S2.on] && !$("panel").hidden && document.querySelector("[data-t=form]").getAttribute("aria-selected") === "true") tab("move");
+    showScene();
+    save();
+    wake();
+  };
   const [, shByt] = pick("byt", BYT, (i) => byt === i, (i) => {
     byt = i;
     if (!i) setTheme(0);
@@ -5621,6 +5879,10 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     document.body.classList.toggle("s2", S2.on === 2);
     document.body.classList.toggle("s3", S2.on === 3);
     document.body.classList.toggle("s4", S2.on === 4);
+    const e = ENK[S2.on];
+    document.body.classList.toggle("enk", e);
+    for (const k of ["enkA", "enkB"]) $(k).setAttribute("aria-pressed", e);
+    if (shED) shED();
     scA();
     scB();
   }, show2 = () => {
@@ -5687,6 +5949,8 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
   leadText();
   $("lead").addEventListener("input", leadText);
   $("reset").onclick = () => {
+    ENK.fill(false);
+    enkD = 0;
     byt = 1;
     theme = 0;
     cols = [...STD];
@@ -5777,8 +6041,8 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       delete o.sens;
       return o;
     }, nyckel = (o) => {
-      const { c3, ...x } = o, n = COL2.length, c = pad(o.cols, COLORS.length);
-      return JSON.stringify({ ...x, th: 0, cols: c, s2: { ...o.s2, c: pad(o.s2.c, n) }, s4: { ...o.s4, c: pad(o.s4.c, n) }, c3: o.s2.on === 2 ? pad(c3 || c, COLORS.length) : 0 });
+      const { c3, en, ed, enz, enl, ...x } = o, n = COL2.length, c = pad(o.cols, COLORS.length);
+      return JSON.stringify({ ...x, th: 0, cols: c, s2: { ...o.s2, c: pad(o.s2.c, n) }, s4: { ...o.s4, c: pad(o.s4.c, n) }, c3: o.s2.on === 2 ? pad(c3 || c, COLORS.length) : 0, en: !!(en && en[o.s2.on]), e2: en && en[o.s2.on] ? [ed, enz, enl] : 0 });
     }, keep = () => {
       try {
         localStorage.setItem("glasFav", JSON.stringify(F2.filter((f) => !f.bort)));
@@ -5788,7 +6052,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
       }
     };
     const namn = () => {
-      const d = [null, BG2[S2.bg], ENV[S3.e], MONSTER[S4.f.findIndex(Boolean)], VAG[S5.f]][S2.on], b = S2.on ? SCENES[S2.on] + " · " + d : SCENES[0] + (bgWant ? " · " + BGS[bgWant] : "");
+      const d = [null, BG2[S2.bg], ENV[S3.e], MONSTER[S4.f.findIndex(Boolean)], VAG[S5.f]][S2.on], b0 = S2.on ? SCENES[S2.on] + " · " + d : SCENES[0] + (bgWant ? " · " + BGS[bgWant] : ""), b = ENK[S2.on] ? SCENES[S2.on] + " · Enkel" : b0;
       let n = b, i = 2;
       while (F2.some((f) => !f.bort && f.n === n)) n = b + " " + i++;
       return n;
